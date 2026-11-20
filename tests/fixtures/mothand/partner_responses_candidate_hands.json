@@ -1,0 +1,290 @@
+{
+  "suite_id": "mothand.partner_responses_after_overcall.candidate_hands",
+  "status": "candidate_hand_fixtures_not_executable",
+  "source": "Lathund chapter 9, printed pages 43-45; exact examples documented in docs/mothand/06-partner-responses-sequence-map.md",
+  "hcp_values": {
+    "A": 4,
+    "K": 3,
+    "Q": 2,
+    "J": 1
+  },
+  "fixtures": [
+    {
+      "id": "onelevel_1S_5card_9plus",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "AKQJ2",
+        "H": "876",
+        "D": "543",
+        "C": "T9"
+      },
+      "expected": {
+        "call": "1S",
+        "hcp": 10,
+        "spades": 5,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_1NT_diamond_stopper_9to12",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "876",
+        "H": "A54",
+        "D": "KQ2",
+        "C": "J983"
+      },
+      "expected": {
+        "call": "1NT",
+        "hcp": 10,
+        "diamond_stopper": true,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_2C_5plus_10plus",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "93",
+        "H": "54",
+        "D": "9876",
+        "C": "AKQJ2"
+      },
+      "expected": {
+        "call": "2C",
+        "hcp": 10,
+        "clubs": 5,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_cuebid_2D_10plus",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "A87",
+        "H": "Q54",
+        "D": "KQJ2",
+        "C": "963"
+      },
+      "expected": {
+        "call": "2D",
+        "hcp": 12,
+        "forcing": true,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_2H_support_6to10",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "J92",
+        "H": "KQ3",
+        "D": "9876",
+        "C": "A54"
+      },
+      "expected": {
+        "call": "2H",
+        "hcp": 10,
+        "heart_support": 3,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_3H_support_11to12",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "J92",
+        "H": "AK3",
+        "D": "J987",
+        "C": "Q54"
+      },
+      "expected": {
+        "call": "3H",
+        "hcp": 11,
+        "heart_support": 3,
+        "accepted": true
+      }
+    },
+    {
+      "id": "onelevel_3NT_stopper_13plus",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "hand": {
+        "S": "J93",
+        "H": "876",
+        "D": "AKQ2",
+        "C": "A54"
+      },
+      "expected": {
+        "call": "3NT",
+        "hcp": 14,
+        "diamond_stopper": true,
+        "accepted": true
+      }
+    },
+    {
+      "id": "twolevel_2H_5plus_10plus",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "hand": {
+        "S": "93",
+        "H": "AKQJ2",
+        "D": "8765",
+        "C": "54"
+      },
+      "expected": {
+        "call": "2H",
+        "hcp": 10,
+        "hearts": 5,
+        "accepted": true
+      }
+    },
+    {
+      "id": "twolevel_2NT_spade_stopper_10to12",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "hand": {
+        "S": "KQ2",
+        "H": "A54",
+        "D": "876",
+        "C": "J983"
+      },
+      "expected": {
+        "call": "2NT",
+        "hcp": 10,
+        "spade_stopper": true,
+        "accepted": true
+      }
+    },
+    {
+      "id": "twolevel_3D_support_8to11",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "hand": {
+        "S": "A54",
+        "H": "876",
+        "D": "KQ3",
+        "C": "J982"
+      },
+      "expected": {
+        "call": "3D",
+        "hcp": 10,
+        "diamond_support": 3,
+        "accepted": true
+      }
+    }
+  ],
+  "negative_checks": [
+    {
+      "id": "1S_four_card_reject",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "call": "1S",
+      "reason": "less than 5 cards"
+    },
+    {
+      "id": "1NT_no_diamond_stopper_reject",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "call": "1NT",
+      "reason": "missing diamond stopper"
+    },
+    {
+      "id": "2C_four_card_reject",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "call": "2C",
+      "reason": "less than 5 cards"
+    },
+    {
+      "id": "2H_no_support_reject",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "call": "2H",
+      "reason": "fewer than 3-card support"
+    },
+    {
+      "id": "2D_cuebid_weak_reject",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "call": "2D",
+      "reason": "below 10 HP"
+    },
+    {
+      "id": "2NT_no_spade_stopper_reject",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "call": "2NT",
+      "reason": "missing stopper"
+    },
+    {
+      "id": "3D_short_support_reject",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "call": "3D",
+      "reason": "fewer than 3-card support"
+    }
+  ],
+  "notes": [
+    "Each fixture is a single hand, not a full deal.",
+    "These candidates are checked for 13 cards and HCP only; sequence legality and STP calculations remain to be validated.",
+    "Do not activate rules from this catalog."
+  ]
+}
