@@ -1,0 +1,43 @@
+{
+  "suite_id": "mothand.direct_takeout_double.source_smoke",
+  "status": "fixture_catalog_only_not_executable",
+  "source": "Lathund chapter 9, printed page 41",
+  "hcp_values": { "A": 4, "K": 3, "Q": 2, "J": 1 },
+  "fixtures": [
+    {
+      "id": "ud_after_1c_standard_shape",
+      "auction": ["1C", "X"],
+      "hand": { "C": "2", "D": "KQJ2", "H": "AJ87", "S": "QJ87" },
+      "expected": { "accepted": true, "rule_id": "mothand.overcall.takeout_double_standard", "hcp": 14, "unbid_suits_min_length": 3, "opener_suit_length": 1 }
+    },
+    {
+      "id": "ud_after_1d_standard_shape",
+      "auction": ["1D", "X"],
+      "hand": { "D": "2", "C": "AQ87", "H": "KQ87", "S": "J876" },
+      "expected": { "accepted": true, "rule_id": "mothand.overcall.takeout_double_standard", "hcp": 12, "unbid_suits_min_length": 3, "opener_suit_length": 1 }
+    },
+    {
+      "id": "ud_after_1h_standard_shape",
+      "auction": ["1H", "X"],
+      "hand": { "H": "2", "C": "KQ87", "D": "AQ87", "S": "J876" },
+      "expected": { "accepted": true, "rule_id": "mothand.overcall.takeout_double_standard", "hcp": 12, "unbid_suits_min_length": 3, "opener_suit_length": 1 }
+    },
+    {
+      "id": "ud_after_1s_standard_shape",
+      "auction": ["1S", "X"],
+      "hand": { "S": "2", "C": "AQ87", "D": "KQ87", "H": "J876" },
+      "expected": { "accepted": true, "rule_id": "mothand.overcall.takeout_double_standard", "hcp": 12, "unbid_suits_min_length": 3, "opener_suit_length": 1 }
+    }
+  ],
+  "negative_checks": [
+    { "id": "standard_ud_unbid_suit_short_reject", "reason": "One unbid suit has fewer than 3 cards" },
+    { "id": "standard_ud_opener_suit_long_reject", "reason": "Opening suit has more than 2 cards" },
+    { "id": "standard_ud_below_12_reject", "reason": "Below source minimum" },
+    { "id": "strong_ud_17plus_any_shape", "reason": "Positive check: source allows strong alternative regardless distribution" }
+  ],
+  "notes": [
+    "Fixtures are separate hands and not full deals.",
+    "All sample hands should contain 13 cards; HCP must be verified before execution.",
+    "Source ambiguity about the strong alternative and shape exclusions is retained for review."
+  ]
+}
