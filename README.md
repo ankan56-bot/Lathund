@@ -22,6 +22,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Takeout double test catalog](tests/fixtures/mothand/takeout_double_continuations.json)
 - [Balancing sequence map](docs/mothand/08-balancing-sequence-map.md)
 - [Balancing test catalog](tests/fixtures/mothand/balancing_sequences.json)
+- [Source ambiguity register](docs/mothand/09-source-ambiguities-register.md)
 - [Chapter 8 STÖRD source inventory](docs/stord/01-lathund-source-inventory.md)
 - [Source-only MOTHAND rule data](rules/mothand/source/)
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
