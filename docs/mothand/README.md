@@ -27,6 +27,7 @@ This repository is being built from the source material and the user's settled s
 | Direct takeout-double matrix | `docs/mothand/05-direct-takeout-double-matrix.md` | Source-shape expansion by opening suit |
 | Direct overcall fixtures | `tests/fixtures/mothand/direct_overcalls.json` | 5 hand fixtures validated |
 | Partner response sequence map | `docs/mothand/06-partner-responses-sequence-map.md` | Source sequence expansion; not executable |
+| Partner response catalog | `tests/fixtures/mothand/partner_responses_after_overcall.json` | 24 source-derived auction cases; no hand fixtures yet |
 | Direct takeout-double fixtures | `tests/fixtures/mothand/direct_takeout_doubles.json` | 4 hand fixtures validated |
 
 ## Next work
