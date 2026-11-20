@@ -11,10 +11,12 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - Version 1 modules marked MANUAL or DISABLED remain non-automatic.
 
 ## Current work
-- [MOTHAND source extraction](docs/mothand/01-source-extraction.md)
+- [MOTHAND source extraction index](docs/mothand/README.md)
 - [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
 - [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
 - [Direct overcall matrix](docs/mothand/04-direct-overcall-sequence-matrix.md)
+- [Direct takeout-double matrix](docs/mothand/05-direct-takeout-double-matrix.md)
+- [Partner responses sequence map](docs/mothand/06-partner-responses-sequence-map.md)
 - [Chapter 8 STÖRD source inventory](docs/stord/01-lathund-source-inventory.md)
 - [Source-only MOTHAND rule data](rules/mothand/source/)
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
