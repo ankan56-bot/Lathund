@@ -1,1 +1,23 @@
 # Modular-from-NS
+
+A new, modular bridge bidding trainer built from Nordisk Standard source material.
+
+## Development guardrails
+- OSTÖRD / undisturbed bidding is a locked reference and must not be modified during STÖRD or MOTHAND work.
+- Lathunden's chapters 8 and 9 are source material for examples and expansion; they have not been edited.
+- Source-extracted rules are stored separately from activated engine rules.
+- No mechanical suit rotation. Every auction sequence must be checked for legality, level, forcing status, strength, length, support, stopper and meaning.
+- Settled system decisions take precedence. Conflicts are flagged; no silent rule changes.
+- Version 1 modules marked MANUAL or DISABLED remain non-automatic.
+
+## Current work
+- [MOTHAND source extraction](docs/mothand/01-source-extraction.md)
+- [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
+- [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
+- [Direct overcall matrix](docs/mothand/04-direct-overcall-sequence-matrix.md)
+- [Chapter 8 STÖRD source inventory](docs/stord/01-lathund-source-inventory.md)
+- [Source-only MOTHAND rule data](rules/mothand/source/)
+- [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
+
+## Status
+The repository currently contains source extraction, comparison, and fixture data. The automatic bidding engine has not yet been activated. The next stage is exact sequence expansion and comparison against existing master rules, followed by executable tests and only then engine implementation.
