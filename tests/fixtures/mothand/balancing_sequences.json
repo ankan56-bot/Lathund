@@ -1,0 +1,163 @@
+{
+  "catalog_type": "fixture_catalog_only_not_executable",
+  "source": "Lathund – Nya Bridgeskolan, chapter 9, printed page 49",
+  "description": "Balancing sequence candidates. No hand fixtures and no automatic rules.",
+  "cases": [
+    {
+      "id": "balancing_double_branch_a",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "X",
+      "meaning": "approx. 9–14 HP; 3+ cards in unbid suits",
+      "status": "needs_shape_review",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_double_branch_b",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "X",
+      "meaning": "15+ HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_1S",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "1S",
+      "meaning": "5+ spades; 8–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_1NT",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "1NT",
+      "meaning": "balanced; 12–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_2C",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "2C",
+      "meaning": "6+ clubs; 8–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_2D",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "2D",
+      "meaning": "6+ diamonds; 8–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_2H_two_suited",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "2H",
+      "meaning": "5–5 spades and a minor; 11+ HP",
+      "status": "needs_sequence_validation",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_2NT",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "2NT",
+      "meaning": "balanced; heart stopper; 19–21 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_2S",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "2S",
+      "meaning": "6 spades; 12–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_3C",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "3C",
+      "meaning": "7 clubs; 12–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_3D",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "3D",
+      "meaning": "7 diamonds; 12–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    },
+    {
+      "id": "balancing_3S",
+      "auction": [
+        "1H",
+        "P",
+        "P"
+      ],
+      "call": "3S",
+      "meaning": "7 spades; 12–14 HP",
+      "status": "source_only",
+      "next_seat": "derived_from_auction",
+      "source": "chapter9 p49"
+    }
+  ]
+}
