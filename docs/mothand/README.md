@@ -1,0 +1,31 @@
+# Mothand and disturbed bidding source work
+
+This repository is being built from the source material and the user's settled system decisions.
+
+## Guardrails
+- **OSTÖRD is locked**: never alter it while implementing STÖRD/MOTHAND.
+- Chapters 8 and 9 in the supplied Lathund were not modified by the user; they are source material for examples and expansion.
+- Extracted source text is kept separate from activated rules.
+- No mechanical suit rotation: every sequence needs exact auction legality and sequence review.
+- User-established system decisions override conflicting source examples; conflicts are flagged for explicit review rather than silently reconciled.
+- Source labels such as Stenberg, 4NT, and splinter are not automatically activated. Validate the exact sequence against the settled system.
+
+## Source extraction status
+| Area | File | Status |
+|---|---|---|
+| Chapter 9 general direct overcalls and takeout double | `rules/mothand/source/overcalls.json` | Extracted |
+| Jump overcalls | `rules/mothand/source/jump_overcalls.json` | Extracted |
+| Two-suited overcalls | `rules/mothand/source/two_suited_overcalls.json` | Extracted examples, not expanded |
+| Defense against weak/preemptive openings | `rules/mothand/source/defense_vs_preempts.json` | Extracted |
+| Responses after partner's overcall | `rules/mothand/source/responses_after_overcall.md` | Extracted; sequence-specific |
+| Responses and continuations after takeout double | `rules/mothand/source/responses_after_takeout_double.md` | Extracted |
+| Responsive, lead-directing and Lightner doubles | `rules/mothand/source/special_doubles.json` | Extracted |
+| Balancing and unusual notrump | `rules/mothand/source/balancing_and_unusual_notrump.md` | Extracted; requires system reconciliation |
+| Competition, Law and sacrifices | `rules/mothand/source/competitive_bidding_and_law.md` | Extracted as guidelines |
+| Chapter 8 STÖRD source inventory | `docs/stord/01-lathund-source-inventory.md` | Extracted; existing rules untouched |
+
+## Next work
+1. Compare each extracted item with the current Masterregelbok and existing repository rules.
+2. Assign statuses: **reusable**, **already implemented**, **needs expansion**, **conflict**, or **unresolved**.
+3. Build a sequence-specific test matrix (exact auction, legal bid, meaning, range, length, distribution, forcing status, partner continuations).
+4. Only then activate rule modules.
