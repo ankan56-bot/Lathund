@@ -23,9 +23,11 @@ This repository is being built from the source material and the user's settled s
 | Balancing and unusual notrump | `rules/mothand/source/balancing_and_unusual_notrump.md` | Extracted; requires system reconciliation |
 | Competition, Law and sacrifices | `rules/mothand/source/competitive_bidding_and_law.md` | Extracted as guidelines |
 | Chapter 8 STÖRD source inventory | `docs/stord/01-lathund-source-inventory.md` | Extracted; existing rules untouched |
+| Direct overcall sequence matrix | `docs/mothand/04-direct-overcall-sequence-matrix.md` | First sequence expansion pass |
 
 ## Next work
 1. Compare each extracted item with the current Masterregelbok and existing repository rules.
 2. Assign statuses: **reusable**, **already implemented**, **needs expansion**, **conflict**, or **unresolved**.
 3. Build a sequence-specific test matrix (exact auction, legal bid, meaning, range, length, distribution, forcing status, partner continuations).
-4. Only then activate rule modules.
+4. Continue sequence-by-sequence expansion and build hand fixtures.
+5. Only then activate rule modules.
