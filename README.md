@@ -18,6 +18,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Direct takeout-double matrix](docs/mothand/05-direct-takeout-double-matrix.md)
 - [Partner responses sequence map](docs/mothand/06-partner-responses-sequence-map.md)
 - [Partner response test catalog](tests/fixtures/mothand/partner_responses_after_overcall.json)
+- [Partner response candidate hands](tests/fixtures/mothand/partner_responses_candidate_hands.json)
 - [Takeout double continuation map](docs/mothand/07-takeout-double-continuation-map.md)
 - [Takeout double test catalog](tests/fixtures/mothand/takeout_double_continuations.json)
 - [Balancing sequence map](docs/mothand/08-balancing-sequence-map.md)
