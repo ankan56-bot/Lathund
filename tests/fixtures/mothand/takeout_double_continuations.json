@@ -1,0 +1,434 @@
+{
+  "catalog_type": "fixture_catalog_only_not_executable",
+  "source": "Lathund – Nya Bridgeskolan, chapter 9, printed pages 44–47",
+  "description": "Exact auction response and continuation patterns after takeout double. No hand fixtures; meanings are source-only and engine is not activated.",
+  "cases": [
+    {
+      "id": "advancer_pass_strong_long_diamonds",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "P",
+      "source": "chapter9 pp44-47",
+      "meaning": "strong hand; 5+ diamonds",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_1H_minimum",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1H",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ hearts; 0–9 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_1S_minimum",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1S",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ spades; 0–9 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_1NT",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "6–10 HP; diamond stopper",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_2C_minimum",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2C",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ clubs; 0–9 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_cuebid_2D",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2D",
+      "source": "chapter9 pp44-47",
+      "meaning": "10+ HP; forcing cue-bid",
+      "status": "needs_sequence_validation"
+    },
+    {
+      "id": "advancer_jump_2H",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2H",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ hearts; 6–10 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_jump_2S",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2S",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ spades; 6–10 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_2NT",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "11–12 HP; diamond stopper",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_3C",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3C",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ clubs; 10–12 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_3H",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3H",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ hearts; 11–12 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_3NT",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "13–16 HP; diamond stopper",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_4H",
+      "auction": [
+        "1D",
+        "X",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "4H",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ hearts; 13–16 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_1S",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1S",
+      "source": "chapter9 pp44-47",
+      "meaning": "4 spades; 6–10 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_1NT",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "6–10 HP; diamond stopper",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_2C",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2C",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ clubs; 6–10 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_2S",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2S",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ spades; 6–10 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_3C",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3C",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ clubs; 10–12 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "opener_partner_3S",
+      "auction": [
+        "1D",
+        "X",
+        "1H"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3S",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ spades; 11–12 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_pass",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "P",
+      "source": "chapter9 pp44-47",
+      "meaning": "12–16 HP/STP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_1S",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1S",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ spades; 17+ HP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_1NT",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "1NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "balanced; diamond stopper; 18–20 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_2C",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2C",
+      "source": "chapter9 pp44-47",
+      "meaning": "5+ clubs; 17+ HP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_2H",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2H",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ hearts; 17–19 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_2NT",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "balanced; diamond stopper; 21–23 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_3H",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3H",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ hearts; 20–21 STP",
+      "status": "source_only"
+    },
+    {
+      "id": "doubler_4H",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "1H",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "4H",
+      "source": "chapter9 pp44-47",
+      "meaning": "4+ hearts; 22+ STP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_cuebid_2D_ask",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "2D",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2H",
+      "source": "chapter9 pp44-47",
+      "meaning": "4 hearts",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_cuebid_2D_2S",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "2D",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2S",
+      "source": "chapter9 pp44-47",
+      "meaning": "4 spades; denies hearts",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_cuebid_2D_2NT",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "2D",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "2NT",
+      "source": "chapter9 pp44-47",
+      "meaning": "no major; diamond stopper; 12–14 HP",
+      "status": "source_only"
+    },
+    {
+      "id": "advancer_cuebid_2D_3C",
+      "auction": [
+        "1D",
+        "X",
+        "P",
+        "2D",
+        "P"
+      ],
+      "next_seat": "derived_from_auction",
+      "call": "3C",
+      "source": "chapter9 pp44-47",
+      "meaning": "4 clubs; no major",
+      "status": "source_only"
+    }
+  ]
+}
