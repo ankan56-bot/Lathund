@@ -1,0 +1,47 @@
+{
+  "module_id": "mothand.two_suited_overcalls.source",
+  "status": "source_extraction_only",
+  "source": {
+    "title": "Lathund - Nya Bridgeskolan",
+    "chapter": 9,
+    "printed_pages": [41, 42]
+  },
+  "general_definition": {
+    "type": "two_suited_overcall",
+    "minimum_shape": "5-5",
+    "strength": "opening_strength",
+    "quality": "two_good_suits",
+    "source_text": "Bud i motståndarnas färg eller hopp till 2NT visar minst 5-5-fördelning. Båda buden visar öppningsstyrka och två bra färger."
+  },
+  "opening_suit_examples": [
+    {
+      "opponents_opening": "1C",
+      "cue_bid": "2C",
+      "shows": ["S+H", "S+D"],
+      "jump_2nt": "H+D"
+    },
+    {
+      "opponents_opening": "1D",
+      "cue_bid": "2D",
+      "shows": ["S+H", "S+C"],
+      "jump_2nt": "H+C"
+    },
+    {
+      "opponents_opening": "1H",
+      "cue_bid": "2H",
+      "shows": ["S+C", "S+D"],
+      "jump_2nt": "C+D"
+    },
+    {
+      "opponents_opening": "1S",
+      "cue_bid": "2S",
+      "shows": ["H+C", "H+D"],
+      "jump_2nt": "C+D"
+    }
+  ],
+  "validation_required": [
+    "These are source examples, not a license to rotate suit combinations mechanically.",
+    "Validate the actual auction, available unbid suits, bid level and sequence for every variant.",
+    "Strength is stated as opening strength in the source; do not invent numeric thresholds."
+  ]
+}
