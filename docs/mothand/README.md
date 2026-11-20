@@ -23,7 +23,7 @@ This repository is being built from the source material and the user's settled s
 | Balancing and unusual notrump | `rules/mothand/source/balancing_and_unusual_notrump.md` | Extracted; requires system reconciliation |
 | Competition, Law and sacrifices | `rules/mothand/source/competitive_bidding_and_law.md` | Extracted as guidelines |
 | Chapter 8 STÖRD source inventory | `docs/stord/01-lathund-source-inventory.md` | Extracted; existing rules untouched |
-| Direct overcall sequence matrix | `docs/mothand/04-direct-overcall-sequence-matrix.md` | First sequence expansion pass |
+| Direct overcall sequence matrix | `docs/mothand/04-direct-overcall-sequence-matrix.md` | First sequence expansion pass |\n| Direct takeout-double matrix | `docs/mothand/05-direct-takeout-double-matrix.md` | Source-shape expansion by opening suit |
 
 ## Next work
 1. Compare each extracted item with the current Masterregelbok and existing repository rules.
