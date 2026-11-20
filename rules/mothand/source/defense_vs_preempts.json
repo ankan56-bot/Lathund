@@ -1,0 +1,70 @@
+{
+  "module_id": "mothand.defense_vs_preempts.source",
+  "status": "source_extraction_only",
+  "source": {
+    "title": "Lathund - Nya Bridgeskolan",
+    "chapter": 9,
+    "printed_pages": [42, 43]
+  },
+  "rules": [
+    {
+      "rule_id": "mothand.vs_weak_opening.suit_overcall",
+      "type": "suit_overcall",
+      "strength": { "unit": "HP", "min": 12, "max": 16 },
+      "suit_length": { "min": 5 },
+      "source_text": "Mot svaga öppningsbud: inkliv, minst 5-kortsfärg, 12-16 hp."
+    },
+    {
+      "rule_id": "mothand.vs_weak_opening.takeout_double",
+      "type": "takeout_double",
+      "strength": [
+        { "unit": "HP", "min": 12, "max": 16, "distribution": "at least three cards in each unbid suit; 0-2 in opponents' suit" },
+        { "unit": "HP", "min": 17, "distribution": "any" }
+      ],
+      "source_text": "UD ca 12-16 hp with at least three cards in all unbid suits, 0-2 in opponents' suit, or at least 17 hp."
+    },
+    {
+      "rule_id": "mothhand.vs_weak_opening.2nt",
+      "type": "notrump_overcall",
+      "bid": "2NT",
+      "strength": { "unit": "HP", "min": 15, "max": 17, "upper_variant": 18 },
+      "shape": "balanced",
+      "stopper": "opponents_suit",
+      "source_text": "2NT: balanced, 15-17 (18) hp, stopper in opponents' suit."
+    },
+    {
+      "rule_id": "mothhand.vs_weak_opening.jump_major",
+      "type": "jump_suit_overcall",
+      "suit": "major",
+      "suit_length": { "min": 6 },
+      "quality": "good",
+      "strength": { "unit": "HP", "approx_min": 15, "approx_max": 17 },
+      "source_text": "Jump in major: good, at least 6-card suit, approx. 15-17 hp."
+    },
+    {
+      "rule_id": "mothhand.vs_weak_opening.cuebid",
+      "type": "cue_bid_two_suited",
+      "shape": "at least 5-5 in highest and lower unbid suits",
+      "source_text": "Cue bid: at least 5-5 in highest + lower unbid suits."
+    },
+    {
+      "rule_id": "mothhand.vs_weak_2_opening.example_2h",
+      "type": "specific_sequence_rules",
+      "sequence_context": "Opponents open 2H",
+      "responses": [
+        { "bid": "X", "meaning": "takeout double; approx. 12-16 HP or 17+ HP" },
+        { "bid": "2S", "meaning": "at least 5-card suit, 12-16 HP" },
+        { "bid": "2NT", "meaning": "balanced, heart stopper, 15-17 (18) HP" },
+        { "bid": "3C_or_3D", "meaning": "at least 5-card suit, 12-16 HP" },
+        { "bid": "3H", "meaning": "5-5 in spades plus clubs or diamonds, 12+ HP" },
+        { "bid": "3S", "meaning": "strong, at least 6-card suit, approx. 15-17 HP" }
+      ],
+      "source_text": "Specific table shown against weak 2H opening."
+    }
+  ],
+  "validation_required": [
+    "The source uses approximate ranges in several entries; preserve them as approximate.",
+    "The exact weak-opening definition and whether each sequence is legal must be validated against the system's opening rules.",
+    "Do not automatically rotate the 2H example to other suits without sequence validation."
+  ]
+}
