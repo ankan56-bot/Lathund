@@ -28,6 +28,7 @@ This repository is being built from the source material and the user's settled s
 | Direct overcall fixtures | `tests/fixtures/mothand/direct_overcalls.json` | 5 hand fixtures validated |
 | Partner response sequence map | `docs/mothand/06-partner-responses-sequence-map.md` | Source sequence expansion; not executable |
 | Partner response catalog | `tests/fixtures/mothand/partner_responses_after_overcall.json` | 24 source-derived auction cases; no hand fixtures yet |
+| Partner response candidate hands | `tests/fixtures/mothand/partner_responses_candidate_hands.json` | 10 candidate hands; 13-card and HCP checks pass; not executable |
 | Takeout double continuation map | `docs/mothand/07-takeout-double-continuation-map.md` | Source response/rebid expansion; not executable |
 | Takeout double catalog | `tests/fixtures/mothand/takeout_double_continuations.json` | 31 source-derived auction cases; no hand fixtures yet |
 | Balancing sequence map | `docs/mothand/08-balancing-sequence-map.md` | Source expansion; unusual 4NT examples excluded by settled rule |
