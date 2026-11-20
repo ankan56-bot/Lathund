@@ -1,0 +1,424 @@
+{
+  "catalog_type": "fixture_catalog_only_not_executable",
+  "source": "Lathund – Nya Bridgeskolan, chapter 9, printed pages 43–46",
+  "description": "Sequence-level response cases. These are not hand fixtures and do not assert executable engine behavior.",
+  "cases": [
+    {
+      "id": "response_1level_pass",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "P",
+      "source": "p43-44",
+      "meaning": "0–8 HP/STP",
+      "requirements": [
+        "weak response"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_1S",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "1S",
+      "source": "p43-44",
+      "meaning": "5+ spades, 9+ HP",
+      "requirements": [
+        "5+ spades",
+        "9+ HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_1NT",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "1NT",
+      "source": "p43-44",
+      "meaning": "9–12 HP, diamond stopper",
+      "requirements": [
+        "9–12 HP",
+        "diamond stopper"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_2C",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2C",
+      "source": "p43-44",
+      "meaning": "5+ clubs, 10+ HP",
+      "requirements": [
+        "5+ clubs",
+        "10+ HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_cuebid_2D",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2D",
+      "source": "p43-44",
+      "meaning": "10+ HP, forcing cue-bid",
+      "requirements": [
+        "10+ HP",
+        "forcing"
+      ],
+      "status": "needs_sequence_validation"
+    },
+    {
+      "id": "response_1level_raise_2H",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2H",
+      "source": "p43-44",
+      "meaning": "3+ heart support, 6–10 STP",
+      "requirements": [
+        "3+ hearts",
+        "6–10 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_3H",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "3H",
+      "source": "p43-44",
+      "meaning": "3+ heart support, 11–12 STP",
+      "requirements": [
+        "3+ hearts",
+        "11–12 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_1level_3NT",
+      "auction": [
+        "1D",
+        "1H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "3NT",
+      "source": "p43-44",
+      "meaning": "diamond stopper, 13–16 HP",
+      "requirements": [
+        "diamond stopper",
+        "13–16 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "continuation_1S_1NT",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "1NT",
+      "source": "p44-45",
+      "meaning": "diamond stopper, 10–13 HP",
+      "requirements": [
+        "diamond stopper",
+        "10–13 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "continuation_1S_2C",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "2C",
+      "source": "p44-45",
+      "meaning": "4+ clubs, 10–16 HP",
+      "requirements": [
+        "4+ clubs",
+        "10–16 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "continuation_1S_2D",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "2D",
+      "source": "p44-45",
+      "meaning": "14–16 HP, forcing",
+      "requirements": [
+        "14–16 HP",
+        "forcing"
+      ],
+      "status": "needs_sequence_validation"
+    },
+    {
+      "id": "continuation_1S_2H",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "2H",
+      "source": "p44-45",
+      "meaning": "6 hearts, 11–13 HP",
+      "requirements": [
+        "6 hearts",
+        "11–13 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "continuation_1S_2S",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "2S",
+      "source": "p44-45",
+      "meaning": "3+ spade support, 11–13 STP",
+      "requirements": [
+        "3+ spades",
+        "11–13 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "continuation_1S_2NT",
+      "auction": [
+        "1D",
+        "1H",
+        "P",
+        "1S",
+        "P"
+      ],
+      "next_seat": "N",
+      "call": "2NT",
+      "source": "p44-45",
+      "meaning": "diamond stopper, 14–16 HP",
+      "requirements": [
+        "diamond stopper",
+        "14–16 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_2level_pass",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "P",
+      "source": "p45",
+      "meaning": "0–9 HP/STP",
+      "requirements": [
+        "weak response"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_2level_2H",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2H",
+      "source": "p45",
+      "meaning": "5+ hearts, 10+ HP",
+      "requirements": [
+        "5+ hearts",
+        "10+ HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_2level_cuebid_2S",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2S",
+      "source": "p45",
+      "meaning": "forcing cue-bid, 10+ HP",
+      "requirements": [
+        "10+ HP",
+        "forcing"
+      ],
+      "status": "needs_sequence_validation"
+    },
+    {
+      "id": "response_2level_2NT",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2NT",
+      "source": "p45",
+      "meaning": "spade stopper, 10–12 HP",
+      "requirements": [
+        "spade stopper",
+        "10–12 HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "response_2level_3D",
+      "auction": [
+        "1S",
+        "2D",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "3D",
+      "source": "p45",
+      "meaning": "3+ diamond support, 8–11 STP",
+      "requirements": [
+        "3+ diamonds",
+        "8–11 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "nt_overcall_2C_ask",
+      "auction": [
+        "1NT",
+        "2C",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2D",
+      "source": "p43",
+      "meaning": "asks for longest major",
+      "requirements": [
+        "asking bid"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "nt_overcall_2C_weak_2H",
+      "auction": [
+        "1NT",
+        "2C",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2H",
+      "source": "p43",
+      "meaning": "4+ heart support, 0–8 STP",
+      "requirements": [
+        "4+ hearts",
+        "0–8 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "nt_overcall_2C_jump_3S",
+      "auction": [
+        "1NT",
+        "2C",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "3S",
+      "source": "p43",
+      "meaning": "4+ spade support, 9–11 STP",
+      "requirements": [
+        "4+ spades",
+        "9–11 STP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "nt_overcall_2H_new_suit_2S",
+      "auction": [
+        "1NT",
+        "2H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "2S",
+      "source": "p43",
+      "meaning": "5+ spades, 10+ HP",
+      "requirements": [
+        "5+ spades",
+        "10+ HP"
+      ],
+      "status": "source_only"
+    },
+    {
+      "id": "nt_overcall_2H_raise_3H",
+      "auction": [
+        "1NT",
+        "2H",
+        "P"
+      ],
+      "next_seat": "S",
+      "call": "3H",
+      "source": "p43",
+      "meaning": "3+ heart support, 8–11 STP",
+      "requirements": [
+        "3+ hearts",
+        "8–11 STP"
+      ],
+      "status": "source_only"
+    }
+  ]
+}
