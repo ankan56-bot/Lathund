@@ -371,7 +371,7 @@
       "status": "source_only"
     },
     {
-      "id": "advancer_cuebid_2D_ask",
+      "id": "doubler_after_advancer_cuebid_ask",
       "auction": [
         "1D",
         "X",
@@ -386,7 +386,7 @@
       "status": "source_only"
     },
     {
-      "id": "advancer_cuebid_2D_2S",
+      "id": "doubler_after_advancer_cuebid_2S",
       "auction": [
         "1D",
         "X",
@@ -401,7 +401,7 @@
       "status": "source_only"
     },
     {
-      "id": "advancer_cuebid_2D_2NT",
+      "id": "doubler_after_advancer_cuebid_2NT",
       "auction": [
         "1D",
         "X",
@@ -416,7 +416,7 @@
       "status": "source_only"
     },
     {
-      "id": "advancer_cuebid_2D_3C",
+      "id": "doubler_after_advancer_cuebid_3C",
       "auction": [
         "1D",
         "X",
