@@ -1,0 +1,64 @@
+{
+  "module_id": "mothand.overcalls.source",
+  "status": "source_extraction_only",
+  "source": {
+    "title": "Lathund - Nya Bridgeskolan",
+    "chapter": 9,
+    "printed_pages": [41, 42],
+    "notes": "Source transcription. Do not activate without review against settled system rules."
+  },
+  "rules": [
+    {
+      "rule_id": "mothand.overcall.suit_1_level",
+      "type": "suit_overcall",
+      "level": 1,
+      "strength": { "unit": "HP", "min": 10, "max": 16 },
+      "suit_length": { "min": 5 },
+      "source_text": "Inkliv på entricksnivån: minst femkortsfärg, 10-16 hp."
+    },
+    {
+      "rule_id": "mothand.overcall.suit_2_level",
+      "type": "suit_overcall",
+      "level": 2,
+      "strength": { "unit": "HP", "min": 10, "max": 16 },
+      "suit_length": { "min": 6, "qualifier": "normally" },
+      "source_text": "Inkliv på tvåtricksnivån: normalt minst sexkortsfärg, 10-16 hp."
+    },
+    {
+      "rule_id": "mothand.overcall.1nt",
+      "type": "notrump_overcall",
+      "bid": "1NT",
+      "strength": { "unit": "HP", "min": 15, "max": 17 },
+      "shape": "balanced",
+      "stopper": { "required_in": "opponents_opening_suit" },
+      "source_text": "Inkliv med 1NT: 15-17 hp, jämn hand, håll i öppningsfärgen."
+    },
+    {
+      "rule_id": "mothand.overcall.takeout_double_standard",
+      "type": "takeout_double",
+      "strength": { "unit": "HP", "min": 12 },
+      "distribution": {
+        "unbid_suits_min_length": 3,
+        "opponents_suit_length": { "min": 0, "max": 2, "qualifier": "normally" }
+      },
+      "source_text": "UD: minst 12 hp, minst tre kort i alla objudna färger, normalt 0-2 kort i motståndarnas färg."
+    },
+    {
+      "rule_id": "mothand.overcall.takeout_double_strong",
+      "type": "takeout_double",
+      "strength": { "unit": "HP", "min": 17 },
+      "distribution": "any",
+      "balanced_hand_note": "The printed source parenthetical says 18+ HP if balanced.",
+      "source_text": "Alternativt minst 17 hp oavsett fördelning (18+ hp om balanserad hand)."
+    },
+    {
+      "rule_id": "mothand.overcall.takeout_double_exclusions",
+      "type": "takeout_double_exclusion",
+      "exclusions": [
+        "five_card_major",
+        "six_card_minor"
+      ],
+      "source_text": "Gör inte en UD med femkorts högfärg eller sexkorts lågfärg."
+    }
+  ]
+}
