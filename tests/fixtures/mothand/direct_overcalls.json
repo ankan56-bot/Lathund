@@ -1,0 +1,53 @@
+{
+  "suite_id": "mothand.direct_overcalls.source_smoke",
+  "status": "fixture_catalog_only_not_executable",
+  "source": "Lathund chapter 9, printed pages 41-42",
+  "hcp_values": { "A": 4, "K": 3, "Q": 2, "J": 1 },
+  "fixtures": [
+    {
+      "id": "natural_1level_overcall_accept",
+      "auction": ["1D", "1H"],
+      "hand": { "H": "AKQJ2", "D": "987", "C": "76", "S": "543" },
+      "expected": { "rule_id": "mothand.overcall.suit_1_level", "accepted": true, "hcp": 10, "suit_length": 5 }
+    },
+    {
+      "id": "natural_2level_nonjump_overcall_accept",
+      "auction": ["1D", "2C"],
+      "hand": { "C": "AKQJ32", "D": "987", "H": "54", "S": "76" },
+      "expected": { "rule_id": "mothand.overcall.suit_2_level", "accepted": true, "hcp": 10, "suit_length": 6, "jump": false }
+    },
+    {
+      "id": "natural_1nt_overcall_accept",
+      "auction": ["1C", "1NT"],
+      "hand": { "C": "AK23", "H": "KQJ", "D": "Q87", "S": "543" },
+      "expected": { "rule_id": "mothand.overcall.1nt", "accepted": true, "hcp": 15, "balanced": true, "stopper_in": "C" }
+    },
+    {
+      "id": "takeout_double_shape_accept",
+      "auction": ["1S", "X"],
+      "hand": { "H": "AJ87", "D": "KQ87", "C": "QJ87", "S": "2" },
+      "expected": { "rule_id": "mothand.overcall.takeout_double_standard", "accepted": true, "hcp": 13, "unbid_suits_min_length": 3, "opponents_suit_length": 1 }
+    },
+    {
+      "id": "weak_jump_overcall_accept",
+      "auction": ["1H", "2S"],
+      "hand": { "S": "AKQ763", "C": "87", "D": "98", "H": "542" },
+      "expected": { "rule_id": "mothand.jump_overcall.2_in_suit", "accepted": true, "hcp": 9, "suit_length": 6, "jump": true }
+    }
+  ],
+  "negative_checks": [
+    { "id": "1level_4card_reject", "rule": "mothand.overcall.suit_1_level", "reason": "less than 5 cards" },
+    { "id": "1level_9hp_reject", "rule": "mothand.overcall.suit_1_level", "reason": "below source range" },
+    { "id": "2level_5card_reject", "rule": "mothand.overcall.suit_2_level", "reason": "below normally required 6 cards" },
+    { "id": "1nt_14hp_reject", "rule": "mothand.overcall.1nt", "reason": "below source range" },
+    { "id": "1nt_no_stopper_reject", "rule": "mothand.overcall.1nt", "reason": "missing stopper in opening suit" },
+    { "id": "weak_jump_11hp_reject", "rule": "mothand.jump_overcall.2_in_suit", "reason": "above source weak-jump range" },
+    { "id": "takeout_double_shape_reject", "rule": "mothand.overcall.takeout_double_standard", "reason": "one unbid suit has fewer than 3 cards" }
+  ],
+  "notes": [
+    "These fixtures are examples of rule constraints only; no bid engine exists yet to execute them.",
+    "Each fixture is a separate hand and does not represent a full deal.",
+    "Hand totals must be checked for 13 cards and HCP before use.",
+    "Suit codes use C/D/H/S; rank strings use A/K/Q/J/T/9-2."
+  ]
+}
