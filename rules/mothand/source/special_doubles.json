@@ -1,0 +1,57 @@
+{
+  "module_id": "mothand.special_doubles.source",
+  "status": "source_extraction_only",
+  "source": {
+    "title": "Lathund - Nya Bridgeskolan",
+    "chapter": 9,
+    "printed_pages": [48]
+  },
+  "rules": [
+    {
+      "rule_id": "mothhand.responsive_double",
+      "type": "responsive_double",
+      "context": "opponents have found a fit",
+      "meaning": "A type of takeout double asking partner to further describe their hand",
+      "sequence_example": "1D - X - 2D - ?",
+      "responses": [
+        { "bid": "Pass", "meaning": "allowed" },
+        { "bid": "X", "meaning": "6+ HP; asks partner to choose a suit" },
+        { "bid": "2H_or_2S", "meaning": "at least 5-card suit, 6-10 STP" },
+        { "bid": "3C", "meaning": "at least 5-card suit, 8-11 STP" },
+        { "bid": "3H_or_3S", "meaning": "at least 5-card suit, 11-12 STP" },
+        { "bid": "4H_or_4S", "meaning": "at least 5-card suit, 13-16 STP" }
+      ],
+      "source_text": "Responsiv D is used when opponents have found a common trump suit; it is a kind of UD and asks partner to describe further."
+    },
+    {
+      "rule_id": "mothhand.lead_double",
+      "type": "lead_directing_double",
+      "context": "double a bid that does not show the suit being bid",
+      "meaning": "Shows strength in the bid suit, normally at least 5-card suit",
+      "examples": [
+        {
+          "sequence_context": "1NT - Pass - 2C - ?",
+          "double_meaning": "Good, at least 5-card clubs"
+        },
+        {
+          "sequence_context": "1NT - Pass - 2H - ?",
+          "double_meaning": "Good, at least 5-card hearts"
+        }
+      ],
+      "source_text": "Lead-directing double: shows strength in the bid suit and normally at least 5 cards."
+    },
+    {
+      "rule_id": "mothhand.lightner_double",
+      "type": "lightner_double",
+      "context": "normally only against a slam contract",
+      "meaning": "Requests an unusual lead; doubler often has a void",
+      "example_meaning": "In the source example, double asks for a heart lead to reveal the void.",
+      "source_text": "A lead-directing double normally used only against slam, asking partner for an unusual lead; often based on a void."
+    }
+  ],
+  "validation_required": [
+    "Responsive double contexts must be explicitly recognized; do not apply as a generic double.",
+    "Lead-directing doubles require the doubled bid to not show the suit.",
+    "Lightner double is a separate slam-only convention and must not be merged with ordinary lead-directing doubles."
+  ]
+}
