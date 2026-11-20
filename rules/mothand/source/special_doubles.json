@@ -8,7 +8,7 @@
   },
   "rules": [
     {
-      "rule_id": "mothhand.responsive_double",
+      "rule_id": "mothand.responsive_double",
       "type": "responsive_double",
       "context": "opponents have found a fit",
       "meaning": "A type of takeout double asking partner to further describe their hand",
@@ -24,7 +24,7 @@
       "source_text": "Responsiv D is used when opponents have found a common trump suit; it is a kind of UD and asks partner to describe further."
     },
     {
-      "rule_id": "mothhand.lead_double",
+      "rule_id": "mothand.lead_double",
       "type": "lead_directing_double",
       "context": "double a bid that does not show the suit being bid",
       "meaning": "Shows strength in the bid suit, normally at least 5-card suit",
@@ -41,7 +41,7 @@
       "source_text": "Lead-directing double: shows strength in the bid suit and normally at least 5 cards."
     },
     {
-      "rule_id": "mothhand.lightner_double",
+      "rule_id": "mothand.lightner_double",
       "type": "lightner_double",
       "context": "normally only against a slam contract",
       "meaning": "Requests an unusual lead; doubler often has a void",
