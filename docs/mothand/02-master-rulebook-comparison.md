@@ -25,7 +25,7 @@ The master rulebook v11 specifies:
 | Takeout double | Summary exists 12+ correct shape or 17+ | Review all distribution conditions |
 | Jump overcalls | Source detail available | Compare exact levels and automatic length filter |
 | Two-suited overcalls | Source examples available | Verify exact suit combinations/auction legality |
-| Defense against weak openings | Existing master has a dormant STÖRD/preempt section; MOTHAND source needs separate review | Don't merge module contexts |
+| Defense against opponents' weak openings (MOTHAND) | Source p.42 is separate from the master-rulebook STÖRD weak-opening-interference module | Review the MOTHAND 2NT and suit-overcall rules independently; never merge the contexts |
 | Responses after overcall | Lathund examples extracted | Sequence-by-sequence expansion |
 | Responses after UD | Examples extracted | Match exact opener/partner roles and forcing status |
 | Responsive D | Source-only extraction | Confirm activation conditions and double type |
@@ -35,7 +35,7 @@ The master rulebook v11 specifies:
 | Unusual 2NT/4NT | Source-only extraction | Review conflict with settled 4NT rule; do not activate |
 | Law and sacrifice | Source guidelines | Not automatic bidding permission; requires policy |
 
-## 3. Chapter 8 source-to-master comparison
+### Context distinction: weak openings\nThe Lathund chapter 9 MOTHAND examples (opponents open weak; our side overcalls) include natural 2NT with 15–17 (18) HP and a stopper, plus suit overcalls. The Masterregelbok chapter 6 STÖRD section concerns our side having opened weak and opponents intervening; its 2NT convention is a different sequence and is MANUELL KONTROLL in V1. These are not the same rule or auction context.\n\n## 3. Chapter 8 source-to-master comparison
 
 Chapter 8 source examples are extracted into docs/stord/01-lathund-source-inventory.md. The master-rulebook currently leaves STÖRD as manual/module switching in V1. Therefore:
 - Do not implement or change existing STÖRD rules while this comparison is being made.
