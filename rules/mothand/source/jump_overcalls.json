@@ -1,0 +1,40 @@
+{
+  "module_id": "mothand.jump_overcalls.source",
+  "status": "source_extraction_only",
+  "source": {
+    "title": "Lathund - Nya Bridgeskolan",
+    "chapter": 9,
+    "printed_pages": [42, 43]
+  },
+  "rules": [
+    {
+      "rule_id": "mothand.jump_overcall.2_in_suit",
+      "type": "jump_suit_overcall",
+      "bid_level": 2,
+      "suit_length": { "min": 6 },
+      "strength": { "unit": "HP", "min": 6, "max": 10 },
+      "source_text": "2 i färg = 6-kortsfärg, 6-10 hp."
+    },
+    {
+      "rule_id": "mothand.jump_overcall.3_in_suit",
+      "type": "jump_suit_overcall",
+      "bid_level": 3,
+      "suit_length": { "min": 7 },
+      "strength": { "unit": "HP", "min": 6, "max": 10 },
+      "source_text": "3 i färg = 7-kortsfärg, 6-10 hp."
+    },
+    {
+      "rule_id": "mothand.jump_overcall.4_in_suit",
+      "type": "jump_suit_overcall",
+      "bid_level": 4,
+      "suit_length": { "min": 8 },
+      "strength": { "unit": "HP", "min": 6, "max": 10 },
+      "source_text": "4 i färg = 8-kortsfärg, 6-10 hp."
+    }
+  ],
+  "validation_required": [
+    "Verify the bid is actually a jump in the current auction.",
+    "Verify exact suit and level legality for each sequence.",
+    "Do not expand these definitions to other levels by interpolation."
+  ]
+}
