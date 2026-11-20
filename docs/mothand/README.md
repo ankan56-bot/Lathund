@@ -32,6 +32,7 @@ This repository is being built from the source material and the user's settled s
 | Takeout double catalog | `tests/fixtures/mothand/takeout_double_continuations.json` | 31 source-derived auction cases; no hand fixtures yet |
 | Balancing sequence map | `docs/mothand/08-balancing-sequence-map.md` | Source expansion; unusual 4NT examples excluded by settled rule |
 | Balancing catalog | `tests/fixtures/mothand/balancing_sequences.json` | 12 source-derived auction candidates; no hand fixtures yet |
+| Source ambiguities register | `docs/mothand/09-source-ambiguities-register.md` | 12 ambiguity/conflict items; explicit handling |
 | Direct takeout-double fixtures | `tests/fixtures/mothand/direct_takeout_doubles.json` | 4 hand fixtures validated |
 
 ## Next work
