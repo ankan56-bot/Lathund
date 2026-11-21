@@ -5,7 +5,7 @@ import { evaluateAdvancerAfterTakeoutDouble } from "../../src/competitive/advanc
 const hand=(C,D,H,S)=>({C,D,H,S});
 
 test("exact 1D-X-Pass responder sequence accepts weak major response",()=>{
- const h=hand(["2","3","4"],["5","6","7"],["A","3","4"],["8","9","10","J"]);
+ const h=hand(["2","3","4"],["5","6","7"],["A","3","4","5"],["8","9","10"]);
  const r=evaluateAdvancerAfterTakeoutDouble({openingSuit:"D",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="1♥"&&c.ruleId==="COMP_ADV_1LEVEL_MAJOR"));
 });
