@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const doc=fs.readFileSync(path.join(process.cwd(),"docs/mothand/09-source-ambiguities-register.md"),"utf8"));
-const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures/mothand/direct_overcall_strength_quality_conflict.json"),"utf8");
+const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures/mothand/direct_overcall_strength_quality_conflict.json"),"utf8"));
 
 test("direct-overcall source conflict remains explicitly unresolved",()=>{
  assert.equal(fixture.status,"source_review_only");
