@@ -12,7 +12,7 @@ The coverage audit in `docs/competitive/16-sequence-coverage-audit.md` lists exa
 - Opponents open weak 2♠ — generic source categories mapped to legal candidate calls; exact meanings, ranges and priorities remain manual (doc 24).
 - Opponents open 3-level preempt — source examples and legality need individual extraction.
 - Opponents open 4-level preempt — source examples and legality need individual extraction.
-- Responses after partner's overcall of a weak opening: each auction/level separately.
+- Response after exact opponents 3♦ preempt, our 3♥ overcall, Pass: source example cataloged (doc 26), but manual review only. Other preempt overcalls remain separate gaps.
 
 **Rule:** The weak-2♥ example is not suit-rotated. These are separate source retrieval tasks.
 
@@ -71,3 +71,6 @@ For every gap, record:
 6. Preempts at 3/4 levels and sacrifice/Law material.
 
 No automatic rule is added until all quality-gate items in `03-sequence-expansion-worklist.md` pass.
+
+
+Exact response after 3♦ preempt and 3♥ overcall is cataloged in doc 26. This is one source example only; no suit/level rotation and no activation.
