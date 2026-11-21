@@ -39,6 +39,7 @@ This repository is being built from the source material and the user's settled s
 | Responsive double exact 1♦–X–2♦–? | `docs/mothand/11-responsive-double-after-opponents-raise.md` | Source table cataloged; manual-review only; no activation |
 | Lead-directing double exact 1NT–Pass–2♣/2♥–? | `docs/mothand/12-lead-directing-doubles-exact-1nt-contexts.md` | Exact source examples cataloged; manual-review only; no activation |
 | Two-suited overcall source examples | `docs/mothand/13-two-suited-overcall-source-examples.md` | Four exact source contexts cataloged; manual-review only; no activation |
+| Lightner double source note | `docs/mothand/14-lightner-double-source-note.md` | Source definition cataloged; no exact trigger/lead algorithm; inactive |
 
 ## Next work
 1. Compare each extracted item with the current Masterregelbok and existing repository rules.
