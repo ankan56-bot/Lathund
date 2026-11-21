@@ -15,7 +15,7 @@ test("simple two-level overcalls are not classified as jump overcalls",()=>{
 });
 
 test("two-level simple overcall is available after 1-heart opening for lower suits",()=>{
- const h=hand(["2","3","4"],["A","K","Q","4","5","6"],["7","8"],["9","10"]);
+ const h=hand(["2","3","4"],["A","K","Q","J","5","6"],["7","8"],["9","10"]);
  const r=evaluateDirectOvercalls({openingSuit:"H",hand:h});
  assert.ok(r.candidates.some(x=>x.action==="2♦"&&x.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
 });
