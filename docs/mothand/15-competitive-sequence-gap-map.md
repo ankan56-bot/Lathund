@@ -10,7 +10,7 @@ The coverage audit in `docs/competitive/16-sequence-coverage-audit.md` lists exa
 ### A. Defense against preempts
 - Opponents open weak 2♦ — generic source categories mapped to legal candidate calls; exact meanings, ranges and priorities remain manual (doc 24).
 - Opponents open weak 2♠ — generic source categories mapped to legal candidate calls; exact meanings, ranges and priorities remain manual (doc 24).
-- Opponents open 3-level preempt — source examples and legality need individual extraction.
+- Opponents open 3-level preempt — legal call windows inventoried in doc 27; exact meanings/source examples still missing.
 - Opponents open 4-level preempt — source examples and legality need individual extraction.
 - Response after exact opponents 3♦ preempt, our 3♥ overcall, Pass: source example cataloged (doc 26), but manual review only. Other preempt overcalls remain separate gaps.
 
@@ -74,3 +74,6 @@ No automatic rule is added until all quality-gate items in `03-sequence-expansio
 
 
 Exact response after 3♦ preempt and 3♥ overcall is cataloged in doc 26. This is one source example only; no suit/level rotation and no activation.
+
+
+The legal call windows after all 3-/4-level preempts are listed in doc 27 and checked structurally by the catalog legality test. This is only auction-order validation; no bid meanings are assigned.
