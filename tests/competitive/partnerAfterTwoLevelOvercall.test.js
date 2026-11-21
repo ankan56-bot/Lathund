@@ -22,7 +22,7 @@ test("2NT requires 10-12 and spade stopper",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
 test("3D support needs 3+ and supplied 8-11 STP",()=>{
- const h=hand(["A","3","4"],["K","Q","3","4"],["2","3","4"],["J","3","4","5"]);
+ const h=hand(["A","3","4"],["K","Q","3","4"],["2","3","4"],["J","3","4"]);
  const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:h,stp:10});
  assert.ok(r.candidates.some(c=>c.action==="3♦"));
  assert.ok(!r.candidates.some(c=>c.action==="3♦"&&c.status==="manual_review"));
