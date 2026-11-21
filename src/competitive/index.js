@@ -4,3 +4,4 @@ export { evaluateDoublerRebidAfterWeakResponse } from "./doublerRebidAfterWeakRe
 export { evaluateDoublerAfterAdvancerCueBid } from "./doublerAfterAdvancerCueBid.js";
 export { evaluateBalancingAfterOneHeart } from "./balancingAfterOneHeart.js";
 export { evaluateOpenerPartnerAfterTakeoutDouble } from "./openerPartnerAfterTakeoutDouble.js";
+export { evaluatePartnerAfterTwoLevelOvercall } from "./partnerAfterTwoLevelOvercall.js";
