@@ -1,0 +1,122 @@
+{
+  "module": "mothand.takeout_double_response_v13_crosscheck",
+  "status": "source_review_only",
+  "exact_sequences": [
+    {
+      "auction": [
+        "1D",
+        "X",
+        "Pass",
+        "?"
+      ],
+      "responses": [
+        {
+          "family": "cheap_suit",
+          "range": "0–9 HP",
+          "length": "4+"
+        },
+        {
+          "family": "1NT",
+          "range": "6–10 HP",
+          "stopper": "D"
+        },
+        {
+          "family": "cue",
+          "range": "10+ HP"
+        },
+        {
+          "family": "jump_major",
+          "range": "6–10 STP",
+          "length": "5+"
+        },
+        {
+          "family": "2NT",
+          "range": "11–12 HP",
+          "stopper": "D"
+        },
+        {
+          "family": "3C",
+          "range": "10–12 STP",
+          "length": "5+"
+        },
+        {
+          "family": "3level_major",
+          "range": "11–12 STP",
+          "length": "5+"
+        },
+        {
+          "family": "3NT",
+          "range": "13–16 HP",
+          "stopper": "D"
+        },
+        {
+          "family": "4major",
+          "range": "13–16 HP",
+          "length": "5+"
+        },
+        {
+          "family": "strong_pass",
+          "length": "5+ opener suit",
+          "strength": "undefined",
+          "status": "manual"
+        }
+      ]
+    },
+    {
+      "auction": [
+        "1D",
+        "X",
+        "Pass",
+        "1H",
+        "Pass",
+        "?"
+      ],
+      "responses": [
+        {
+          "family": "Pass",
+          "range": "12–16 HP/STP",
+          "status": "manual_metric_ambiguous"
+        },
+        {
+          "family": "1S/2C",
+          "range": "17+ HP",
+          "length": "5+"
+        },
+        {
+          "family": "1NT",
+          "range": "18–20 HP",
+          "shape": "balanced",
+          "stopper": "D"
+        },
+        {
+          "family": "2H",
+          "range": "17–19 STP",
+          "support": "4+"
+        },
+        {
+          "family": "2NT",
+          "range": "21–23 HP",
+          "shape": "balanced",
+          "stopper": "D"
+        },
+        {
+          "family": "3H",
+          "range": "20–21 STP",
+          "support": "4+"
+        },
+        {
+          "family": "4H",
+          "range": "22+ STP",
+          "support": "4+"
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    "Exact sequence scope only",
+    "No HP/STP substitution",
+    "Missing STP stays manual",
+    "Stopper must be explicit",
+    "No selected bid or module activation"
+  ]
+}
