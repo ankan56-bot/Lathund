@@ -1,0 +1,126 @@
+{
+  "module": "mothand.weak_preempt_2d_2s_context_mapping",
+  "status": "source_category_mapping_manual_only",
+  "evidence": {
+    "source_file": "rules/mothand/source/defense_vs_preempts.json",
+    "chapter": 9,
+    "printed_pages": [
+      42,
+      43
+    ],
+    "source_availability": "EXISTING_CATALOG_REFERENCE",
+    "original_pdf_independently_verified": false
+  },
+  "contexts": [
+    {
+      "opening": "2D",
+      "candidates": [
+        {
+          "bid": "X",
+          "category": "takeout_double",
+          "status": "manual_review"
+        },
+        {
+          "bid": "2H",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "2S",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3C",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3D",
+          "category": "cue_bid",
+          "meaning_unresolved": true,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3H",
+          "category": "jump_major",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3S",
+          "category": "jump_major",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "2NT",
+          "category": "notrump_overcall",
+          "stopper_required": "diamonds",
+          "status": "manual_review"
+        }
+      ]
+    },
+    {
+      "opening": "2S",
+      "candidates": [
+        {
+          "bid": "X",
+          "category": "takeout_double",
+          "status": "manual_review"
+        },
+        {
+          "bid": "3C",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3D",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3H",
+          "category": "suit_overcall",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3S",
+          "category": "cue_bid",
+          "meaning_unresolved": true,
+          "status": "manual_review"
+        },
+        {
+          "bid": "4H",
+          "category": "jump_major",
+          "exact_context_range": null,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3NT",
+          "category": "not_explicit_in_extracted_generic_table",
+          "status": "manual_review"
+        },
+        {
+          "bid": "2NT",
+          "category": "illegal_after_2S",
+          "status": "excluded"
+        }
+      ]
+    }
+  ],
+  "guardrails": [
+    "No suit rotation",
+    "No activation",
+    "No exact ranges inferred",
+    "2H example remains separate",
+    "OSTÖRD untouched",
+    "4NT is ace/key-card ask, never natural"
+  ]
+}
