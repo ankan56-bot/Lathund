@@ -7,7 +7,7 @@ test("exact balancing 1H-P-P context only",()=>{
  assert.equal(evaluateBalancingAfterOneHeart({auction:["1♠","Pass","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("balancing 1S shows 5+ and 8-14 HP",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
+ const h=hand(["A","3"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="1♠"&&c.status==="candidate"));
 });
@@ -22,7 +22,7 @@ test("balancing 2NT requires 19-21 balanced and heart stopper",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
 test("unclear balancing double remains manual",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
+ const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="X"&&c.status==="manual_review"));
 });
