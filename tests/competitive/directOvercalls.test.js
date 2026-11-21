@@ -88,3 +88,15 @@ test("natural 1NT overcall boundaries require balanced 15-17 and stopper",()=>{
  const high=evaluateDirectOvercalls({openingSuit:"C",hand:balanced18,stoppers:{C:true}});
  assert.ok(!high.candidates.some(c=>c.action==="1NT"));
 });
+
+test("distributional takeout double requires 3+ in every unbid suit and 0-2 opener suit",()=>{
+ const qualify=hand(["2","3"],["A","K","3","4"],["Q","J","3"],["K","3","4","5"]);
+ const r=evaluateDirectOvercalls({openingSuit:"C",hand:qualify});
+ assert.ok(r.candidates.some(c=>c.action==="X"&&c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+ const threeOpening=hand(["2","3","4"],["A","K","3","4"],["Q","J","3"],["K","3","4"]);
+ const r2=evaluateDirectOvercalls({openingSuit:"C",hand:threeOpening});
+ assert.ok(!r2.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+ const shortUnbid=hand(["2","3"],["A","K","3","4"],["Q","J","10","9","8"],["K","3"]);
+ const r3=evaluateDirectOvercalls({openingSuit:"C",hand:shortUnbid});
+ assert.ok(!r3.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+});
