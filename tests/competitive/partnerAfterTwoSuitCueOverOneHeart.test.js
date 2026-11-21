@@ -12,7 +12,7 @@ test("2NT is lower-suit ask",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
 test("2S preference remains manual when metric ambiguous",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4","5"],["K","3","4"],["Q","3","4"],["J","3","4"]);
  const r=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"&&c.status==="manual_review"));
 });
