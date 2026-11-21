@@ -47,3 +47,18 @@ test("2H and 3C new-suit responses require 5+ and 10+ HP",()=>{
  const r4=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fourClubs});
  assert.ok(!r4.candidates.some(c=>c.action==="3♣"));
 });
+
+test("2NT and 3NT HP bands use the spade stopper",()=>{
+ const twelve=hand(["A","K","Q"],["K","3","4","5"],["2","3","4"],["2","3","4"]);
+ const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:twelve,stoppers:{S:true}});
+ assert.ok(r.candidates.some(c=>c.action==="2NT"));
+ const nine=hand(["A","K","3"],["Q","3","4","5"],["2","3","4"],["2","3","4"]);
+ const r2=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:nine,stoppers:{S:true}});
+ assert.ok(!r2.candidates.some(c=>c.action==="2NT"));
+ const sixteen=hand(["A","K","Q"],["A","K","3","4"],["2","3","4"],["2","3","4"]);
+ const r3=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:sixteen,stoppers:{S:true}});
+ assert.ok(r3.candidates.some(c=>c.action==="3NT"));
+ const seventeen=hand(["A","K","Q"],["A","K","J","3"],["2","3","4"],["2","3","4"]);
+ const r4=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:seventeen,stoppers:{S:true}});
+ assert.ok(!r4.candidates.some(c=>c.action==="3NT"));
+});
