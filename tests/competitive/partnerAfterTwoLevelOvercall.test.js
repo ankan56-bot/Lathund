@@ -32,3 +32,18 @@ test("3NT needs 13-16 HP and stopper",()=>{
  const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:h,stoppers:{S:true}});
  assert.ok(r.candidates.some(c=>c.action==="3NT"));
 });
+
+test("2H and 3C new-suit responses require 5+ and 10+ HP",()=>{
+ const fiveHearts10=hand(["A","3","4"],["K","3"],["Q","J","10","9","8"],["2","3","4"]);
+ const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fiveHearts10});
+ assert.ok(r.candidates.some(c=>c.action==="2♥"));
+ const fiveHearts9=hand(["A","3","4"],["3","4"],["K","Q","J","10","9"],["2","3","4"]);
+ const r2=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fiveHearts9});
+ assert.ok(!r2.candidates.some(c=>c.action==="2♥"));
+ const fiveClubs=hand(["A","K","Q","J","3"],["2","3"],["4","5","6"],["7","8","9"]);
+ const r3=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fiveClubs});
+ assert.ok(r3.candidates.some(c=>c.action==="3♣"));
+ const fourClubs=hand(["A","K","Q","J"],["2","3"],["4","5","6","7"],["8","9"]);
+ const r4=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fourClubs});
+ assert.ok(!r4.candidates.some(c=>c.action==="3♣"));
+});
