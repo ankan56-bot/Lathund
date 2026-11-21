@@ -47,3 +47,5 @@ This repository is being built from the source material and the user's settled s
 3. Build a sequence-specific test matrix (exact auction, legal bid, meaning, range, length, distribution, forcing status, partner continuations).
 4. Continue sequence-by-sequence expansion and build hand fixtures.
 5. Only then activate rule modules.
+
+| Competitive sequence gap map | `docs/mothand/15-competitive-sequence-gap-map.md` | Worklist for uncataloged contexts; no new rules activated |
