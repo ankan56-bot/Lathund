@@ -33,3 +33,5 @@ This register separates source wording from project decisions. Nothing here chan
 All entries above are review items or settled exclusions. None is silently converted into an automatic rule.
 
 | M-17 | Direct overcall strength / suit quality | Prior settled NS decision: general simple overcall 12–17 HP; 1♥/1♠ special 10+ HP with good 5+ suit; two-level otherwise 12–17. Masterregelbook v13 table 186 states 1-level 10–16 HP, 5+ cards; 2-level normally 6+ and 10–16. | Conflict retained; candidate evaluator not activated. Exact sequence-specific precedence must be reconciled. Good-suit definition remains the settled user definition (2 top honors A/K/Q/J, or 1 honor + 2 intermediates 10/9/8). |
+
+| M-18 | Pass after 1♠–2♦ | Exact source context shows 0–9 HP/STP, metric ambiguous; Masterregelbook v13 table 187 generic pass is 0–8. | 9-point boundary remains MANUAL; no generic override. |
