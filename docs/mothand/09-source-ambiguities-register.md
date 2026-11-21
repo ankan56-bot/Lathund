@@ -39,3 +39,5 @@ All entries above are review items or settled exclusions. None is silently conve
 
 | M-19 | Repeated takeout double, chapter 9 pp. 44–47 | Source says original doubler's second double is 17+ HP if partner has not shown strength, but exact auction trigger and partner continuation minimum are missing. | Trigger catalog doc 29; manual only; no continuation threshold or shape invented. |
 | M-20 | 1NT–2♣ longest-major inquiry continuation | Source says 2♦ asks partner to show longest major but extracted continuation table is absent. | Doc 30 and empty fixture; no response invented; source retrieval required. |
+
+| M-21 | 1♦–X–1♥ response, club suit | Source bands overlap at 10 STP: 2♣ 6–10 and 3♣ 10–12. Priority at exactly 10 is unspecified. | Both 2♣ and 3♣ are manual at 10 STP; 2♣ candidate 6–9, 3♣ candidate 11–12. Regression test added. |
