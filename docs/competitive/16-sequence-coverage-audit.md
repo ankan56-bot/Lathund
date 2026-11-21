@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). Nine additional test files were added in this work stream (155 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
+- 146 Node tests passed in the previous verified green run (2026-11-21). Ten additional test files were added in this work stream (156 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -124,3 +124,6 @@ A deterministic 1,000-hand randomized test was added for the exact 1♦–1♥�
 
 
 Code review found a completeness bug in the exact two-suited-cue response module: the 2♠ preference branch could disappear when HP exceeded 10 but STP was absent, despite the source metric being unresolved HP/STP. The branch now remains manual in that case, with a regression fixture. This does not activate the rule or resolve the source ambiguity.
+
+
+Review of opener's partner after takeout double found an exact 10-STP overlap in club responses: 2♣ source band 6–10 and 3♣ band 10–12. Since the source does not resolve priority, both calls now remain manual at exactly 10 STP; candidate bands are split 6–9 and 11–12. M-21 and a regression test record this boundary.
