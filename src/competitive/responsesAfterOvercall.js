@@ -17,8 +17,10 @@ export function evaluateResponseToDirectOvercall({ openingSuit, overcallSuit, ha
   const support = m.lengths[overcallSuit];
   const actions = [];
 
-  if (m.hp <= 8) actions.push(candidate("Pass", "candidate", "COMP_RESP_PASS_WEAK",
-    "Source: 0–8 HP/STP; weak response.", { hp: m.hp }));
+  if (m.hp <= 8 && stp !== null && stp <= 8) actions.push(candidate("Pass", "candidate", "COMP_RESP_PASS_WEAK",
+    "Source weak pass range verified at 0–8 HP/STP.", { hp: m.hp, stp }));
+  else if (m.hp <= 8 && stp === null) actions.push(candidate("Pass", "manual_review", "COMP_RESP_PASS_WEAK",
+    "HP is 0–8, but source states HP/STP and STP is not supplied; keep manual.", { hp: m.hp, requiredStp: "0–8" }));
 
   if (m.lengths.S >= 5 && m.hp >= 9) actions.push(candidate("1♠", "candidate", "COMP_RESP_NEW_SUIT_1LEVEL",
     "Source: 5+ spades and 9+ HP.", { hp: m.hp, suitLength: m.lengths.S }));
