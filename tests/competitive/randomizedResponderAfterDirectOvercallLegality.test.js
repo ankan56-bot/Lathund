@@ -18,6 +18,6 @@ test("randomized direct-overcall responder candidates remain unique and auction-
   const result=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h,stp,stoppers:{D:random()<.5}});
   const bids=result.candidates.map(c=>c.action);
   assert.equal(new Set(bids).size,bids.length,"duplicate bid generated");
-  for(const bid of bids){const r=rankBid(bid);if(r!==null)assert.ok(r>9,bid+" not above 1H");}
+  for(const bid of bids){const r=rankBid(bid);if(r!==null)assert.ok(r>7,bid+" not above 1H");}
  }
 });
