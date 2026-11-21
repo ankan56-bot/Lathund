@@ -7,3 +7,4 @@ export { evaluateOpenerPartnerAfterTakeoutDouble } from "./openerPartnerAfterTak
 export { evaluatePartnerAfterTwoLevelOvercall } from "./partnerAfterTwoLevelOvercall.js";
 export { evaluatePartnerAfterOpponentTwoClubsOverOneNT } from "./partnerAfterOpponentTwoClubsOverOneNT.js";
 export { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "./partnerAfterOpponentTwoHeartsOverOneNT.js";
+export { evaluatePartnerAfterTwoSuitCueOverOneHeart } from "./partnerAfterTwoSuitCueOverOneHeart.js";
