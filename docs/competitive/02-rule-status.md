@@ -14,3 +14,4 @@
 | COMP_UNUSUAL_2NT_5_5 | 2NT two-suited action | Manual review | Detects 5–5 in lowest two unbid suits; no strength/sequence activation |
 | COMP_OPENER_REBID_1D_1H_P_1S | Opener rebid after responder's 1♠ | Executable candidates | Exact sequence only; STP/stoppers supplied; splinter disabled |
 | COMP_ADV_1D_X_P | Advancer after 1♦–X–Pass | Executable candidates | Exact sequence; STP/stoppers supplied; strong pass manual |
+| COMP_DOUBLER_REBID_1D_X_P_1H_P | Doubler rebid after 1♦–X–Pass–1♥–Pass | Executable candidates | Exact sequence; STP/stoppers supplied; Pass strength wording manual |
