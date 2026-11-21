@@ -11,7 +11,7 @@ test("2S and new minors show 5+ and 10+ HP",()=>{
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(r.candidates.some(c=>c.action==="3♣"));
- const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q","3"]);
+ const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q"]);
  const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});
  assert.ok(r2.candidates.some(c=>c.action==="3♦"));
 });
@@ -21,7 +21,7 @@ test("2NT no-support definition remains manual",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2NT"&&c.status==="manual_review"));
 });
 test("3H support is 3+ and 8-11 STP",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","J","10"],["2","3","4"]);
+ const h=hand(["A","3","4"],["K","3","4"],["Q","J","10"],["2","3","4","5"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h,stp:10});
  assert.ok(r.candidates.some(c=>c.action==="3♥"&&c.status==="candidate"));
 });
