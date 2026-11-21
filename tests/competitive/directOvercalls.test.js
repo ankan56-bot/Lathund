@@ -144,3 +144,10 @@ test("natural 2C over 1D is non-jump and restricted to 10-16 HP",()=>{
  const r3=evaluateDirectOvercalls({openingSuit:"D",hand:seventeen});
  assert.ok(!r3.candidates.some(c=>c.action==="2♣"&&c.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
 });
+
+test("balanced 18+ strong takeout double is a candidate",()=>{
+ const balanced18=hand(["2","3"],["A","K","J","3"],["Q","J","3"],["A","K","3","4"]);
+ const r=evaluateDirectOvercalls({openingSuit:"C",hand:balanced18});
+ assert.ok(r.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STRONG"&&c.status==="candidate"));
+ assert.ok(!r.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+});
