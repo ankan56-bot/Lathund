@@ -23,3 +23,4 @@
 | COMP_VS_1NT_2C_PASS | Partner after 1NT–2♣–Pass | Executable candidates + manual | Exact sequence; weak major responses manual due source caveat; STP supplied |
 | COMP_VS_1NT_2H_PASS | Partner after 1NT–2♥–Pass | Executable candidates + manual | Exact sequence; 2NT definition manual; STP supplied |
 | COMP_CUE_1H_2H_PASS | Partner after 1♥–2♥ two-suited cue | Executable candidates + manual | Exact sequence; preference metric manual; STP supplied |
+| COMP_UNUSUAL_1S_2NT_PASS | Partner after 1♠–2NT unusual | Manual review only | Exact sequence recorded; underlying unusual 2NT remains disabled; no activation |
