@@ -9,3 +9,4 @@ export { evaluatePartnerAfterOpponentTwoClubsOverOneNT } from "./partnerAfterOpp
 export { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "./partnerAfterOpponentTwoHeartsOverOneNT.js";
 export { evaluatePartnerAfterTwoSuitCueOverOneHeart } from "./partnerAfterTwoSuitCueOverOneHeart.js";
 export { evaluatePartnerAfterUnusualTwoNTOverOneSpade } from "./partnerAfterUnusualTwoNTOverOneSpade.js";
+export { evaluateOpenerRebidAfterNewSuit } from "./openerRebidAfterOvercall.js";
