@@ -7,7 +7,7 @@ test("only exact 1NT-2H-P sequence",()=>{
  assert.equal(evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♠","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("2S and new minors show 5+ and 10+ HP",()=>{
- const h=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","3","4"]);
+ const h=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","J","3"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(r.candidates.some(c=>c.action==="3♣"));
