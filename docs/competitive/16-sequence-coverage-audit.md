@@ -104,3 +104,6 @@ The exact response example after opponents' 3♦ preempt, our 3♥ overcall, and
 
 
 A structural legality test was added for the new source catalogs: it checks candidate-call uniqueness and that candidate contracts are above the current auction contract. This is a basic auction-order guard, not a semantic bidding test.
+
+
+Legal candidate-call windows after exact 3-/4-level preempts are cataloged in `docs/mothand/27-defense-vs-3-and-4-level-preempts-legal-windows.md` and added to the structural legality fixture. This checks auction order only; all meanings, thresholds, doubles/cue interpretations and continuations remain manual. Natural NT is not inferred and 4NT remains the settled ask.
