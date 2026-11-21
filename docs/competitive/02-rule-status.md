@@ -20,3 +20,4 @@
 | COMP_BAL_1H_P_P | Balancing after 1♥–Pass–Pass | Executable candidates + manual | Exact context; double and 2♥ branches manual; direct-position thresholds not reused |
 | COMP_OPENER_PARTNER_1D_X_1H | Opener's partner after 1♦–X–1♥ | Executable candidates | Exact sequence; STP/stoppers supplied; no variants inferred |
 | COMP_RESP_1S_2D_PASS | Partner after 1♠–2♦–Pass | Executable candidates + manual | Exact sequence; Pass metric ambiguous; STP/stoppers supplied; no variants inferred |
+| COMP_VS_1NT_2C_PASS | Partner after 1NT–2♣–Pass | Executable candidates + manual | Exact sequence; weak major responses manual due source caveat; STP supplied |
