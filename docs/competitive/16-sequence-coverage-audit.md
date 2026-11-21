@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). Seven additional test files were added in this work stream (153 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
+- 146 Node tests passed in the previous verified green run (2026-11-21). Eight additional test files were added in this work stream (154 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -118,3 +118,6 @@ Doc 30 records the follow-up auction 1NT–2♣–Pass–2♦–Pass–? after t
 
 
 Ambiguity register M-19/M-20 now records the repeated takeout double trigger boundary and the missing continuation after the 1NT–2♣–2♦ longest-major inquiry.
+
+
+A deterministic 1,000-hand randomized test was added for the exact 1♦–1♥–Pass responder module. It checks candidate-call uniqueness and auction legality above the current 1♥ contract; this is structural stress, not semantic rule validation.
