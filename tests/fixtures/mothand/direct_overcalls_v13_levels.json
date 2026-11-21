@@ -1,0 +1,141 @@
+{
+  "suite_id": "mothand.direct_overcall_level_classification.v13",
+  "status": "candidate_evaluator_tests",
+  "source": "Masterregelbok v13, direct-overcall classification table 186; exact levels and source ranges",
+  "cases": [
+    {
+      "id": "simple_2c_over_1s",
+      "auction": [
+        "1S",
+        "2C"
+      ],
+      "hand": {
+        "C": "AK3456",
+        "D": "Q34",
+        "H": "J3",
+        "S": "2"
+      },
+      "expected": {
+        "ruleId": "COMP_OVERCALL_2LEVEL_NONJUMP",
+        "status": "candidate",
+        "level": 2,
+        "jump": false,
+        "hp": 10,
+        "length": 6
+      }
+    },
+    {
+      "id": "simple_2d_over_1h",
+      "auction": [
+        "1H",
+        "2D"
+      ],
+      "hand": {
+        "C": "234",
+        "D": "AKQ456",
+        "H": "78",
+        "S": "9T"
+      },
+      "expected": {
+        "ruleId": "COMP_OVERCALL_2LEVEL_NONJUMP",
+        "status": "candidate",
+        "level": 2,
+        "jump": false,
+        "hp": 9,
+        "length": 6
+      },
+      "notes": "Fixture hand HP must be reviewed for exact boundary before using; this is a structural catalog example only."
+    },
+    {
+      "id": "jump_2d_over_1c",
+      "auction": [
+        "1C",
+        "2D"
+      ],
+      "hand": {
+        "C": "23",
+        "D": "AQ3456",
+        "H": "78",
+        "S": "9TJ"
+      },
+      "expected": {
+        "ruleId": "COMP_JUMP_OVERCALL",
+        "status": "candidate",
+        "level": 2,
+        "jump": true,
+        "hp": 6,
+        "length": 6
+      }
+    },
+    {
+      "id": "jump_3c_over_1s",
+      "auction": [
+        "1S",
+        "3C"
+      ],
+      "hand": {
+        "C": "AKQ3456",
+        "D": "23",
+        "H": "78",
+        "S": "9T"
+      },
+      "expected": {
+        "ruleId": "COMP_JUMP_OVERCALL",
+        "status": "candidate",
+        "level": 3,
+        "jump": true,
+        "hp": 7,
+        "length": 7
+      }
+    },
+    {
+      "id": "jump_4d_over_1s",
+      "auction": [
+        "1S",
+        "4D"
+      ],
+      "hand": {
+        "C": "23",
+        "D": "AQ345678",
+        "H": "45",
+        "S": "9"
+      },
+      "expected": {
+        "ruleId": "COMP_JUMP_OVERCALL",
+        "status": "candidate",
+        "level": 4,
+        "jump": true,
+        "hp": 6,
+        "length": 8
+      }
+    },
+    {
+      "id": "five_card_11plus_2level_manual",
+      "auction": [
+        "1S",
+        "2C"
+      ],
+      "hand": {
+        "C": "AKQJ3",
+        "D": "A23",
+        "H": "456",
+        "S": "78"
+      },
+      "expected": {
+        "ruleId": "COMP_OVERCALL_2LEVEL_5CARD_ALTERNATIVE",
+        "status": "manual_review",
+        "level": 2,
+        "jump": false,
+        "hp": 14,
+        "length": 5
+      }
+    }
+  ],
+  "guardrails": [
+    "Simple two-level overcalls are not jump overcalls",
+    "Jump level determines minimum length: 2-level 6; 3-level 7; 4-level 8",
+    "Five-card 11+ alternative remains manual until exact boundary sourced",
+    "No automatic bid selected",
+    "Candidate evaluator status is not activation"
+  ]
+}
