@@ -60,7 +60,7 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
   }
 
   // Distributional direct takeout double.
-  const standardUd = m.hp >= 12 && unbid.every(s => m.lengths[s] >= 3) && m.lengths[openingSuit] <= 2;
+  const standardUd = m.hp >= 12 && m.hp <= 16 && unbid.every(s => m.lengths[s] >= 3) && m.lengths[openingSuit] <= 2;
   if (standardUd) {
     actions.push(candidate("X", "candidate", "COMP_TAKEOUT_DOUBLE_STANDARD",
       "Source distributional takeout double: 12+ HP, 3+ in each unbid suit, normally 0–2 in opener's suit.",
