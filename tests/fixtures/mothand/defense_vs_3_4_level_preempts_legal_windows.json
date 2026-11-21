@@ -1,0 +1,459 @@
+{
+  "module": "mothand.defense_vs_preempts_3_4_level_legal_windows",
+  "status": "legal_auction_window_inventory_only",
+  "evidence": {
+    "source": "rules/mothand/source/defense_vs_preempts.json",
+    "source_categories_present": true,
+    "exact_level_suit_tables_not_available": true
+  },
+  "contexts": [
+    {
+      "opening": "3C",
+      "auction": [
+        "3C",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "3D",
+      "auction": [
+        "3D",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "3H",
+      "auction": [
+        "3H",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "3S",
+      "auction": [
+        "3S",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "3NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "4C",
+      "auction": [
+        "4C",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "4D",
+      "auction": [
+        "4D",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "4H",
+      "auction": [
+        "4H",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    },
+    {
+      "opening": "4S",
+      "auction": [
+        "4S",
+        "?"
+      ],
+      "calls": [
+        {
+          "bid": "Pass",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "X",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5D",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5H",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5S",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        }
+      ],
+      "status": "manual_review_only"
+    }
+  ],
+  "guardrails": [
+    "Legal call window only; no meaning inferred",
+    "No suit rotation",
+    "No activation",
+    "Natural NT not inferred",
+    "4NT is ace/key-card ask, never natural",
+    "MOTHAND only; OSTÖRD untouched"
+  ]
+}
