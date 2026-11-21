@@ -25,7 +25,7 @@ test("1NT rebid requires balanced 18-20 and diamond stopper",()=>{
 });
 
 test("support rebids require supplied STP and thresholds",()=>{
- const h=hand(["2","3","4","5"],["5","6","7"],["A","K","Q","J"],["8","9","10"]);
+ const h=hand(["2","3","4","5"],["5","6","7"],["A","K","Q","J"],["8","9"]);
  const manual=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h});
  assert.ok(manual.candidates.some(c=>c.action==="2♥"&&c.status==="manual_review"));
  const checked=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h,stp:18});
@@ -47,7 +47,7 @@ test("strong notrump rebid bands require explicit diamond stopper",()=>{
  assert.ok(!denied.candidates.some(c=>c.action==="2NT"));
 });
 test("heart support 3H and 4H are separated by supplied STP",()=>{
- const support=hand(["2","3","4"],["5","6","7"],["A","K","Q","J"],["8","9"]);
+ const support=hand(["2","3","4"],["5","6","7"],["A","K","Q","J"],["8","9","10"]);
  const invitational=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:support,stp:21});
  assert.ok(invitational.candidates.some(c=>c.action==="3♥"));
  assert.ok(!invitational.candidates.some(c=>c.action==="4♥"));
