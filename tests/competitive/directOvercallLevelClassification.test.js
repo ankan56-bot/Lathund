@@ -62,3 +62,29 @@ test("machine-readable direct-overcall level fixtures match evaluator outputs",(
   assert.equal(found.details.suitLength,item.expected.length,item.id);
  }
 });
+
+test("randomized direct-overcall candidates are legal, unique and stable-status",()=>{
+ const suits=["C","D","H","S"], ranks=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+ let seed=0x4e534f56;
+ const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const symbols={C:"♣",D:"♦",H:"♥",S:"♠"};
+ const rank={C:1,D:2,H:3,S:4,NT:5};
+ for(let i=0;i<1000;i++){
+  const deck=suits.flatMap(s=>ranks.map(r=>({s,r})));
+  for(let k=deck.length-1;k>0;k--){const j=Math.floor(rng()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}
+  const h={C:[],D:[],H:[],S:[]};
+  for(const c of deck.slice(0,13))h[c.s].push(c.r);
+  const opening=suits[Math.floor(rng()*4)];
+  const result=evaluateDirectOvercalls({openingSuit:opening,hand:h});
+  const actions=result.candidates.map(c=>c.action);
+  assert.equal(new Set(actions).size,actions.length,"duplicate candidate actions");
+  for(const c of result.candidates){
+   assert.ok(["candidate","manual_review"].includes(c.status));
+   if(c.action==="Pass"||c.action==="X")continue;
+   const m=c.action.match(/^(\\d+)([♣♦♥♠]|NT)$/);
+   assert.ok(m,"invalid contract action "+c.action);
+   const level=Number(m[1]), suit=m[2]==="NT"?"NT":Object.keys(symbols).find(s=>symbols[s]===m[2]);
+   assert.ok(level*5+rank[suit]>5+rank[opening],"illegal "+c.action+" over 1"+symbols[opening]);
+  }
+ }
+});
