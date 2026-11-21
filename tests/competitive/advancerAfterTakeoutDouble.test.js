@@ -11,7 +11,7 @@ test("exact 1D-X-Pass responder sequence accepts weak major response",()=>{
 });
 
 test("NT response requires diamond stopper",()=>{
- const h=hand(["A","3","4"],["Q","3","4"],["K","3","4"],["Q","3","4","5"]);
+ const h=hand(["A","3","4"],["3","4","5"],["K","3","4"],["Q","3","4","5"]);
  const r=evaluateAdvancerAfterTakeoutDouble({openingSuit:"D",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="1NT"&&c.status==="manual_review"));
  const yes=evaluateAdvancerAfterTakeoutDouble({openingSuit:"D",hand:h,stoppers:{D:true}});
