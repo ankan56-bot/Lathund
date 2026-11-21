@@ -32,7 +32,7 @@
       ],
       "hand": {
         "C": "234",
-        "D": "AKQ456",
+        "D": "AKQJ56",
         "H": "78",
         "S": "9T"
       },
@@ -41,10 +41,10 @@
         "status": "candidate",
         "level": 2,
         "jump": false,
-        "hp": 9,
+        "hp": 10,
         "length": 6
       },
-      "notes": "Fixture hand HP must be reviewed for exact boundary before using; this is a structural catalog example only."
+      "notes": "This hand totals 13 cards and 10 HP."
     },
     {
       "id": "jump_2d_over_1c",
