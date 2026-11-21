@@ -1,0 +1,23 @@
+{
+  "module": "mothhand.lightner_double",
+  "status": "source_review_only",
+  "source": {
+    "chapter": 9,
+    "printed_pages": [
+      48
+    ]
+  },
+  "definition": {
+    "context": "normally against a slam contract",
+    "meaning": "requests an unusual lead",
+    "oftenBasedOn": "void",
+    "sourceExampleRequestedLead": "heart"
+  },
+  "guardrails": [
+    "No exact auction trigger supplied",
+    "No partner lead-selection algorithm",
+    "Not an ordinary lead-directing double",
+    "Card-play module out of scope",
+    "No activation"
+  ]
+}
