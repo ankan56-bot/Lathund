@@ -91,3 +91,5 @@ This repository is being built from the source material and the user's settled s
 | Direct-overcall responder randomized legality stress | `tests/competitive/randomizedResponderAfterDirectOvercallLegality.test.js` | 1,000 random hands; uniqueness and auction-order checks only |
 
 | 2-suited cue response 2♠ preference missing-STP regression | `tests/competitive/partnerAfterTwoSuitCueOverOneHeart.test.js` | Manual candidate retained when HP > 10 but STP absent; ambiguity not resolved |
+
+| 1♦–X–1♥ club-response overlap at 10 STP | `tests/competitive/openerPartnerAfterTakeoutDouble.test.js` | Both 2♣ and 3♣ manual at overlap; candidate bands exclude 10 |
