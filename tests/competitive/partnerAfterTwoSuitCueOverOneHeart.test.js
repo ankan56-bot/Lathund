@@ -26,3 +26,15 @@ test("4S requires 3+ support and 11+ STP",()=>{
  const r=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:h,stp:11});
  assert.ok(r.candidates.some(c=>c.action==="4♠"&&c.status==="candidate"));
 });
+
+test("3S invitational and 4S game support thresholds do not overlap",()=>{
+ const support=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","Q","3"]);
+ const below=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:support,stp:7});
+ assert.ok(!below.candidates.some(c=>c.action==="3♠"));
+ const invite=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:support,stp:10});
+ assert.ok(invite.candidates.some(c=>c.action==="3♠"));
+ assert.ok(!invite.candidates.some(c=>c.action==="4♠"));
+ const game=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:support,stp:11});
+ assert.ok(game.candidates.some(c=>c.action==="4♠"));
+ assert.ok(!game.candidates.some(c=>c.action==="3♠"));
+});
