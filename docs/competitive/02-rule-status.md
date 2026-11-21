@@ -24,3 +24,10 @@
 | COMP_VS_1NT_2H_PASS | Partner after 1NT–2♥–Pass | Executable candidates + manual | Exact sequence; 2NT definition manual; STP supplied |
 | COMP_CUE_1H_2H_PASS | Partner after 1♥–2♥ two-suited cue | Executable candidates + manual | Exact sequence; preference metric manual; STP supplied |
 | COMP_UNUSUAL_1S_2NT_PASS | Partner after 1♠–2NT unusual | Manual review only | Exact sequence recorded; underlying unusual 2NT remains disabled; no activation |
+
+## Test coverage snapshot
+
+- Exact-sequence positive and negative tests cover the implemented candidate families.
+- Boundary tests have been expanded for direct overcalls, takeout doubles, balancing, responder raises, two-level overcall responses, and defense after opponent's 2♣/2♥ over 1NT.
+- Deterministic randomized stress test: 1,000 valid 13-card hands × 13 evaluators = 13,000 evaluations. It checks evaluator runtime safety, candidate-array structure, and candidate status values.
+- Passing CI is required before the branch is treated as validated. Source ambiguities remain manual and are not promoted by test coverage.
