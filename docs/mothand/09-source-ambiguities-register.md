@@ -17,6 +17,7 @@ This register separates source wording from project decisions. Nothing here chan
 | M-11 | Direct takeout double | Scope of the 5-card-major/6-card-minor warning relative to the 17+ strong alternative remains unclear. | Standard distributional candidate is limited to 12–16 HP with 3+ in unbid suits and 0–2 opener suit. Strong 17+ is separate; balanced 17 remains manual and balanced 18+ can be candidate. Do not infer further exceptions. |
 | M-12 | Competitive/balancing 2NT | Multiple contexts show 2NT with different meanings, including unusual NT and balanced invitational. | Context-specific module. Do not assign meaning based on bid token alone. |
 | M-13 | Responsive double, exact 1♦–X–2♦–? | Response STP bands overlap at 11; Pass threshold unspecified. | Source catalog only; all responses manual until priority and Pass criteria are sourced/settled. |
+| M-14 | Lead-directing double after 1NT–Pass–2♣/2♥ | “Good suit” undefined; normally 5+ is not an absolute threshold. | Exact examples cataloged; manual only. Do not generalize to other auctions or turn 5+ into a hard rule. |
 
 ## Required resolution workflow
 1. Re-open the exact source page/image for the disputed wording.
