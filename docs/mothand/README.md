@@ -69,7 +69,7 @@ This repository is being built from the source material and the user's settled s
 | Source availability audit | `docs/mothand/23-source-availability-audit.md` | Original Lathund PDF not currently found; inherited references are not independently verified |
 
 | Weak preempt exact 2♦ and 2♠ category mapping | `docs/mothand/24-weak-preempt-2d-2s-context-mapping.md` | Generic source-category/legal-context mapping only; manual-review; no exact rules activated |
-| Weak preempt 2♦/2♠ mapping fixture | `tests/fixtures/mothand/weak_preempt_2d_2s_context_mapping.json` | Structural catalog fixture; includes excluded illegal 2NT after 2♠ |
+| Weak preempt 2♦/2♠ mapping fixture | `tests/fixtures/mothand/weak_preempt_2d_2s_context_mapping.json` | Structural catalog fixture; 2NT after 2♠ is legal but manual under generic NT source category |
 
 | Interference over 1NT exact 2♦/2♠ catalog | `docs/mothand/25-1nt-interference-2d-2s-exact-context-gap-catalog.md` | Generic source category only; manual; 2NT/3-level interference not extracted |
 | 1NT interference 2♦/2♠ fixture | `tests/fixtures/mothand/interference_over_1nt_2d_2s.json` | Structural catalog; no evaluator/activation |
