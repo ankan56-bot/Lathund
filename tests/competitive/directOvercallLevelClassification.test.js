@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { evaluateDirectOvercalls } from "../../src/competitive/directOvercalls.js";
+import fs from "node:fs";
+import path from "node:path";
+
+const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures/mothand/direct_overcalls_v13_levels.json"),"utf8"));
+const hand=(C,D,H,S)=>({C,D,H,S});
+
+test("simple two-level overcalls are not classified as jump overcalls",()=>{
+ const h=hand(["A","K","3","4","5","6"],["Q","3","4"],["J","3"],["2"]);
+ const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"&&x.status==="candidate"));
+ assert.ok(!r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_JUMP_OVERCALL"));
+});
+
+test("two-level simple overcall is available after 1-heart opening for lower suits",()=>{
+ const h=hand(["2","3","4"],["A","K","Q","4","5","6"],["7","8"],["9","10"]);
+ const r=evaluateDirectOvercalls({openingSuit:"H",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="2♦"&&x.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
+});
+
+test("jump overcall at level 2 needs 6 cards and 6-10 HP",()=>{
+ const h=hand(["2","3"],["A","Q","3","4","5","6"],["7","8"],["9","10","J"]);
+ const r=evaluateDirectOvercalls({openingSuit:"C",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="2♦"&&x.ruleId==="COMP_JUMP_OVERCALL"&&x.details.level===2));
+});
+
+test("jump overcall at level 3 needs 7 cards and 6-10 HP",()=>{
+ const h=hand(["A","K","Q","3","4","5","6"],["2","3"],["7","8"],["9","10"]);
+ const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="3♣"&&x.ruleId==="COMP_JUMP_OVERCALL"&&x.details.level===3));
+});
+
+test("jump overcall at level 4 needs 8 cards and 6-10 HP",()=>{
+ const h=hand(["2","3"],["A","Q","3","4","5","6","7","8"],["4","5"],["9"]);
+ const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="4♦"&&x.ruleId==="COMP_JUMP_OVERCALL"&&x.details.level===4));
+});
+
+test("five-card 11+ simple overcall branch remains manual, never candidate",()=>{
+ const h=hand(["A","K","Q","J","3"],["A","2","3"],["4","5","6"],["7","8"]);
+ const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
+ assert.ok(r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_OVERCALL_2LEVEL_5CARD_ALTERNATIVE"&&x.status==="manual_review"));
+ assert.ok(!r.candidates.some(x=>x.action==="2♣"&&x.status==="candidate"));
+});
