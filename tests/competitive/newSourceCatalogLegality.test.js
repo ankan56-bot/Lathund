@@ -40,7 +40,7 @@ test("new source catalogs contain unique candidate calls and no below-contract c
    const auction=context.auction||context.sequence||(context.opening?[context.opening]:catalog.auction);
    if(!auction)continue;
    const current=highest(auction);
-   const bids=context.candidates.filter(x=>x.status==="manual_review").map(x=>x.bid);
+   const bids=(context.candidates||context.calls||[]).filter(x=>x.status==="manual_review").map(x=>x.bid);
    assert.equal(new Set(bids).size,bids.length,"duplicate candidate calls in "+JSON.stringify(auction));
    for(const bid of bids){
     const candidateRank=rank(bid);
