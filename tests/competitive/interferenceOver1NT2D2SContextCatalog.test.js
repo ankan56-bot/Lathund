@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const doc=fs.readFileSync(path.join(process.cwd(),"docs/mothand/25-1nt-interference-2d-2s-exact-context-gap-catalog.md"),"utf8");
-const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures/mothand/interference_over_1nt_2d_2s.json"),"utf8");
+const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures/mothand/interference_over_1nt_2d_2s.json") ,"utf8"));
 
 test("1NT interference 2D/2S catalogs are exact and remain manual",()=>{
  assert.equal(fixture.status,"generic_source_category_mapping_manual_only");
