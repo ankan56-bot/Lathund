@@ -60,7 +60,14 @@
           "bid": "2NT",
           "category": "notrump_overcall",
           "stopper_required": "diamonds",
-          "status": "manual_review"
+          "status": "manual_review",
+          "generic_strength": {
+            "min": 15,
+            "max": 17,
+            "upper_variant": 18,
+            "unit": "HP"
+          },
+          "meaning": "natural, balanced"
         }
       ]
     },
