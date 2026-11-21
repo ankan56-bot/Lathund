@@ -8,3 +8,4 @@ export { evaluatePartnerAfterTwoLevelOvercall } from "./partnerAfterTwoLevelOver
 export { evaluatePartnerAfterOpponentTwoClubsOverOneNT } from "./partnerAfterOpponentTwoClubsOverOneNT.js";
 export { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "./partnerAfterOpponentTwoHeartsOverOneNT.js";
 export { evaluatePartnerAfterTwoSuitCueOverOneHeart } from "./partnerAfterTwoSuitCueOverOneHeart.js";
+export { evaluatePartnerAfterUnusualTwoNTOverOneSpade } from "./partnerAfterUnusualTwoNTOverOneSpade.js";
