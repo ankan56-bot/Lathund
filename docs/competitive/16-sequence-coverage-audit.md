@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 130 Node tests passed in the latest green run (2026-11-21).
+- 138 Node tests passed in the latest green run (2026-11-21).
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -66,3 +66,6 @@ The Masterregelbok v13 MOTHAND boundary matrix is cataloged in `docs/mothand/17-
 Fixture integrity tests now verify exact-auction catalogs have unique case IDs, auction/call/meaning/source/status fields, and specialized source-review fixtures retain manual guardrails. This is structural validation only, not a rule-quality claim.
 
 The weak-opening STÖRD project boundary now also has a machine-readable fixture (`tests/fixtures/mothand/weak_opening_stord_boundary_v13.json`) and a dedicated test. It remains inactive and keeps penalty-double semantics separate from MOTHAND chapter-9 source examples.
+
+
+Direct-overcall level classification was cross-checked against Masterregelbok v13: simple 2-level calls are no longer treated as jumps solely by level; lower suits' simple 2-level overcalls are represented, jump overcalls now cover levels 2–4 with 6/7/8-card requirements, and the uncertain 5-card/11+ branch is manual. The level-specific evaluator/fixture tests are green.
