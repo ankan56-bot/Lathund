@@ -19,6 +19,7 @@ This register separates source wording from project decisions. Nothing here chan
 | M-13 | Responsive double, exact 1♦–X–2♦–? | Response STP bands overlap at 11; Pass threshold unspecified. | Source catalog only; all responses manual until priority and Pass criteria are sourced/settled. |
 | M-14 | Lead-directing double after 1NT–Pass–2♣/2♥ | “Good suit” undefined; normally 5+ is not an absolute threshold. | Exact examples cataloged; manual only. Do not generalize to other auctions or turn 5+ into a hard rule. |
 | M-15 | Two-suited overcalls | “Opening strength” and “two good suits” are qualitative; example contexts/suit pairs are specific. | Four exact examples cataloged; no numeric threshold, no suit rotation, unusual 2NT disabled. |
+| M-16 | Lightner double | Slam-only wording is general; exact trigger and partner's lead-selection method are not fully specified. | Source note only; inactive, separate from ordinary lead-directing double. |
 
 ## Required resolution workflow
 1. Re-open the exact source page/image for the disputed wording.
