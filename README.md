@@ -44,7 +44,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
 
 ## Automated verification
-- `tests/competitive/randomizedStress.test.js` runs 250 deterministic random 13-card hands through 13 competitive evaluators (3,250 evaluations), checking runtime safety and candidate shape.
+- `tests/competitive/randomizedStress.test.js` runs 1,000 deterministic random 13-card hands through 13 competitive evaluators (13,000 evaluations), checking runtime safety and candidate shape.
 - Added strict boundary tests for balancing and defenses after opponent 2♣/2♥ over 1NT; source ambiguities remain `manual_review`.
 
 ## Status
