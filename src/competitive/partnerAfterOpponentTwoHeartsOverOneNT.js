@@ -13,7 +13,7 @@ export function evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction,hand,stp
  }
  if(m.hp>=11&&m.hp<=13&&m.lengths.H<3) actions.push(candidate("2NT","manual_review","COMP_VS_1NT_2H_2NT_NO_SUPPORT","11–13 HP and fewer than 3 hearts; source's 'no support' definition is not explicit.",{hp:m.hp,hearts:m.lengths.H}));
  if(m.lengths.H>=3&&stp!==null&&stp>=8&&stp<=11) actions.push(candidate("3♥","candidate","COMP_VS_1NT_2H_3H_SUPPORT","3+ heart support, 8–11 STP.",{hearts:m.lengths.H,stp}));
- else if(m.lengths.H>=3&&stp===null) actions.push(candidate("3♥","manual_review","COMP_VS_1NT_2H_3H_SUPPORT","3+ heart support; STP required to verify 8–11.",{hearts:m.lengths.H,requiredStp:"8–11"});
+ else if(m.lengths.H>=3&&stp===null) actions.push(candidate("3♥","manual_review","COMP_VS_1NT_2H_3H_SUPPORT","3+ heart support; STP required to verify 8–11.",{hearts:m.lengths.H,requiredStp:"8–11"}));
  if(m.lengths.H>=3&&stp!==null&&stp>=12) actions.push(candidate("4♥","candidate","COMP_VS_1NT_2H_4H_SUPPORT","3+ heart support, 12+ STP.",{hearts:m.lengths.H,stp}));
  else if(m.lengths.H>=3&&stp===null) actions.push(candidate("4♥","manual_review","COMP_VS_1NT_2H_4H_SUPPORT","3+ heart support; STP required to verify 12+.",{hearts:m.lengths.H,requiredStp:"12+"}));
  return {sequence:"1NT–2♥–Pass–?",handMetrics:m,stp,candidates:actions};
