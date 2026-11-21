@@ -117,7 +117,7 @@ test("jump overcall strength boundaries are 6-10 HP",()=>{
  const ten=hand(["2","3"],["A","3","4","5","6","7"],["K","3","4"],["Q","J"]);
  const r=evaluateDirectOvercalls({openingSuit:"C",hand:ten});
  assert.ok(r.candidates.some(c=>c.action==="2♦"&&c.ruleId==="COMP_JUMP_OVERCALL"));
- const eleven=hand(["2","3"],["A","K","3","4","5","6"],["Q","J","3","4"],["2"]);
+ const eleven=hand(["2","3"],["A","K","3","4","5","6"],["Q","J","3","4"],["J"]);
  const r2=evaluateDirectOvercalls({openingSuit:"C",hand:eleven});
  assert.ok(!r2.candidates.some(c=>c.action==="2♦"&&c.ruleId==="COMP_JUMP_OVERCALL"));
 });
