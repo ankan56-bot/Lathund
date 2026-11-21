@@ -46,7 +46,7 @@ test("randomized stress: 1000 valid hands across all exact-sequence evaluators",
   h=>evaluateOpenerRebidAfterNewSuit({hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)],stoppers:{D:rng()<.5}})
  ];
  let evaluations=0;
- for(let i=0;i<1000;i++{
+ for(let i=0;i<1000;i++){
   const h=randomHand(rng);
   assert.equal(suits.reduce((n,s)=>n+h[s].length,0),13);
   for(const evaluate of evaluators){
