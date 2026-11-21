@@ -7,7 +7,8 @@ const root=process.cwd();
 const catalogs=[
  "tests/fixtures/mothand/weak_preempt_2d_2s_context_mapping.json",
  "tests/fixtures/mothand/interference_over_1nt_2d_2s.json",
- "tests/fixtures/mothand/response_after_preempt_overcall_3d_3h.json"
+ "tests/fixtures/mothand/response_after_preempt_overcall_3d_3h.json",
+ "tests/fixtures/mothand/defense_vs_3_4_level_preempts_legal_windows.json"
 ].map(p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")));
 
 const rank=call=>{
