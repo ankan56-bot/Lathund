@@ -8,8 +8,8 @@ The coverage audit in `docs/competitive/16-sequence-coverage-audit.md` lists exa
 ## Remaining gaps requiring exact-source extraction
 
 ### A. Defense against preempts
-- Opponents open weak 2♦ — exact actions and follow-ups not cataloged as a dedicated fixture.
-- Opponents open weak 2♠ — exact actions and follow-ups not cataloged.
+- Opponents open weak 2♦ — generic source categories mapped to legal candidate calls; exact meanings, ranges and priorities remain manual (doc 24).
+- Opponents open weak 2♠ — generic source categories mapped to legal candidate calls; exact meanings, ranges and priorities remain manual (doc 24).
 - Opponents open 3-level preempt — source examples and legality need individual extraction.
 - Opponents open 4-level preempt — source examples and legality need individual extraction.
 - Responses after partner's overcall of a weak opening: each auction/level separately.
@@ -24,7 +24,7 @@ The coverage audit in `docs/competitive/16-sequence-coverage-audit.md` lists exa
 - Repeated doubles: keep manual until trigger/partner action is sourced.
 
 ### C. Interference over our 1NT
-- Opponent natural 2♦, 2♠, 2NT, and 3-level actions.
+- Opponent natural 2♦ and 2♠: generic source categories cataloged, exact contexts remain manual (doc 25). 2NT and 3-level actions remain uncataloged.
 - Exact continuations after each interference, including pass, double, cue, suit, and NT where source supplies them.
 - Do not interpret 2NT token globally: unusual 2NT is disabled, and 4NT remains ace/key-card ask.
 
@@ -63,8 +63,8 @@ For every gap, record:
 ## Priority order
 **Completed in this pass:** direct-overcall level classification cross-check (simple 2-level vs jumps, and 2/3/4-level jump length gates) with candidate evaluator tests. Follow-up partner responses and overcaller rebids remain open.
 
-1. Weak 2♦ and 2♠ defenses — distinct source contexts.
-2. 1NT interference families beyond 2♣ and 2♥.
+1. Weak 2♦ and 2♠ defenses — generic category mapping done; exact context source extraction remains open.
+2. 1NT interference 2♦/2♠ mapped generically; exact continuations, 2NT and 3-level interference remain open.
 3. Partner responses to direct overcalls, then overcaller rebids.
 4. Competitive responses to opponent interference over our suit openings.
 5. Responsive doubles, redoubles, and penalty-vs-takeout distinctions.
