@@ -89,3 +89,5 @@ This repository is being built from the source material and the user's settled s
 | 1NT–2♣–2♦ inquiry fixture | `tests/fixtures/mothand/continuation_after_1nt_2c_2d_inquiry.json` | Empty candidate catalog intentionally; manual review |
 
 | Direct-overcall responder randomized legality stress | `tests/competitive/randomizedResponderAfterDirectOvercallLegality.test.js` | 1,000 random hands; uniqueness and auction-order checks only |
+
+| 2-suited cue response 2♠ preference missing-STP regression | `tests/competitive/partnerAfterTwoSuitCueOverOneHeart.test.js` | Manual candidate retained when HP > 10 but STP absent; ambiguity not resolved |
