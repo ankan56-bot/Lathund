@@ -1,4 +1,4 @@
-# Weak/preemptive opening defense — project rule boundary
+# STÖRD — after our weak/preemptive opening — project rule boundary
 
 Status: **source/project-boundary documentation only; no evaluator activation**.
 
@@ -10,7 +10,7 @@ The user's current Masterregelbok v13 states for the STÖRD module (inactive in 
 - 3NT is a signoff.
 - Splinter 19+ STP is preserved as future data but DISABLED in V1.
 
-## Important separation
+## Scope clarification\n\nThis file concerns **our side's weak opening followed by opponent interference (STÖRD)**. It is not defense against an opponent's weak opening (MOTHAND); those exact contexts are inventoried separately in `docs/mothand/19-mothand-weak-preempt-contexts.md`.\n\n## Important separation
 This is **not** the same module as MOTHAND chapter 9's cataloged weak-2♥ defense example. The chapter-9 source example includes takeout double, natural overcalls and two-suited action. The Masterregelbok v13 STÖRD boundary says penalty double against weak opening. These contexts and source layers must not be merged.
 
 Until the user explicitly resolves the module scope/source precedence for a specific auction:
