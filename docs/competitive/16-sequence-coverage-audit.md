@@ -21,6 +21,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 | 1♠–2NT–Pass–? | Partner after unusual 2NT | Manual-review only; unusual 2NT is not activated |
 | Opponents open 2♥ – ? | Defense vs weak 2♥ | Source catalog only; all actions manual-review, no weak-opening definition or approximate ranges activated |
 | 1♦–X–2♦–? | Responsive double after opponents raise | Source catalog only; manual-review, Pass threshold and overlapping STP bands unresolved |
+| 1NT–Pass–2♣–? / 1NT–Pass–2♥–? | Lead-directing doubles | Exact examples cataloged; good-suit threshold remains manual, not activated |
 
 ## Locked exclusions / unresolved source items
 
@@ -46,3 +47,6 @@ Defense against an exact weak 2♥ opening is recorded in `docs/mothand/10-defen
 
 
 Responsive-double exact source context is cataloged in `docs/mothand/11-responsive-double-after-opponents-raise.md` with a source-review fixture. No general responsive-double interpretation is activated.
+
+
+Lead-directing double examples are cataloged in `docs/mothand/12-lead-directing-doubles-exact-1nt-contexts.md`. The convention is not generalized beyond these source contexts.
