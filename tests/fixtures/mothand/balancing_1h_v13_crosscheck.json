@@ -1,0 +1,69 @@
+{
+  "module": "mothand.balancing_1h_pass_pass_v13_crosscheck",
+  "status": "source_review_only",
+  "auction": [
+    "1H",
+    "Pass",
+    "Pass",
+    "?"
+  ],
+  "candidate_ranges": [
+    {
+      "call": "1S",
+      "range": "8–14 HP",
+      "length": "5+"
+    },
+    {
+      "call": "1NT",
+      "range": "12–14 HP",
+      "shape": "balanced"
+    },
+    {
+      "call": "2C/2D",
+      "range": "8–14 HP",
+      "length": "6+"
+    },
+    {
+      "call": "2S",
+      "range": "12–14 HP",
+      "length": "6+"
+    },
+    {
+      "call": "3C/3D/3S",
+      "range": "12–14 HP",
+      "length": "7+"
+    },
+    {
+      "call": "2NT",
+      "range": "19–21 HP",
+      "shape": "balanced",
+      "stopper": "H"
+    }
+  ],
+  "manual_branches": [
+    {
+      "call": "X",
+      "branch": "A",
+      "range": "approximately 9–14 HP",
+      "shape": "3+ in unbid suits"
+    },
+    {
+      "call": "X",
+      "branch": "B",
+      "range": "15+ HP",
+      "shape": "undefined"
+    },
+    {
+      "call": "2H",
+      "meaning": "5–5 spades and minor, 11+ HP",
+      "status": "manual"
+    }
+  ],
+  "guardrails": [
+    "Exact 1H-P-P context only",
+    "No direct-position overcall ranges reused",
+    "No suit rotation",
+    "Relative 2–3 HP balancing adjustment not automated",
+    "Double and two-suited cue manual"
+  ]
+}
