@@ -1,0 +1,53 @@
+{
+  "module": "mothand.defense_vs_weak_preempts_context_inventory",
+  "status": "context_inventory_only",
+  "contexts": [
+    {
+      "opening": "2D",
+      "auction": [
+        "2D",
+        "?"
+      ],
+      "status": "not_source_cataloged"
+    },
+    {
+      "opening": "2H",
+      "auction": [
+        "2H",
+        "?"
+      ],
+      "status": "source_review_only_conflict"
+    },
+    {
+      "opening": "2S",
+      "auction": [
+        "2S",
+        "?"
+      ],
+      "status": "not_source_cataloged"
+    },
+    {
+      "opening": "3C/3D/3H/3S",
+      "auction": [
+        "3-level_preempt",
+        "?"
+      ],
+      "status": "not_source_cataloged_by_exact_suit"
+    },
+    {
+      "opening": "4-level_preempt",
+      "auction": [
+        "4-level_preempt",
+        "?"
+      ],
+      "status": "not_source_cataloged"
+    }
+  ],
+  "guardrails": [
+    "MOTHAND opening-defense contexts are separate from STÖRD after our weak opening",
+    "No suit rotation",
+    "No actions inferred",
+    "2H remains conflict/source review",
+    "No evaluator activation"
+  ]
+}
