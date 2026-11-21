@@ -1,0 +1,30 @@
+{
+  "module": "mothand.response_pass_after_1s_2d",
+  "status": "source_review_only",
+  "exact_sequence": [
+    "1S",
+    "2D",
+    "Pass",
+    "?"
+  ],
+  "sources": [
+    {
+      "layer": "exact_source_context",
+      "pass_band": "0–9 HP/STP",
+      "metric": "ambiguous",
+      "status": "manual_review"
+    },
+    {
+      "layer": "masterregelbook_v13_table_187",
+      "pass_band": "0–8 HP/STP",
+      "metric": "HP/STP depending on fit",
+      "status": "source_boundary"
+    }
+  ],
+  "guardrails": [
+    "9-point pass remains manual",
+    "No generic table override",
+    "Exact auction only",
+    "No automatic action selected"
+  ]
+}
