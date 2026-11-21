@@ -53,3 +53,5 @@ This repository is being built from the source material and the user's settled s
 | Weak-preempt defense project boundary | `docs/mothand/16-weak-preempt-defense-project-boundary.md` | Masterregelbok v13 STÖRD rules kept separate from chapter 9 MOTHAND source example; no activation |
 
 | Masterregelbok v13 MOTHAND boundary matrix | `docs/mothand/17-masterregelbook-v13-mothand-boundary-matrix.md` | Source/project boundaries cataloged; manual/inactive only |
+
+| Direct overcall strength/quality conflict | `docs/mothand/17-direct-overcall-strength-quality-conflict.md` | Prior NS rule vs v13 table 186; unresolved, candidate evaluator not activated |
