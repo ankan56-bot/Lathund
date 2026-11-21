@@ -1,0 +1,12 @@
+# Competitive rule status register
+
+| Rule ID | Description | Status | Notes |
+|---|---|---|---|
+| COMP_PASS | Pass | Candidate | Always available |
+| COMP_OVERCALL_1LEVEL | Natural 1-level overcall | Executable candidate | 10–16 HP, 5+ |
+| COMP_OVERCALL_2LEVEL_NONJUMP | Natural non-jump 2-level overcall | Executable candidate | 10–16 HP, normally 6+; exact legal cases restricted |
+| COMP_JUMP_OVERCALL | Jump overcall | Executable candidate | 6–10 HP, 6+; legality checked |
+| COMP_1NT_OVERCALL | Natural 1NT | Conditional candidate | 15–17 balanced + explicit stopper |
+| COMP_TAKEOUT_DOUBLE_STANDARD | Standard distributional takeout double | Executable candidate | 12+, 3+ all unbid, opener suit 0–2 |
+| COMP_TAKEOUT_DOUBLE_STRONG | Strong takeout double | Conditional candidate | 17+; balanced 17 manual |
+| COMP_CUEBID_5_5 | Two-suited cue action | Manual review | Source exactness unresolved |
