@@ -6,3 +6,4 @@ export { evaluateBalancingAfterOneHeart } from "./balancingAfterOneHeart.js";
 export { evaluateOpenerPartnerAfterTakeoutDouble } from "./openerPartnerAfterTakeoutDouble.js";
 export { evaluatePartnerAfterTwoLevelOvercall } from "./partnerAfterTwoLevelOvercall.js";
 export { evaluatePartnerAfterOpponentTwoClubsOverOneNT } from "./partnerAfterOpponentTwoClubsOverOneNT.js";
+export { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "./partnerAfterOpponentTwoHeartsOverOneNT.js";
