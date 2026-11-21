@@ -76,3 +76,6 @@ This repository is being built from the source material and the user's settled s
 
 | Exact response after 3♦ preempt and 3♥ overcall | `docs/mothand/26-response-after-preempt-overcall-3d-3h.md` | Exact source example; manual-review only; HP/STP and 4NT guardrails |
 | Exact 3♦–3♥ response fixture | `tests/fixtures/mothand/response_after_preempt_overcall_3d_3h.json` | Source example structural fixture; no activation |
+
+| Legal call windows after 3-/4-level preempts | `docs/mothand/27-defense-vs-3-and-4-level-preempts-legal-windows.md` | Auction legality inventory only; meanings/ranges unassigned |
+| 3-/4-level preempt legal-window fixture | `tests/fixtures/mothand/defense_vs_3_4_level_preempts_legal_windows.json` | Structural legality fixture, manual only |
