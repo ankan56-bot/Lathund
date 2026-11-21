@@ -55,5 +55,5 @@ test("machine-readable direct-overcall level fixtures match evaluator outputs",(
   assert.equal(found.status,item.expected.status,item.id);
   assert.equal(found.details.level,item.expected.level,item.id);
   assert.equal(found.details.jump,item.expected.jump,item.id);
- });
+ }
 });
