@@ -7,8 +7,8 @@
 | COMP_OVERCALL_2LEVEL_NONJUMP | Natural non-jump 2-level overcall | Executable candidate | 10–16 HP, normally 6+; exact legal cases restricted |
 | COMP_JUMP_OVERCALL | Jump overcall | Executable candidate | 6–10 HP, 6+; legality checked |
 | COMP_1NT_OVERCALL | Natural 1NT | Conditional candidate | 15–17 balanced + explicit stopper |
-| COMP_TAKEOUT_DOUBLE_STANDARD | Standard distributional takeout double | Executable candidate | 12+, 3+ all unbid, opener suit 0–2 |
-| COMP_TAKEOUT_DOUBLE_STRONG | Strong takeout double | Conditional candidate | 17+; balanced 17 manual |
+| COMP_TAKEOUT_DOUBLE_STANDARD | Standard distributional takeout double | Executable candidate | 12–16 HP, 3+ all unbid, opener suit 0–2 |
+| COMP_TAKEOUT_DOUBLE_STRONG | Strong takeout double | Conditional candidate | 17+; balanced 17 manual, 18+ balanced candidate |
 | COMP_CUEBID_5_5 | Two-suited cue action | Manual review | Source exactness unresolved |
 | COMP_RESP_1D_1H_PASS | Exact responder sequence after 1♦–1♥–Pass | Executable candidates | STP supplied; 2NT and 4♥ remain manual; no suit rotations |
 | COMP_UNUSUAL_2NT_5_5 | 2NT two-suited action | Manual review | Detects 5–5 in lowest two unbid suits; no strength/sequence activation |
