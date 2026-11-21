@@ -9,22 +9,18 @@ function candidate(action, status, ruleId, reason, details = {}) {
 }
 
 /**
- * Evaluates the direct action after an opponent opens 1 of a suit.
- * Stopper status is intentionally supplied as explicit input: no undocumented
- * stopper heuristic is used to activate 1NT.
- *
- * input: { openingSuit, hand, stoppers?: {C:boolean,D:boolean,H:boolean,S:boolean} }
+ * Evaluates candidate actions after an opponent's 1-suit opening.
+ * Stopper status is supplied explicitly; no undocumented stopper heuristic.
+ * Input: { openingSuit, hand, stoppers?: {C:boolean,D:boolean,H:boolean,S:boolean} }
  */
 export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
   if (!SUITS.includes(openingSuit)) throw new Error("openingSuit must be C, D, H or S");
   const m = handMetrics(hand);
   const actions = [];
   const unbid = SUITS.filter(s => s !== openingSuit);
-
-  // Pass is always a legal candidate; this module does not yet select one action.
   actions.push(candidate("Pass", "candidate", "COMP_PASS", "Pass remains available."));
 
-  // Natural one-level overcalls: 10–16 HP, 5+ cards.
+  // Natural one-level overcalls: only suits higher than the opening suit.
   for (const suit of unbid) {
     if (suitRank[suit] > suitRank[openingSuit] && m.lengths[suit] >= 5 && m.hp >= 10 && m.hp <= 16) {
       actions.push(candidate(bid(1,suit), "candidate", "COMP_OVERCALL_1LEVEL",
@@ -33,28 +29,20 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
     }
   }
 
-  // Natural non-jump two-level overcalls when the exact auction allows the bid.
-  // The current direct-opening matrix has these only in the legal non-jump cases.
-  for (const suit of unbid) {
-    const isLegalTwoLevelNonJump = suitRank[suit] < suitRank[openingSuit] && openingSuit !== "C"
-      ? false
-      : (openingSuit === "C" && suit === "D") || (openingSuit === "D" && suit === "C");
-    if (isLegalTwoLevelNonJump && m.lengths[suit] >= 6 && m.hp >= 10 && m.hp <= 16) {
-      actions.push(candidate(bid(2,suit), "candidate", "COMP_OVERCALL_2LEVEL_NONJUMP",
-        "Natural non-jump two-level overcall: 10–16 HP, normally 6+ cards.",
-        { hp: m.hp, suitLength: m.lengths[suit] }));
-    }
+  // The direct matrix identifies only 1♦–2♣ as a natural non-jump 2-level overcall.
+  if (openingSuit === "D" && m.lengths.C >= 6 && m.hp >= 10 && m.hp <= 16) {
+    actions.push(candidate("2♣", "candidate", "COMP_OVERCALL_2LEVEL_NONJUMP",
+      "Natural non-jump 2♣ overcall over 1♦: 10–16 HP, normally 6+ clubs.",
+      { hp: m.hp, suitLength: m.lengths.C }));
   }
 
-  // Jump overcalls: 6-card suit, 6–10 HP. Only legal jumps are considered.
+  // Direct jump overcalls at 2-level. 2♣ over 1♦ is non-jump and excluded.
   for (const suit of unbid) {
-    const targetLevel = suitRank[suit] > suitRank[openingSuit] ? 1 : 2;
-    const jumpLevel = targetLevel === 1 ? 2 : 3;
-    if (m.lengths[suit] >= 6 && m.hp >= 6 && m.hp <= 10) {
-      const action = bid(jumpLevel, suit);
-      actions.push(candidate(action, "candidate", "COMP_JUMP_OVERCALL",
+    const isJumpAtTwo = !(openingSuit === "D" && suit === "C");
+    if (isJumpAtTwo && m.lengths[suit] >= 6 && m.hp >= 6 && m.hp <= 10) {
+      actions.push(candidate(bid(2,suit), "candidate", "COMP_JUMP_OVERCALL",
         "Jump overcall source range: 6–10 HP and 6+ cards.",
-        { hp: m.hp, suitLength: m.lengths[suit], level: jumpLevel }));
+        { hp: m.hp, suitLength: m.lengths[suit], level: 2 }));
     }
   }
 
@@ -71,7 +59,7 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
     }
   }
 
-  // Direct takeout double: distributional source branch.
+  // Distributional direct takeout double.
   const standardUd = m.hp >= 12 && unbid.every(s => m.lengths[s] >= 3) && m.lengths[openingSuit] <= 2;
   if (standardUd) {
     actions.push(candidate("X", "candidate", "COMP_TAKEOUT_DOUBLE_STANDARD",
@@ -79,25 +67,22 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
       { hp: m.hp, lengths: m.lengths }));
   }
 
-  // Strong alternative is source-defined but has an unresolved balanced-hand exception.
+  // Strong alternative. Balanced 17 remains manual because source has an unresolved 18+ exception.
   if (m.hp >= 17 && !standardUd) {
     const status = m.balanced && m.hp === 17 ? "manual_review" : "candidate";
     actions.push(candidate("X", status, "COMP_TAKEOUT_DOUBLE_STRONG",
       status === "manual_review"
-        ? "17 HP balanced falls into an unresolved source ambiguity (18+ if balanced); keep manual."
+        ? "Balanced 17 HP is unresolved in the source (18+ if balanced); keep manual."
         : "Strong takeout-double alternative: 17+ HP regardless of shape; source ambiguity retained.",
       { hp: m.hp, balanced: m.balanced }));
   }
 
-  // Two-suited conventional actions remain unactivated pending exact definition.
-  const cueSuit = openingSuit;
-  if (m.hp >= 0 && unbid.length >= 2) {
-    const fiveFive = hasFiveFiveInLowestUnbid(hand, openingSuit);
-    if (fiveFive) {
-      actions.push(candidate(bid(2, cueSuit), "manual_review", "COMP_CUEBID_5_5",
-        "5–5 two-suited source action detected; exact suit pair/strength definition not yet validated.",
-        { fiveFiveSuits: fiveFive }));
-    }
+  // Source-defined two-suited cue action remains non-executable pending exact definition.
+  const fiveFive = hasFiveFiveInLowestUnbid(hand, openingSuit);
+  if (fiveFive) {
+    actions.push(candidate(bid(2, openingSuit), "manual_review", "COMP_CUEBID_5_5",
+      "5–5 in the two lowest unbid suits detected; exact cue-bid meaning/requirements remain unvalidated.",
+      { fiveFiveSuits: fiveFive }));
   }
 
   return { openingSuit, handMetrics: m, candidates: actions };
