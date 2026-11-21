@@ -22,3 +22,4 @@
 | COMP_RESP_1S_2D_PASS | Partner after 1♠–2♦–Pass | Executable candidates + manual | Exact sequence; Pass metric ambiguous; STP/stoppers supplied; no variants inferred |
 | COMP_VS_1NT_2C_PASS | Partner after 1NT–2♣–Pass | Executable candidates + manual | Exact sequence; weak major responses manual due source caveat; STP supplied |
 | COMP_VS_1NT_2H_PASS | Partner after 1NT–2♥–Pass | Executable candidates + manual | Exact sequence; 2NT definition manual; STP supplied |
+| COMP_CUE_1H_2H_PASS | Partner after 1♥–2♥ two-suited cue | Executable candidates + manual | Exact sequence; preference metric manual; STP supplied |
