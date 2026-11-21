@@ -12,3 +12,4 @@
 | COMP_CUEBID_5_5 | Two-suited cue action | Manual review | Source exactness unresolved |
 | COMP_RESP_1D_1H_PASS | Exact responder sequence after 1♦–1♥–Pass | Executable candidates | STP supplied; 2NT and 4♥ remain manual; no suit rotations |
 | COMP_UNUSUAL_2NT_5_5 | 2NT two-suited action | Manual review | Detects 5–5 in lowest two unbid suits; no strength/sequence activation |
+| COMP_OPENER_REBID_1D_1H_P_1S | Opener rebid after responder's 1♠ | Executable candidates | Exact sequence only; STP/stoppers supplied; splinter disabled |
