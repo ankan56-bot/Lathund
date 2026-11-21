@@ -1,0 +1,117 @@
+{
+  "module": "mothand.responsive_double",
+  "status": "source_review_only",
+  "sequence_context": [
+    "1D",
+    "X",
+    "2D",
+    "?"
+  ],
+  "source": {
+    "chapter": 9,
+    "printed_pages": [
+      48
+    ]
+  },
+  "context": "Opponents have raised partner's takeout double and found a fit.",
+  "candidates": [
+    {
+      "bid": "Pass",
+      "meaning": "allowed",
+      "status": "manual_review"
+    },
+    {
+      "bid": "X",
+      "meaning": "responsive double; asks partner to choose a suit",
+      "strength": {
+        "min": 6,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "2H",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 6,
+        "max": 10,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "2S",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 6,
+        "max": 10,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3C",
+      "meaning": "natural clubs",
+      "suit_length": 5,
+      "strength": {
+        "min": 8,
+        "max": 11,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3H",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 11,
+        "max": 12,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3S",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 11,
+        "max": 12,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "4H",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 13,
+        "max": 16,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "4S",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 13,
+        "max": 16,
+        "unit": "STP"
+      },
+      "status": "manual_review"
+    }
+  ],
+  "guardrails": [
+    "Exact sequence only",
+    "No automatic double semantics",
+    "Pass threshold unspecified",
+    "STP bands overlap at 11",
+    "No activation"
+  ]
+}
