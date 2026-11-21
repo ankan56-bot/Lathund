@@ -8,7 +8,7 @@ export function handMetrics(hand) {
   for (const suit of SUITS) {
     if (!Array.isArray(suits[suit])) throw new Error(`Suit ${suit} must be an array`);
     if (suits[suit].some(rank => !VALID_RANKS.has(String(rank)))) throw new Error(`Invalid rank in suit ${suit}`);
-    if (new Set(suits[suit].map(String)).size !== suits[suit].length) throw new Error(`Duplicate rank in suit ${suit}`);
+    if (new Set(suits[suit].map(rank => String(rank) === "10" ? "T" : String(rank))).size !== suits[suit].length) throw new Error(`Duplicate rank in suit ${suit}`);
   }
   const totalCards = SUITS.reduce((sum, s) => sum + suits[s].length, 0);
   if (totalCards !== 13) throw new Error(`A complete hand must contain 13 cards; got ${totalCards}`);
