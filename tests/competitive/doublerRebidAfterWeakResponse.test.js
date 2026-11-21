@@ -25,7 +25,7 @@ test("1NT rebid requires balanced 18-20 and diamond stopper",()=>{
 });
 
 test("support rebids require supplied STP and thresholds",()=>{
- const h=hand(["2","3","4"],["5","6","7"],["A","K","Q","J"],["8","9"]);
+ const h=hand(["2","3","4","5"],["5","6","7"],["A","K","Q","J"],["8","9"]);
  const manual=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h});
  assert.ok(manual.candidates.some(c=>c.action==="2♥"&&c.status==="manual_review"));
  const checked=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h,stp:18});
@@ -34,7 +34,7 @@ test("support rebids require supplied STP and thresholds",()=>{
 });
 
 test("source pass HP/STP ambiguity stays manual",()=>{
- const h=hand(["A","3","4"],["Q","3","4"],["K","3","4"],["Q","3","4","5"]);
+ const h=hand(["A","3","4"],["K","Q","3"],["K","3","4"],["Q","3","4","5"]);
  const r=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="Pass"&&c.status==="manual_review"));
 });
