@@ -15,3 +15,7 @@
 | COMP_OPENER_REBID_1D_1H_P_1S | Opener rebid after responder's 1♠ | Executable candidates | Exact sequence only; STP/stoppers supplied; splinter disabled |
 | COMP_ADV_1D_X_P | Advancer after 1♦–X–Pass | Executable candidates | Exact sequence; STP/stoppers supplied; strong pass manual |
 | COMP_DOUBLER_REBID_1D_X_P_1H_P | Doubler rebid after 1♦–X–Pass–1♥–Pass | Executable candidates | Exact sequence; STP/stoppers supplied; Pass strength wording manual |
+| COMP_DOUBLER_CUE_1D_X_P_2D_P | Doubler responds to advancer cue-bid | Executable candidates | Exact sequence only; stopper supplied for NT; no variants inferred |
+| COMP_REPEATED_TAKEOUT_DOUBLE | Repeated takeout double | Manual review | Exact auction/context and partner continuation threshold not defined; no action activated |
+| COMP_BAL_1H_P_P | Balancing after 1♥–Pass–Pass | Executable candidates + manual | Exact context; double and 2♥ branches manual; direct-position thresholds not reused |
+| COMP_OPENER_PARTNER_1D_X_1H | Opener's partner after 1♦–X–1♥ | Executable candidates | Exact sequence; STP/stoppers supplied; no variants inferred |
