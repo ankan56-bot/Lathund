@@ -15,5 +15,5 @@ test("1NT interference 2D/2S catalogs are exact and remain manual",()=>{
  assert.ok(fixture.guardrails.includes("No activation"));
  assert.match(doc,/1NT – 2♦/);
  assert.match(doc,/1NT – 2♠/);
- assert.match(doc,/not a complete auction table/i);
+ assert.match(doc,/does not specify a complete table/i);
 });
