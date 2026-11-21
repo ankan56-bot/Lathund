@@ -10,7 +10,9 @@ test("2S and new minors show 5+ and 10+ HP",()=>{
  const h=hand(["A","3","4"],["K","3","4"],["2","3"],["Q","J","10","9","8"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
- const h3=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","J","3"]);\n const r3=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h3});\n assert.ok(r3.candidates.some(c=>c.action==="3♣"));
+ const h3=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","J","3"]);
+ const r3=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h3});
+ assert.ok(r3.candidates.some(c=>c.action==="3♣"));
  const h2=hand(["A","3","4"],["K","3","4","5","6"],["2","3"],["Q","J","3"]);
  const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});
  assert.ok(r2.candidates.some(c=>c.action==="3♦"));
