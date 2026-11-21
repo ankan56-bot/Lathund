@@ -56,3 +56,12 @@ test("spade jump response uses 11-12 STP and five-card suit",()=>{
  const below=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:spades,stp:10});
  assert.ok(!below.candidates.some(c=>c.action==="3♠"));
 });
+
+test("10 STP overlap between 2C and 3C is manual for both",()=>{
+ const clubs=hand(["A","K","Q","3","4"],["2","3"],["2","3","4"],["5","6","7"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:clubs,stp:10});
+ assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.status==="manual_review"));
+ assert.ok(r.candidates.some(c=>c.action==="3♣"&&c.status==="manual_review"));
+ assert.ok(!r.candidates.some(c=>c.action==="2♣"&&c.status==="candidate"));
+ assert.ok(!r.candidates.some(c=>c.action==="3♣"&&c.status==="candidate"));
+});
