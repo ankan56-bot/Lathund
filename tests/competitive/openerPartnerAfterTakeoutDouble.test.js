@@ -35,7 +35,7 @@ test("spade jump response requires 5+ and 11-12 STP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="3♠"));
 });
 test("missing STP stays manual for suit responses",()=>{
- const h=hand(["A","3","4","5"],["K","3","4"],["2","3","4","5"],["Q","J"]);
+ const h=hand(["A","3","4","5","6"],["K","3","4"],["2","3","4"],["Q","J"]);
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.status==="manual_review"));
 });
