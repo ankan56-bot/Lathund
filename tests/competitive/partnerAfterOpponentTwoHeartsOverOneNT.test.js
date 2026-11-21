@@ -7,11 +7,11 @@ test("only exact 1NT-2H-P sequence",()=>{
  assert.equal(evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♠","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("2S and new minors show 5+ and 10+ HP",()=>{
- const h=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","J","3"]);
+ const h=hand(["A","3","4"],["K","3","4"],["2","3"],["Q","J","10","9","8"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(r.candidates.some(c=>c.action==="3♣"));
- const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q"]);
+ const h2=hand(["A","3","4"],["K","3","4","5","6"],["2","3"],["Q","J","3"]);
  const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});
  assert.ok(r2.candidates.some(c=>c.action==="3♦"));
 });
@@ -26,7 +26,7 @@ test("3H support is 3+ and 8-11 STP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="3♥"&&c.status==="candidate"));
 });
 test("4H support is 3+ and 12+ STP",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","J","10"],["2","3","4"]);
+ const h=hand(["A","3","4"],["K","3","4"],["Q","J","10"],["2","3","4","5"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h,stp:12});
  assert.ok(r.candidates.some(c=>c.action==="4♥"&&c.status==="candidate"));
 });
