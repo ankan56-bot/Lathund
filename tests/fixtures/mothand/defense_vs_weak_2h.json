@@ -1,0 +1,93 @@
+{
+  "module": "mothand.defense_vs_weak_2h",
+  "status": "source_review_only",
+  "source": {
+    "chapter": 9,
+    "printed_pages": [
+      42,
+      43
+    ]
+  },
+  "sequence_context": "Opponents open 2H",
+  "candidates": [
+    {
+      "bid": "X",
+      "meaning": "takeout double",
+      "strength": "approximately 12-16 HP with distribution or 17+ HP",
+      "status": "manual_review"
+    },
+    {
+      "bid": "2S",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 12,
+        "max": 16,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "2NT",
+      "meaning": "balanced, heart stopper",
+      "strength": {
+        "min": 15,
+        "max": 17,
+        "approximate_max": 18,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3C",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 12,
+        "max": 16,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3D",
+      "meaning": "natural",
+      "suit_length": 5,
+      "strength": {
+        "min": 12,
+        "max": 16,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3H",
+      "meaning": "two-suited cue: spades plus clubs or diamonds",
+      "shape": "5-5",
+      "strength": {
+        "min": 12,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3S",
+      "meaning": "strong jump",
+      "suit_length": 6,
+      "quality": "good",
+      "strength": {
+        "min": 15,
+        "max": 17,
+        "approximate": true,
+        "unit": "HP"
+      },
+      "status": "manual_review"
+    }
+  ],
+  "guardrails": [
+    "No suit rotation",
+    "No executable actions",
+    "Approximate bands remain approximate",
+    "Weak-opening definition unresolved"
+  ]
+}
