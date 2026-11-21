@@ -83,3 +83,6 @@ The weak-opening STÖRD boundary file is now explicitly scoped to our weak openi
 
 
 Partner response after direct overcall exact contexts have been cross-checked against Masterregelbook v13 table 187 in `docs/mothand/20-partner-responses-after-overcalls-v13-crosscheck.md`. Core 1♦–1♥ sequence matches the generic boundaries; 1♠–2♦ Pass 9-point conflict remains manual under M-18.
+
+
+Takeout-double responses and doubler rebids were cross-checked against Masterregelbook v13 table 187 in `docs/mothand/21-takeout-double-response-v13-crosscheck.md`; unresolved strong Pass and HP/STP metric boundaries remain manual.
