@@ -1,0 +1,77 @@
+{
+  "module": "mothand.response_after_preempt_overcall_3d_3h",
+  "status": "exact_source_example_manual_review_only",
+  "source": {
+    "file": "rules/mothand/source/responses_after_overcall.md",
+    "section": "A",
+    "chapter": 9,
+    "printed_pages": [
+      43,
+      46
+    ],
+    "original_pdf_independently_verified": false
+  },
+  "auction": [
+    "3D",
+    "3H",
+    "Pass",
+    "?"
+  ],
+  "context": {
+    "opponents_preempt": "3D",
+    "our_overcall": "3H",
+    "partner_is_responder": true
+  },
+  "candidates": [
+    {
+      "bid": "3S",
+      "meaning": "natural_new_suit",
+      "suit_length_min": 5,
+      "hp_min": 9,
+      "status": "manual_review"
+    },
+    {
+      "bid": "3NT",
+      "meaning": "natural",
+      "stopper": "diamonds",
+      "hp_min": 10,
+      "hp_max": 15,
+      "status": "manual_review"
+    },
+    {
+      "bid": "4C",
+      "meaning": "natural_new_suit",
+      "suit_length_min": 5,
+      "hp_min": 11,
+      "status": "manual_review"
+    },
+    {
+      "bid": "4D",
+      "meaning": "slam_invitation_with_heart_support",
+      "stp_min": 16,
+      "status": "manual_review"
+    },
+    {
+      "bid": "4H",
+      "meaning": "support",
+      "heart_support_min": 3,
+      "stp_min": 10,
+      "stp_max": 15,
+      "status": "manual_review"
+    },
+    {
+      "bid": "4NT",
+      "meaning": "ace_ask",
+      "trump": "hearts",
+      "status": "manual_review"
+    }
+  ],
+  "guardrails": [
+    "Exact sequence only",
+    "No suit rotation",
+    "HP and STP are distinct",
+    "4NT is never natural",
+    "MOTHAND only; not STÖRD activation",
+    "Original PDF not independently reverified"
+  ]
+}
