@@ -59,7 +59,7 @@ test("one-level overcall has strict 10-16 HP and 5-card boundaries",()=>{
  const ten=hand(["2","3"],["J","3","4"],["A","K","Q","3","4"],["5","6","7"]);
  const r=evaluateDirectOvercalls({openingSuit:"C",hand:ten});
  assert.ok(r.candidates.some(c=>c.action==="1♥"));
- const nine=hand(["2","3"],["10","3","4"],["A","K","3","4","5"],["6","7","8"]);
+ const nine=hand(["2","3"],["10","3","4"],["A","K","Q","3","4"],["6","7","8"]);
  const r2=evaluateDirectOvercalls({openingSuit:"C",hand:nine});
  assert.ok(!r2.candidates.some(c=>c.action==="1♥"));
  const short=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4","5"]);
@@ -78,7 +78,7 @@ test("natural 1NT overcall boundaries require balanced 15-17 and stopper",()=>{
  const balanced15=hand(["A","K","3","4"],["Q","J","3"],["Q","3","4"],["K","3","4"]);
  const yes=evaluateDirectOvercalls({openingSuit:"C",hand:balanced15,stoppers:{C:true}});
  assert.ok(yes.candidates.some(c=>c.action==="1NT"));
- const balanced14=hand(["A","3","4","5"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const balanced14=hand(["A","K","3","4"],["Q","3","4"],["Q","3","4"],["K","3","4"]);
  const low=evaluateDirectOvercalls({openingSuit:"C",hand:balanced14,stoppers:{C:true}});
  assert.ok(!low.candidates.some(c=>c.action==="1NT"));
  const balanced18=hand(["A","K","Q","3"],["A","K","3"],["Q","3","4"],["3","4","5"]);
