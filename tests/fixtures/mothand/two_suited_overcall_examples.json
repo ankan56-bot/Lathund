@@ -1,0 +1,101 @@
+{
+  "module": "mothand.two_suited_overcalls",
+  "status": "source_review_only",
+  "source": {
+    "chapter": 9,
+    "printed_pages": [
+      41,
+      42
+    ]
+  },
+  "definition": {
+    "shape": "5-5 minimum",
+    "strength": "opening_strength",
+    "quality": "two_good_suits"
+  },
+  "examples": [
+    {
+      "opening": "1C",
+      "cueBid": "2C",
+      "cuePairs": [
+        [
+          "S",
+          "H"
+        ],
+        [
+          "S",
+          "D"
+        ]
+      ],
+      "unusualNT": "2NT",
+      "ntPair": [
+        "H",
+        "D"
+      ]
+    },
+    {
+      "opening": "1D",
+      "cueBid": "2D",
+      "cuePairs": [
+        [
+          "S",
+          "H"
+        ],
+        [
+          "S",
+          "C"
+        ]
+      ],
+      "unusualNT": "2NT",
+      "ntPair": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "opening": "1H",
+      "cueBid": "2H",
+      "cuePairs": [
+        [
+          "S",
+          "C"
+        ],
+        [
+          "S",
+          "D"
+        ]
+      ],
+      "unusualNT": "2NT",
+      "ntPair": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "opening": "1S",
+      "cueBid": "2S",
+      "cuePairs": [
+        [
+          "H",
+          "C"
+        ],
+        [
+          "H",
+          "D"
+        ]
+      ],
+      "unusualNT": "2NT",
+      "ntPair": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "guardrails": [
+    "No mechanical rotation",
+    "Unusual 2NT disabled in project",
+    "Numeric strength/quality undefined",
+    "Catalog only; all examples manual review",
+    "4NT is always ace/key-card ask"
+  ]
+}
