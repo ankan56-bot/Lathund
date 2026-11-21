@@ -17,7 +17,7 @@ test("cue-bid 2S is forcing candidate at 10+ HP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
 });
 test("2NT requires 10-12 and spade stopper",()=>{
- const h=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","3","4","2"]);
+ const h=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","3","4"]);
  const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:h,stoppers:{S:true}});
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
