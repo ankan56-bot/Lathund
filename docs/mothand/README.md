@@ -51,3 +51,5 @@ This repository is being built from the source material and the user's settled s
 | Competitive sequence gap map | `docs/mothand/15-competitive-sequence-gap-map.md` | Worklist for uncataloged contexts; no new rules activated |
 
 | Weak-preempt defense project boundary | `docs/mothand/16-weak-preempt-defense-project-boundary.md` | Masterregelbok v13 STÖRD rules kept separate from chapter 9 MOTHAND source example; no activation |
+
+| Masterregelbok v13 MOTHAND boundary matrix | `docs/mothand/17-masterregelbook-v13-mothand-boundary-matrix.md` | Source/project boundaries cataloged; manual/inactive only |
