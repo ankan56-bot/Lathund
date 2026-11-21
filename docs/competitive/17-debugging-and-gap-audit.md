@@ -18,6 +18,17 @@ The validator accepts both `10` and `T` as rank ten. Duplicate detection previou
 
 **Verification:** Added to the branch; GitHub Actions result not visible yet. Do not mark the fix CI-verified until a run is available.
 
+## Confirmed code defect
+
+### D-002 — Weak Pass candidate could disappear on HP/STP disagreement or missing STP
+**File:** `src/competitive/responsesAfterOvercall.js` — exact sequence `1♦–1♥–Pass–?`.
+
+The source range is described as 0–8 HP/STP, but the original condition required HP ≤8 **and** supplied STP ≤8 to create an automatic Pass. If one metric qualified and the other did not, or STP was missing while HP was above 8, the Pass branch disappeared even though the source metric is unresolved.
+
+**Fix:** Pass is automatic only when both supplied metrics are within 0–8. If either metric qualifies, the metrics disagree, or STP is missing, Pass is retained as `manual_review` rather than silently omitted.
+
+**Regression tests:** `tests/competitive/responderPassMetricAmbiguity.test.js` covers HP-only qualification, STP-only qualification, missing STP, and agreement at 0–8. CI remains unverified.
+
 ## Gaps / potential logic defects requiring source or engine design decisions
 
 ### G-001 — Candidate generation does not resolve competing calls
@@ -38,6 +49,10 @@ The randomized stress test verifies runtime, output shape and candidate status. 
 - that candidates are mutually compatible or prioritized correctly;
 - that HP/STP values passed to evaluators are internally consistent;
 - that every legal and meaningful call is represented.
+
+## Verification snapshot update
+
+The initial pass adds seven regression test cases in two new test files; expected test total is now 163 (146 previous green + 10 earlier unverified additions + 7 new debugging cases). No latest Actions run is visible, so this is an expected count, not a verified result.
 
 ## Next debugging order
 
