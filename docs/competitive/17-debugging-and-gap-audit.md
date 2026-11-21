@@ -42,6 +42,17 @@ No priority is invented in this audit. Exact source and selection semantics must
 ### G-002 — Balancing level overlaps
 In `balancingAfterOneHeart.js`, 6+ minor at 8–14 HP produces a 2-level call, while 7+ minor at 12–14 HP also produces a 3-level call. Likewise, 6+ spades at 12–14 HP can produce 2♠, and 7+ spades can also produce 3♠. These overlapping candidates may be intentional alternatives, but priority/choice is not encoded or verified.
 
+### G-004 — More competing candidate overlaps found
+
+The source ranges currently produce overlapping candidates in these exact modules:
+
+- `responsesAfterOvercall.js`: 2♣ (5+ clubs, 10+ HP) and forcing cue 2♦ (10+ HP) can coexist; also weak/invitational heart raises can overlap other strength calls when HP and STP differ.
+- `openerRebidAfterOvercall.js`: 2♣ (4+ clubs, 10–16 HP) overlaps forcing cue 2♦ (14–16 HP); 1NT/2NT can overlap natural club rebid at the same HP when shape/stopper conditions fit.
+- `doublerAfterAdvancerCueBid.js`: 2NT (no major, diamond stopper, 12–14 HP) can overlap 3♣ (no major, 4+ clubs) at the same hand.
+- `balancingAfterOneHeart.js`: 2-level and 3-level minor/major ranges overlap for 7+ cards and 12–14 HP.
+
+These are recorded as **candidate conflicts/selection gaps**, not confirmed rule errors. The evaluator currently lists alternatives; the project still needs source-backed precedence or a trainer policy for presenting them.
+
 ### G-003 — Stress tests are structural, not semantic
 The randomized stress test verifies runtime, output shape and candidate status. It does not independently prove:
 - that each candidate's meaning matches the source;
