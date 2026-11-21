@@ -1,0 +1,66 @@
+{
+  "module": "mothand.masterregelbook_v13_boundary",
+  "source": "Masterregelbok v13, chapter 9 sequence-closure tables 155-163 and chapter boundary",
+  "status": "source_review_only",
+  "categories": [
+    {
+      "key": "direct_overcall",
+      "status": "manual",
+      "boundary": "good suit and strength by level/zone; exact definition required"
+    },
+    {
+      "key": "nt_overcall",
+      "status": "manual",
+      "boundary": "strong balanced hand and opener-suit stopper; exact continuation source required"
+    },
+    {
+      "key": "jump_overcall",
+      "status": "manual",
+      "boundary": "preemptive; prescribed length and vulnerability/zone"
+    },
+    {
+      "key": "takeout_double",
+      "status": "manual",
+      "boundary": "support unbid suits or strong hand; distinct from penalty"
+    },
+    {
+      "key": "doubler_rebid",
+      "status": "manual",
+      "boundary": "extra strength or special hand; first double narrows range"
+    },
+    {
+      "key": "penalty_pass",
+      "status": "manual",
+      "boundary": "only sufficient length/strength in opener suit"
+    },
+    {
+      "key": "cue_bid",
+      "status": "manual",
+      "boundary": "forcing/support question according to exact sequence"
+    },
+    {
+      "key": "unusual_nt",
+      "status": "disabled_manual",
+      "boundary": "two lowest unbid suits; distribution must be specified"
+    },
+    {
+      "key": "responsive_lead_directing_lightner",
+      "status": "inactive",
+      "boundary": "special/PRO; separate submodule"
+    },
+    {
+      "key": "weak_opening_defense",
+      "status": "source_project_boundary",
+      "boundary": "separate opening-defense context; not interference over our opening"
+    }
+  ],
+  "guardrails": [
+    "MOTHAND and STÖRD are separate module contexts",
+    "OSTÖRD core is stopped after opponent opening/interference",
+    "No automatic activation",
+    "No mechanical suit rotation",
+    "4NT is always ace/key-card ask",
+    "Stenberg 2NT only direct response to partner's 1-suit opening",
+    "Incomplete context returns MANUELL KONTROLL"
+  ]
+}
