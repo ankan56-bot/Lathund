@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 141 Node tests passed in the latest green run (2026-11-21).
+- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds one new test; latest CI verification is pending.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -92,3 +92,6 @@ Balancing after exact 1♥–Pass–Pass is cross-checked against v13 table 186 
 
 
 Source availability is documented in `docs/mothand/23-source-availability-audit.md`: current cross-checks use Masterregelbook v13 where stated; inherited Lathund page references were not independently re-opened against the original PDF during this pass.
+
+
+Weak-preempt defense after exact 2♦ and 2♠ is now mapped in `docs/mothand/24-weak-preempt-2d-2s-context-mapping.md` with a structural fixture/test. These are generic source-category/legal-context mappings only; no exact ranges, meanings or actions are activated, and no 2♥ table rotation is used.
