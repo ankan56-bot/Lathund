@@ -1,0 +1,50 @@
+{
+  "module": "mothand.lead_directing_double",
+  "status": "source_review_only",
+  "source": {
+    "chapter": 9,
+    "printed_pages": [
+      48
+    ]
+  },
+  "contexts": [
+    {
+      "sequence": [
+        "1NT",
+        "Pass",
+        "2C",
+        "?"
+      ],
+      "double": "X",
+      "meaning": "lead-directing in clubs",
+      "suit": "C",
+      "suit_quality": "good",
+      "suit_length": {
+        "normally_min": 5
+      },
+      "status": "manual_review"
+    },
+    {
+      "sequence": [
+        "1NT",
+        "Pass",
+        "2H",
+        "?"
+      ],
+      "double": "X",
+      "meaning": "lead-directing in hearts",
+      "suit": "H",
+      "suit_quality": "good",
+      "suit_length": {
+        "normally_min": 5
+      },
+      "status": "manual_review"
+    }
+  ],
+  "guardrails": [
+    "Lead-direction convention only, not takeout double",
+    "Good suit undefined",
+    "Normally 5+ is not an absolute threshold",
+    "Exact contexts only; no generalization"
+  ]
+}
