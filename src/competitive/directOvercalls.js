@@ -83,6 +83,9 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
     actions.push(candidate(bid(2, openingSuit), "manual_review", "COMP_CUEBID_5_5",
       "5–5 in the two lowest unbid suits detected; exact cue-bid meaning/requirements remain unvalidated.",
       { fiveFiveSuits: fiveFive }));
+    actions.push(candidate("2NT", "manual_review", "COMP_UNUSUAL_2NT_5_5",
+      "Source matrix: 5–5 in the two lowest unbid suits. Strength and exact context not validated; manual only.",
+      { fiveFiveSuits: fiveFive }));
   }
 
   return { openingSuit, handMetrics: m, candidates: actions };
