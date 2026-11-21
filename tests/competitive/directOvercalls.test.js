@@ -44,3 +44,7 @@ test("pass is always included and no final action is selected", () => {
   assert.ok(result.candidates.some(c => c.action === "Pass"));
   assert.equal(result.selectedAction, undefined);
 });
+
+test("rejects an incomplete hand", () => {
+  assert.throws(() => evaluateDirectOvercalls({ openingSuit: "C", hand: hand(["A"], ["K"], ["Q"], ["J"]) }), /13 cards/);
+});
