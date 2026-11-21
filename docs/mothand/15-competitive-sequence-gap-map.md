@@ -61,6 +61,8 @@ For every gap, record:
 9. No mechanical suit rotation.
 
 ## Priority order
+**Completed in this pass:** direct-overcall level classification cross-check (simple 2-level vs jumps, and 2/3/4-level jump length gates) with candidate evaluator tests. Follow-up partner responses and overcaller rebids remain open.
+
 1. Weak 2♦ and 2♠ defenses — distinct source contexts.
 2. 1NT interference families beyond 2♣ and 2♥.
 3. Partner responses to direct overcalls, then overcaller rebids.
