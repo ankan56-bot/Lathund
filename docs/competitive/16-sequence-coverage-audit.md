@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds two new tests; latest CI verification is pending.
+- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds three new tests; latest CI verification is pending.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -98,3 +98,6 @@ Weak-preempt defense after exact 2♦ and 2♠ is now mapped in `docs/mothand/24
 
 
 The generic source categories for interference over 1NT after exact 2♦ and 2♠ overcalls are cataloged in `docs/mothand/25-1nt-interference-2d-2s-exact-context-gap-catalog.md`. Exact meanings/forcing status remain manual; 2NT and 3-level interference are not extracted. No evaluator is activated.
+
+
+The exact response example after opponents' 3♦ preempt, our 3♥ overcall, and Pass is cataloged in `docs/mothand/26-response-after-preempt-overcall-3d-3h.md`. Candidate meanings/ranges are preserved from the extracted source, but all branches remain manual review until the original source and exact seat context are independently confirmed. HP/STP separation and settled 4NT ace-ask semantics are asserted by fixture test.
