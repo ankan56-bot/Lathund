@@ -74,3 +74,6 @@ The direct-overcall evaluator also passes a deterministic 1,000-hand stress chec
 
 
 Direct-overcall strength/quality conflict M-17 is recorded in the ambiguity register and its source-review fixture. This preserves the earlier NS decision (including the good-suit definition) against the Masterregelbook v13 table 186 summary; no automatic precedence is assumed.
+
+
+M-18 records the 9-point Pass boundary after `1♠–2♦–Pass`: exact source 0–9 HP/STP vs generic v13 table 187 0–8. The evaluator keeps the entire Pass branch manual; no threshold is auto-resolved.
