@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds seven new tests; latest CI verification is pending.
+- 146 Node tests passed in the previous verified green run (2026-11-21). Seven additional test files were added in this work stream (153 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -115,3 +115,6 @@ Repeated takeout double source wording is expanded in doc 29 into a trigger chec
 
 
 Doc 30 records the follow-up auction 1NT–2♣–Pass–2♦–Pass–? after the source's longest-major inquiry. The extracted source gives the inquiry meaning but no response table; an empty candidate fixture and test prevent invented responses. Manual/source-retrieval only.
+
+
+Ambiguity register M-19/M-20 now records the repeated takeout double trigger boundary and the missing continuation after the 1NT–2♣–2♦ longest-major inquiry.
