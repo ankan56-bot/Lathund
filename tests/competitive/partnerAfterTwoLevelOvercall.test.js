@@ -43,7 +43,7 @@ test("2H and 3C new-suit responses require 5+ and 10+ HP",()=>{
  const fiveClubs=hand(["A","K","Q","J","3"],["2","3"],["4","5","6"],["7","8","9"]);
  const r3=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fiveClubs});
  assert.ok(r3.candidates.some(c=>c.action==="3♣"));
- const fourClubs=hand(["A","K","Q","J"],["2","3"],["4","5","6","7"],["8","9"]);
+ const fourClubs=hand(["A","K","Q","J"],["2","3"],["4","5","6","7"],["8","9","10"]);
  const r4=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:fourClubs});
  assert.ok(!r4.candidates.some(c=>c.action==="3♣"));
 });
