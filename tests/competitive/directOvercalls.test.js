@@ -62,7 +62,10 @@ test("one-level overcall has strict 10-16 HP and 5-card boundaries",()=>{
  const nine=hand(["2","3"],["10","3","4"],["A","K","Q","3","4"],["6","7","8"]);
  const r2=evaluateDirectOvercalls({openingSuit:"C",hand:nine});
  assert.ok(!r2.candidates.some(c=>c.action==="1♥"));
- const seventeen=hand(["A","K","3"],["2","3","4"],["A","K","Q","J","10"],["5","6"]);\n const r17=evaluateDirectOvercalls({openingSuit:"C",hand:seventeen});\n assert.ok(!r17.candidates.some(c=>c.action==="1♥"));\n const short=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4","5"]);
+ const seventeen=hand(["A","K","3"],["2","3","4"],["A","K","Q","J","10"],["5","6"]);
+ const r17=evaluateDirectOvercalls({openingSuit:"C",hand:seventeen});
+ assert.ok(!r17.candidates.some(c=>c.action==="1♥"));
+ const short=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4","5"]);
  const r3=evaluateDirectOvercalls({openingSuit:"C",hand:short});
  assert.ok(!r3.candidates.some(c=>c.action==="1♥"));
 });
