@@ -8,7 +8,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(process.cwd(),"tests/fixtures
 const hand=(C,D,H,S)=>({C,D,H,S});
 
 test("simple two-level overcalls are not classified as jump overcalls",()=>{
- const h=hand(["A","K","3","4","5","6"],["Q","3","4"],["J","3"],["2"]);
+ const h=hand(["A","K","3","4","5","6"],["Q","3","4"],["J","3"],["2","3"]);
  const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
  assert.ok(r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"&&x.status==="candidate"));
  assert.ok(!r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_JUMP_OVERCALL"));
@@ -43,4 +43,17 @@ test("five-card 11+ simple overcall branch remains manual, never candidate",()=>
  const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
  assert.ok(r.candidates.some(x=>x.action==="2♣"&&x.ruleId==="COMP_OVERCALL_2LEVEL_5CARD_ALTERNATIVE"&&x.status==="manual_review"));
  assert.ok(!r.candidates.some(x=>x.action==="2♣"&&x.status==="candidate"));
+});
+
+test("machine-readable direct-overcall level fixtures match evaluator outputs",()=>{
+ for(const item of fixture.cases){
+  const h=Object.fromEntries(["C","D","H","S"].map(s=>[s,(item.hand[s]||"").split("")]));
+  const opening=item.auction[0][1];
+  const result=evaluateDirectOvercalls({openingSuit:opening,hand:h});
+  const found=result.candidates.find(x=>x.action===item.auction[1]&&x.ruleId===item.expected.ruleId);
+  assert.ok(found,`missing ${item.id} candidate`);
+  assert.equal(found.status,item.expected.status,item.id);
+  assert.equal(found.details.level,item.expected.level,item.id);
+  assert.equal(found.details.jump,item.expected.jump,item.id);
+ });
 });
