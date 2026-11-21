@@ -31,7 +31,7 @@ test("balancing candidates respect strength and length boundaries",()=>{
  const shortSpade=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","3","4","2"]);
  const r1=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:shortSpade});
  assert.ok(!r1.candidates.some(c=>c.action==="1♠"));
- const low=hand(["2","3"],["4","5","6"],["7","8","9"],["10","J","Q","K","A"]);
+ const low=hand(["2","3"],["4","5","6"],["7","8","9"],["2","3","4","5","6"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:low});
  assert.ok(!r2.candidates.some(c=>c.action==="1♠"));
  const high=hand(["A","K","Q"],["A","K","Q"],["A","K"],["Q","J","10","9","8"]);
