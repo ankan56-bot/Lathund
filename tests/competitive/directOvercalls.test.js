@@ -121,3 +121,14 @@ test("jump overcall strength boundaries are 6-10 HP",()=>{
  const r2=evaluateDirectOvercalls({openingSuit:"C",hand:eleven});
  assert.ok(!r2.candidates.some(c=>c.action==="2♦"&&c.ruleId==="COMP_JUMP_OVERCALL"));
 });
+
+test("standard distributional double is 12-16; balanced 17 stays strong-branch manual",()=>{
+ const balanced16=hand(["2","3"],["A","K","3","4"],["Q","J","3"],["A","Q","3","4"]);
+ const r16=evaluateDirectOvercalls({openingSuit:"C",hand:balanced16});
+ assert.ok(r16.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+ assert.ok(!r16.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STRONG"));
+ const balanced17=hand(["2","3"],["A","K","3","4"],["Q","J","3"],["A","K","3","4"]);
+ const r17=evaluateDirectOvercalls({openingSuit:"C",hand:balanced17});
+ assert.ok(!r17.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
+ assert.ok(r17.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STRONG"&&c.status==="manual_review"));
+});
