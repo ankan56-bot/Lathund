@@ -3,18 +3,18 @@ import assert from "node:assert/strict";
 import { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "../../src/competitive/partnerAfterOpponentTwoHeartsOverOneNT.js";
 const hand=(C,D,H,S)=>({C,D,H,S});
 test("only exact 1NT-2H-P sequence",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4","5"]);
  assert.equal(evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♠","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("2S and new minors show 5+ and 10+ HP",()=>{
- const h=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q","3"]);
+ const h=hand(["A","3","4","5","6"],["K","3","4"],["2","3"],["Q","3","4"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(r.candidates.some(c=>c.action==="3♣"));
- assert.ok(r.candidates.some(c=>c.action==="3♦"));
+ const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q","3"]);\n const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});\n assert.ok(r2.candidates.some(c=>c.action==="3♦"));
 });
 test("2NT no-support definition remains manual",()=>{
- const h=hand(["A","K","3","4"],["Q","3","4"],["2","3"],["J","3","4"]);
+ const h=hand(["A","K","3","4"],["Q","3","4"],["2","3"],["J","Q","3","4"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2NT"&&c.status==="manual_review"));
 });
