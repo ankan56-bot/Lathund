@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). Eight additional test files were added in this work stream (154 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
+- 146 Node tests passed in the previous verified green run (2026-11-21). Nine additional test files were added in this work stream (155 expected total if all are included); latest CI verification is pending and no Actions run is currently visible.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -121,3 +121,6 @@ Ambiguity register M-19/M-20 now records the repeated takeout double trigger bou
 
 
 A deterministic 1,000-hand randomized test was added for the exact 1♦–1♥–Pass responder module. It checks candidate-call uniqueness and auction legality above the current 1♥ contract; this is structural stress, not semantic rule validation.
+
+
+Code review found a completeness bug in the exact two-suited-cue response module: the 2♠ preference branch could disappear when HP exceeded 10 but STP was absent, despite the source metric being unresolved HP/STP. The branch now remains manual in that case, with a regression fixture. This does not activate the rule or resolve the source ambiguity.
