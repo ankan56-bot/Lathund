@@ -38,7 +38,7 @@ test("randomized stress: 250 valid hands across all exact-sequence evaluators",(
   h=>evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:h,stoppers:{H:rng()<.5}}),
   h=>evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)],stoppers:{D:rng()<.5}}),
   h=>evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)],stoppers:{S:rng()<.5}}),
-  h=>evaluatePartnerAfterOpponentTwoClubsOver1NT({auction:["1NT","2♣","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)]}),
+  h=>evaluatePartnerAfterOpponentTwoClubsOverOneNT({auction:["1NT","2♣","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)]}),
   h=>evaluatePartnerAfterOpponentTwoHeartsOver1NT({auction:["1NT","2♥","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)]}),
   h=>evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)]}),
   h=>evaluatePartnerAfterUnusualTwoNTOverOneSpade({auction:["1♠","2NT","Pass"],hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)],stoppers:{H:rng()<.5,S:rng()<.5}}),
