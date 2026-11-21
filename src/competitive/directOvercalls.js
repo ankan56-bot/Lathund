@@ -29,20 +29,35 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
     }
   }
 
-  // The direct matrix identifies only 1♦–2♣ as a natural non-jump 2-level overcall.
-  if (openingSuit === "D" && m.lengths.C >= 6 && m.hp >= 10 && m.hp <= 16) {
-    actions.push(candidate("2♣", "candidate", "COMP_OVERCALL_2LEVEL_NONJUMP",
-      "Natural non-jump 2♣ overcall over 1♦: 10–16 HP, normally 6+ clubs.",
-      { hp: m.hp, suitLength: m.lengths.C }));
+  // Two-level simple overcalls: suits below the opening suit are available only at level 2.
+  // Masterregelbook v13: normally 6+ cards, 10–16 HP. The alternative 5-card/11+ branch
+  // is kept manual because the exact length condition is not fully specified.
+  for (const suit of unbid) {
+    const baseLevel = suitRank[suit] > suitRank[openingSuit] ? 1 : 2;
+    if (baseLevel === 2 && m.lengths[suit] >= 6 && m.hp >= 10 && m.hp <= 16) {
+      actions.push(candidate(bid(2,suit), "candidate", "COMP_OVERCALL_2LEVEL_NONJUMP",
+        "Natural simple 2-level overcall: 10–16 HP and normally 6+ cards.",
+        { hp: m.hp, suitLength: m.lengths[suit], level: 2, jump: false }));
+    } else if (baseLevel === 2 && m.lengths[suit] >= 5 && m.hp >= 11 && m.hp <= 16) {
+      actions.push(candidate(bid(2,suit), "manual_review", "COMP_OVERCALL_2LEVEL_5CARD_ALTERNATIVE",
+        "Source alternative at 11+ HP with 5-card suit lacks a fully explicit length boundary; manual only.",
+        { hp: m.hp, suitLength: m.lengths[suit], level: 2, jump: false }));
+    }
   }
 
-  // Direct jump overcalls at 2-level. 2♣ over 1♦ is non-jump and excluded.
+  // Jump overcalls. Base natural level is 1 when the suit outranks opener's suit,
+  // otherwise 2. Jump level requirements are 6 cards at level 2, 7 at level 3,
+  // and 8 at level 4, with 6–10 HP. Generate exact legal candidate levels.
   for (const suit of unbid) {
-    const isJumpAtTwo = !(openingSuit === "D" && suit === "C");
-    if (isJumpAtTwo && m.lengths[suit] >= 6 && m.hp >= 6 && m.hp <= 10) {
-      actions.push(candidate(bid(2,suit), "candidate", "COMP_JUMP_OVERCALL",
-        "Jump overcall source range: 6–10 HP and 6+ cards.",
-        { hp: m.hp, suitLength: m.lengths[suit], level: 2 }));
+    const baseLevel = suitRank[suit] > suitRank[openingSuit] ? 1 : 2;
+    for (const level of [2,3,4]) {
+      if (level <= baseLevel) continue;
+      const requiredLength = level === 2 ? 6 : level === 3 ? 7 : 8;
+      if (m.lengths[suit] >= requiredLength && m.hp >= 6 && m.hp <= 10) {
+        actions.push(candidate(bid(level,suit), "candidate", "COMP_JUMP_OVERCALL",
+          `Jump overcall source range: 6–10 HP and ${requiredLength}+ cards at level ${level}.`,
+          { hp: m.hp, suitLength: m.lengths[suit], level, jump: true }));
+      }
     }
   }
 
