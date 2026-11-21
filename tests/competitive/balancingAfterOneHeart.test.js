@@ -31,7 +31,7 @@ test("balancing candidates respect strength and length boundaries",()=>{
  const shortSpade=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","3","4","2"]);
  const r1=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:shortSpade});
  assert.ok(!r1.candidates.some(c=>c.action==="1♠"));
- const low=hand(["A","3"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
+ const low=hand(["2","3"],["4","5","6"],["7","8","9"],["10","J","Q","K","A"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:low});
  assert.ok(!r2.candidates.some(c=>c.action==="1♠"));
  const high=hand(["A","K","Q"],["A","K","Q"],["A","K"],["Q","J","10","9","8"]);
@@ -46,7 +46,7 @@ test("2NT with unknown stopper is manual; explicit denial rejects it",()=>{
  assert.ok(!denied.candidates.some(c=>c.action==="2NT"));
 });
 test("balancing 2♥ two-suited cue remains manual and requires 5-5",()=>{
- const fiveFive=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2"],["Q","J"]);
+ const fiveFive=hand(["A","3","4","5","6"],["K"],["K","3"],["Q","J","10","9","8"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:fiveFive});
  assert.ok(r.candidates.some(c=>c.action==="2♥"&&c.status==="manual_review"));
  const no5Minor=hand(["A","3","4"],["K","3","4","5","6"],["2"],["Q","J","10","9"]);
@@ -64,7 +64,7 @@ test("balancing 2S shows exactly 6 spades at 12-14 HP; 3S requires 7",()=>{
  assert.ok(r2.candidates.some(c=>c.action==="3♠"));
 });
 test("balancing minor 2-level requires 6 cards; 3-level requires 7 and 12-14 HP",()=>{
- const sixClubs=hand(["A","K","3","4","5","6"],["Q","3"],["2"],["J","3","4"]);
+ const sixClubs=hand(["A","K","3","4","5","6"],["Q","3"],["2"],["J","3","4","5"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:sixClubs});
  assert.ok(r.candidates.some(c=>c.action==="2♣"));
  assert.ok(!r.candidates.some(c=>c.action==="3♣"));
