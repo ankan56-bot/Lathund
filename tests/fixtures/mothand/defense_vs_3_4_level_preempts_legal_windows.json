@@ -105,6 +105,11 @@
           "meaning_not_assigned": true
         },
         {
+          "bid": "4C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
           "bid": "4D",
           "status": "manual_review",
           "meaning_not_assigned": true
@@ -151,6 +156,16 @@
         },
         {
           "bid": "3NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4C",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "4D",
           "status": "manual_review",
           "meaning_not_assigned": true
         },
@@ -316,6 +331,11 @@
         },
         {
           "bid": "4NT",
+          "status": "manual_review",
+          "meaning_not_assigned": true
+        },
+        {
+          "bid": "5C",
           "status": "manual_review",
           "meaning_not_assigned": true
         },
