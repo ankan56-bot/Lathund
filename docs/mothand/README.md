@@ -55,3 +55,5 @@ This repository is being built from the source material and the user's settled s
 | Masterregelbok v13 MOTHAND boundary matrix | `docs/mothand/17-masterregelbook-v13-mothand-boundary-matrix.md` | Source/project boundaries cataloged; manual/inactive only |
 
 | Direct overcall strength/quality conflict | `docs/mothand/17-direct-overcall-strength-quality-conflict.md` | Prior NS rule vs v13 table 186; unresolved, candidate evaluator not activated |
+
+| Pass threshold after 1♠–2♦ | `docs/mothand/18-pass-threshold-after-two-level-overcall.md` | Exact source 0–9 vs generic v13 0–8; manual only |
