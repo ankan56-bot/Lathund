@@ -38,3 +38,10 @@ test("3S invitational and 4S game support thresholds do not overlap",()=>{
  assert.ok(game.candidates.some(c=>c.action==="4♠"));
  assert.ok(!game.candidates.some(c=>c.action==="3♠"));
 });
+
+test("2S preference remains manual when HP is over 10 but STP is missing",()=>{
+ const highHp=hand(["A","K","Q"],["A","K","Q"],["J","10"],["9","8","7","6","5"]);
+ const r=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:highHp});
+ assert.ok(r.handMetrics.hp>10);
+ assert.ok(r.candidates.some(c=>c.action==="2♠"&&c.status==="manual_review"));
+});
