@@ -132,3 +132,15 @@ test("standard distributional double is 12-16; balanced 17 stays strong-branch m
  assert.ok(!r17.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
  assert.ok(r17.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STRONG"&&c.status==="manual_review"));
 });
+
+test("natural 2C over 1D is non-jump and restricted to 10-16 HP",()=>{
+ const ten=hand(["A","K","3","4","5","6"],["2","3"],["Q","J","3"],["4","5"]);
+ const r=evaluateDirectOvercalls({openingSuit:"D",hand:ten});
+ assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
+ const nine=hand(["A","K","3","4","5","6"],["2","3"],["Q","3","4"],["5","6"]);
+ const r2=evaluateDirectOvercalls({openingSuit:"D",hand:nine});
+ assert.ok(!r2.candidates.some(c=>c.action==="2♣"&&c.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
+ const seventeen=hand(["A","K","Q","3","4","5"],["K","3"],["Q","J","3"],["Q","3"]);
+ const r3=evaluateDirectOvercalls({openingSuit:"D",hand:seventeen});
+ assert.ok(!r3.candidates.some(c=>c.action==="2♣"&&c.ruleId==="COMP_OVERCALL_2LEVEL_NONJUMP"));
+});
