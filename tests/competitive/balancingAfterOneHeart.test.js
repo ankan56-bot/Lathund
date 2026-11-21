@@ -12,12 +12,12 @@ test("balancing 1S shows 5+ and 8-14 HP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="1♠"&&c.status==="candidate"));
 });
 test("balancing 1NT is 12-14 balanced",()=>{
- const h=hand(["A","K","3","4"],["Q","3","4"],["2","3","4"],["Q","3","4"]);
+ const h=hand(["A","K","3","4"],["K","3","4"],["2","3","4"],["Q","3","4"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="1NT"));
 });
 test("balancing 2NT requires 19-21 balanced and heart stopper",()=>{
- const h=hand(["A","K","Q","3"],["A","3","4"],["K","3","4"],["Q","3","4"]);
+ const h=hand(["A","K","Q","J"],["A","3","4"],["K","3","4"],["Q","3","4"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:h,stoppers:{H:true}});
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
