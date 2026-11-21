@@ -41,3 +41,20 @@ test("weak pass remains manual when source HP/STP metric is not supplied",()=>{
  const r=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="Pass"&&c.status==="manual_review"));
 });
+
+test("weak and invitational heart raises have strict STP boundaries",()=>{
+ const support=hand(["A","3","4"],["K","3","4"],["Q","J","3"],["2","3","4"]);
+ const weak=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:support,stp:10});
+ assert.ok(weak.candidates.some(c=>c.action==="2♥"));
+ assert.ok(!weak.candidates.some(c=>c.action==="3♥"));
+ const invite=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:support,stp:11});
+ assert.ok(invite.candidates.some(c=>c.action==="3♥"));
+ assert.ok(!invite.candidates.some(c=>c.action==="2♥"));
+ const below=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:support,stp:5});
+ assert.ok(!below.candidates.some(c=>c.action==="2♥"));
+});
+test("4H remains manual because source threshold is unspecified",()=>{
+ const h=hand(["A","K","3"],["Q","3","4"],["K","Q","J","10"],["2","3","4"]);
+ const r=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h,stp:30});
+ assert.ok(r.candidates.some(c=>c.action==="4♥"&&c.status==="manual_review"));
+});
