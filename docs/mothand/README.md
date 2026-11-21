@@ -84,3 +84,6 @@ This repository is being built from the source material and the user's settled s
 | 1NT–2♣ partner response fixture | `tests/fixtures/mothand/partner_response_after_1nt_2c.json` | Source example fixture, HP/STP distinctions retained |
 | Repeated takeout double trigger boundary | `docs/mothand/29-repeated-takeout-double-trigger-boundary.md` | Source trigger incomplete; manual only; separate from responsive double and doubler rebid |
 | Repeated takeout double fixture | `tests/fixtures/mothand/repeated_takeout_double_trigger_boundary.json` | Source boundary fixture; no evaluator |
+
+| Continuation after 1NT–2♣–2♦ inquiry | `docs/mothand/30-continuation-after-1nt-2c-2d-inquiry.md` | Exact follow-up context; extracted source continuation missing; no actions inferred |
+| 1NT–2♣–2♦ inquiry fixture | `tests/fixtures/mothand/continuation_after_1nt_2c_2d_inquiry.json` | Empty candidate catalog intentionally; manual review |
