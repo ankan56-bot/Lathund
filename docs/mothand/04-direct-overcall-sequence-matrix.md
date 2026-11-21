@@ -66,3 +66,14 @@ This matrix lists legal direct candidate sequences and classifies them by rule f
 - 1NT natural overcall and 2NT two-suited action are distinct.
 - Double is takeout only when the exact context meets the source definition.
 - Every candidate still requires legal-auction validation and a hand fixture before executable status.
+
+## Masterregelbok v13 cross-check — level classification
+
+The v13 sequence matrix distinguishes simple two-level natural overcalls from jump overcalls by exact auction level. The evaluator was expanded to avoid treating every 2-level suit bid as a jump:
+
+- **Simple 2-level overcall:** normally 6+ cards and 10–16 HP. A possible 5-card/11+ HP alternative remains manual until its length boundary is exact.
+- **Jump overcall:** 6–10 HP, with length by level: 6 cards at 2-level, 7 at 3-level, 8 at 4-level.
+- For a suit that can be bid naturally at 1-level, its 2-level bid is a jump; for a lower suit whose cheapest natural overcall is 2-level, that 2-level bid is simple.
+- All candidates are still unselected proposals; this module does not choose a final call.
+
+Machine-readable fixtures and tests are in `tests/fixtures/mothand/direct_overcalls_v13_levels.json` and `tests/competitive/directOvercallLevelClassification.test.js`. The fixture hand totals are validated against the evaluator.
