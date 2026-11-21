@@ -35,3 +35,9 @@ test("different sequence is explicitly unsupported",()=>{
   const result=evaluateResponseToDirectOvercall({openingSuit:"C",overcallSuit:"H",hand:h});
   assert.equal(result.status,"unsupported_sequence");
 });
+
+test("weak pass remains manual when source HP/STP metric is not supplied",()=>{
+ const h=hand(["2","3","4"],["5","6","7"],["8","9","10"],["J","Q","K"]);
+ const r=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h});
+ assert.ok(r.candidates.some(c=>c.action==="Pass"&&c.status==="manual_review"));
+});
