@@ -17,7 +17,7 @@ test("1S requires four cards and 6-10 HP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="1♠"));
 });
 test("1NT requires balanced 6-10 and diamond stopper",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","3","4"]);
+ const h=hand(["A","K","3","4"],["Q","3","4"],["2","3","4"],["5","6"]);
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:true}});
  assert.ok(r.candidates.some(c=>c.action==="1NT"));
  const no=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:false}});
@@ -30,12 +30,12 @@ test("club suit responses use supplied STP bands",()=>{
  assert.ok(!r.candidates.some(c=>c.action==="2♣"));
 });
 test("spade jump response requires 5+ and 11-12 STP",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
+ const h=hand(["A","3","4"],["K","3"],["2","3","4"],["Q","J","10","9","8"]);
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stp:11});
  assert.ok(r.candidates.some(c=>c.action==="3♠"));
 });
 test("missing STP stays manual for suit responses",()=>{
- const h=hand(["A","3","4","5"],["K","3","4"],["2","3","4"],["Q","J"]);
+ const h=hand(["A","3","4","5"],["K","3","4"],["2","3","4","5"],["Q","J"]);
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.status==="manual_review"));
 });
