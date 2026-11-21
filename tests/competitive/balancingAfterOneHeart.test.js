@@ -55,11 +55,11 @@ test("balancing 2♥ two-suited cue remains manual and requires 5-5",()=>{
 });
 
 test("balancing 2S shows exactly 6 spades at 12-14 HP; 3S requires 7",()=>{
- const six=hand(["A","K","3"],["A","3","4"],["Q","3"],["J","10","9","8","7","6"]);
+ const six=hand(["A","3"],["K","3","4"],["K","3"],["Q","J","10","9","8","7"]);
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:six});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(!r.candidates.some(c=>c.action==="3♠"));
- const seven=hand(["A","K","3"],["A","3"],["Q"],["J","10","9","8","7","6","5"]);
+ const seven=hand(["A","K","3"],["K","3"],["Q"],["J","10","9","8","7","6","5"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:seven});
  assert.ok(r2.candidates.some(c=>c.action==="3♠"));
 });
