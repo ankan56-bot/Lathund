@@ -1,0 +1,102 @@
+{
+  "module": "mothand.partner_response_after_1nt_2c_overcall",
+  "status": "exact_source_example_manual_review_only",
+  "source": {
+    "file": "rules/mothand/source/responses_after_overcall.md",
+    "section": "B",
+    "chapter": 9,
+    "printed_pages": [
+      43,
+      46
+    ],
+    "original_pdf_independently_verified": false
+  },
+  "auction": [
+    "1NT",
+    "2C",
+    "Pass",
+    "?"
+  ],
+  "candidates": [
+    {
+      "bid": "2D",
+      "meaning": "asks_partner_longest_major",
+      "status": "manual_review"
+    },
+    {
+      "bid": "2H",
+      "meaning": "support",
+      "support_min": 4,
+      "stp": {
+        "min": 0,
+        "max": 8
+      },
+      "source_caveat": "possibly 1-3 cards in majors",
+      "status": "manual_review"
+    },
+    {
+      "bid": "2S",
+      "meaning": "support",
+      "support_min": 4,
+      "stp": {
+        "min": 0,
+        "max": 8
+      },
+      "source_caveat": "possibly 1-3 cards in majors",
+      "status": "manual_review"
+    },
+    {
+      "bid": "3H",
+      "meaning": "support_invitation",
+      "support_min": 4,
+      "stp": {
+        "min": 9,
+        "max": 11
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "3S",
+      "meaning": "support_invitation",
+      "support_min": 4,
+      "stp": {
+        "min": 9,
+        "max": 11
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "4H",
+      "meaning": "game",
+      "support_min": 4,
+      "stp": {
+        "min": 12
+      },
+      "status": "manual_review"
+    },
+    {
+      "bid": "4S",
+      "meaning": "game",
+      "support_min": 4,
+      "stp": {
+        "min": 12
+      },
+      "status": "manual_review"
+    }
+  ],
+  "unextracted": [
+    "Pass",
+    "Double",
+    "NT bids",
+    "cue bids",
+    "minor suit actions",
+    "continuations after 2D inquiry"
+  ],
+  "guardrails": [
+    "Exact auction only",
+    "No suit rotation",
+    "HP and STP distinct",
+    "No activation",
+    "4NT is ace/key-card ask, never natural"
+  ]
+}
