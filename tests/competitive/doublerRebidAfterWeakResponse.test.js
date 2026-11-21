@@ -38,3 +38,19 @@ test("source pass HP/STP ambiguity stays manual",()=>{
  const r=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="Pass"&&c.status==="manual_review"));
 });
+
+test("strong notrump rebid bands require explicit diamond stopper",()=>{
+ const balanced22=hand(["A","K","Q","J"],["A","K","Q"],["K","3","2"],["4","3","2"]);
+ const inRange=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:balanced22,stoppers:{D:true}});
+ assert.ok(inRange.candidates.some(c=>c.action==="2NT"&&c.status==="candidate"));
+ const denied=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:balanced22,stoppers:{D:false}});
+ assert.ok(!denied.candidates.some(c=>c.action==="2NT"));
+});
+test("heart support 3H and 4H are separated by supplied STP",()=>{
+ const support=hand(["2","3","4"],["5","6","7"],["A","K","Q","J"],["8","9"]);
+ const invitational=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:support,stp:21});
+ assert.ok(invitational.candidates.some(c=>c.action==="3♥"));
+ assert.ok(!invitational.candidates.some(c=>c.action==="4♥"));
+ const game=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:support,stp:22});
+ assert.ok(game.candidates.some(c=>c.action==="4♥"));
+});
