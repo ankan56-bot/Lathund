@@ -67,3 +67,6 @@ This repository is being built from the source material and the user's settled s
 | Balancing after 1♥–Pass–Pass v13 cross-check | `docs/mothand/22-balancing-v13-crosscheck.md` | Candidate ranges compared; 2–3 HP adjustment remains manual |
 
 | Source availability audit | `docs/mothand/23-source-availability-audit.md` | Original Lathund PDF not currently found; inherited references are not independently verified |
+
+| Weak preempt exact 2♦ and 2♠ category mapping | `docs/mothand/24-weak-preempt-2d-2s-context-mapping.md` | Generic source-category/legal-context mapping only; manual-review; no exact rules activated |
+| Weak preempt 2♦/2♠ mapping fixture | `tests/fixtures/mothand/weak_preempt_2d_2s_context_mapping.json` | Structural catalog fixture; includes excluded illegal 2NT after 2♠ |
