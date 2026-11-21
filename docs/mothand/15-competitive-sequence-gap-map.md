@@ -80,3 +80,6 @@ The legal call windows after all 3-/4-level preempts are listed in doc 27 and ch
 
 
 Doc 28 cataloged the exact source example 1NT–2♣–Pass–? and retained its HP/STP bands. Doc 29 expanded repeated takeout double into a trigger checklist without inventing the missing auction or continuation thresholds. Both remain manual review.
+
+
+Doc 30 explicitly records that the extracted source gives the 2♦ longest-major inquiry but not partner's exact response table. This remains an empty/manual context; no continuation was inferred.
