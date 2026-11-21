@@ -1,0 +1,32 @@
+{
+  "module": "mothand.continuation_after_1nt_2c_2d_inquiry",
+  "status": "source_missing_manual_review",
+  "auction": [
+    "1NT",
+    "2C",
+    "Pass",
+    "2D",
+    "Pass",
+    "?"
+  ],
+  "inquiry_context": {
+    "responder_2d_asks_partner_longest_major": true
+  },
+  "extracted_source_does_not_define": [
+    "exact_call_showing_longest_major",
+    "tie_break_when_majors_equal",
+    "strength_ranges",
+    "forcing_status",
+    "pass_or_double_meanings",
+    "notrump_responses",
+    "continuations_after_major_show"
+  ],
+  "candidates": [],
+  "guardrails": [
+    "No inferred responses",
+    "No activation",
+    "No suit rotation",
+    "HP/STP not inferred",
+    "4NT is ace/key-card ask, never natural"
+  ]
+}
