@@ -37,8 +37,8 @@ No candidate meaning/range beyond the generic category is treated as an exact 2�
 | 3♣ / 3♦ / 3♥ | Natural suit calls | Suit-overcall category; exact level/length requirements not resolved | Manual |
 | 3♠ | Cue-bid of opening suit | Cue-bid category; exact two-suit interpretation not resolved | Manual |
 | 4♥ | Jump-level major candidate | Jump-major category; exact context not stated | Manual |
-| 3NT | Natural NT candidate | Not explicitly supplied by the extracted generic table for this exact auction | Manual; do not infer |
-| 2NT | Below the opening level and therefore not a legal call after 2♠ | Excluded | Not applicable |
+| 3NT | Not explicitly supplied by the extracted generic table for this exact auction | Manual; do not infer |
+| 2NT | Generic natural NT category: balanced, 15–17 (18) HP, spade stopper; exact 2♠ context not validated | Manual |
 
 ## Guardrails
 
