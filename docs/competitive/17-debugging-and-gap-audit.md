@@ -62,6 +62,12 @@ In `directOvercalls.js`, the source ranges can generate several calls in the sam
 
 This is not marked as a confirmed error because the source may allow a hand-quality choice, but **the evaluator currently emits competing calls without priority**. It needs a source-backed level-selection policy or manual classification before the trainer can select one.
 
+### G-006 — STP input validation is not centralized
+
+Several evaluators use STP comparisons directly. The current modules do not share a single validation contract for STP inputs. Invalid values (for example negative numbers, strings, or non-finite values) can be treated differently across modules; some threshold comparisons may accept negative STP as qualifying for weak branches, while others simply suppress candidates.
+
+This is a **confirmed input-validation gap**, but no bidding rule is changed in this pass. Next step is to inventory all STP-consuming evaluators and establish a shared input contract, then add tests for null, valid numeric values, negative values, strings, and non-finite values. Do not set an upper limit until the project's STP calculation definition is confirmed.
+
 ### G-003 — Stress tests are structural, not semantic
 The randomized stress test verifies runtime, output shape and candidate status. It does not independently prove:
 - that each candidate's meaning matches the source;
