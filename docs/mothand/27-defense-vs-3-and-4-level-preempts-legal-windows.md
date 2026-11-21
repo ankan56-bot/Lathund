@@ -9,8 +9,8 @@ The extracted source contains general weak-opening defense categories, but no in
 | Opponent opening | Legal call window for review (besides Pass/X) | Source status |
 |---|---|---|
 | 3♣ | 3♦, 3♥, 3♠, 3NT, 4♣, 4♦, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
-| 3♦ | 3♥, 3♠, 3NT, 4♦, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
-| 3♥ | 3♠, 3NT, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
+| 3♦ | 3♥, 3♠, 3NT, 4♣, 4♦, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
+| 3♥ | 3♠, 3NT, 4♣, 4♦, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
 | 3♠ | 3NT, 4♣, 4♦, 4♥, 4♠, 4NT | Exact meanings/ranges not extracted |
 
 ## Exact 4-level preempts
@@ -18,7 +18,7 @@ The extracted source contains general weak-opening defense categories, but no in
 | Opponent opening | Legal call window for review (besides Pass/X) | Source status |
 |---|---|---|
 | 4♣ | 4♦, 4♥, 4♠, 4NT, 5♣, 5♦, 5♥, 5♠, 5NT | Exact meanings/ranges not extracted |
-| 4♦ | 4♥, 4♠, 4NT, 5♦, 5♥, 5♠, 5NT | Exact meanings/ranges not extracted |
+| 4♦ | 4♥, 4♠, 4NT, 5♣, 5♦, 5♥, 5♠, 5NT | Exact meanings/ranges not extracted |
 | 4♥ | 4♠, 4NT, 5♣, 5♦, 5♥, 5♠, 5NT | Exact meanings/ranges not extracted |
 | 4♠ | 4NT, 5♣, 5♦, 5♥, 5♠, 5NT | Exact meanings/ranges not extracted |
 
