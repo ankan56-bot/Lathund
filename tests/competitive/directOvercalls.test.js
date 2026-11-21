@@ -48,3 +48,9 @@ test("pass is always included and no final action is selected", () => {
 test("rejects an incomplete hand", () => {
   assert.throws(() => evaluateDirectOvercalls({ openingSuit: "C", hand: hand(["A"], ["K"], ["Q"], ["J"]) }), /13 cards/);
 });
+
+test("two-suited 2NT is detected but stays manual", () => {
+  const fiveFive = hand(["2","3"], ["A","K","Q","J","9"], ["A","K","Q","J","9"], ["4"]);
+  const result = evaluateDirectOvercalls({ openingSuit: "C", hand: fiveFive });
+  assert.ok(result.candidates.some(c => c.action === "2NT" && c.ruleId === "COMP_UNUSUAL_2NT_5_5" && c.status === "manual_review"));
+});
