@@ -64,3 +64,5 @@ The Masterregelbok v13 MOTHAND boundary matrix is cataloged in `docs/mothand/17-
 
 
 Fixture integrity tests now verify exact-auction catalogs have unique case IDs, auction/call/meaning/source/status fields, and specialized source-review fixtures retain manual guardrails. This is structural validation only, not a rule-quality claim.
+
+The weak-opening STÖRD project boundary now also has a machine-readable fixture (`tests/fixtures/mothand/weak_opening_stord_boundary_v13.json`) and a dedicated test. It remains inactive and keeps penalty-double semantics separate from MOTHAND chapter-9 source examples.
