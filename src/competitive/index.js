@@ -10,3 +10,4 @@ export { evaluatePartnerAfterOpponentTwoHeartsOverOneNT } from "./partnerAfterOp
 export { evaluatePartnerAfterTwoSuitCueOverOneHeart } from "./partnerAfterTwoSuitCueOverOneHeart.js";
 export { evaluatePartnerAfterUnusualTwoNTOverOneSpade } from "./partnerAfterUnusualTwoNTOverOneSpade.js";
 export { evaluateOpenerRebidAfterNewSuit } from "./openerRebidAfterOvercall.js";
+export { evaluateResponseToDirectOvercall } from "./responsesAfterOvercall.js";
