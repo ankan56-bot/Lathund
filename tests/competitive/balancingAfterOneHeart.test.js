@@ -68,12 +68,12 @@ test("balancing minor 2-level requires 6 cards; 3-level requires 7 and 12-14 HP"
  const r=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:sixClubs});
  assert.ok(r.candidates.some(c=>c.action==="2♣"));
  assert.ok(!r.candidates.some(c=>c.action==="3♣"));
- const sevenClubs=hand(["A","K","3","4","5","6","7"],["K","3"],["2"],["Q","3"]);
+ const sevenClubs=hand(["A","K","3","4","5","6","7"],["K","3"],["2"],["Q","3","4"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:sevenClubs});
  assert.ok(r2.candidates.some(c=>c.action==="3♣"));
 });
 test("balancing 2NT strength boundaries and stopper handling",()=>{
- const low=hand(["A","K","3","4"],["A","3","4"],["2","3"],["Q","3","4"]);
+ const low=hand(["A","K","3","4"],["A","3","4"],["2","3"],["Q","3","4","5"]);
  const r1=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:low,stoppers:{H:true}});
  assert.ok(!r1.candidates.some(c=>c.action==="2NT"));
  const inRange=hand(["A","K","Q","J"],["A","K","3"],["Q","3","2"],["4","3","2"]);
