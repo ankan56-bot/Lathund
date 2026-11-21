@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds three new tests; latest CI verification is pending.
+- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds four new tests; latest CI verification is pending.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -101,3 +101,6 @@ The generic source categories for interference over 1NT after exact 2♦ and 2�
 
 
 The exact response example after opponents' 3♦ preempt, our 3♥ overcall, and Pass is cataloged in `docs/mothand/26-response-after-preempt-overcall-3d-3h.md`. Candidate meanings/ranges are preserved from the extracted source, but all branches remain manual review until the original source and exact seat context are independently confirmed. HP/STP separation and settled 4NT ace-ask semantics are asserted by fixture test.
+
+
+A structural legality test was added for the new source catalogs: it checks candidate-call uniqueness and that candidate contracts are above the current auction contract. This is a basic auction-order guard, not a semantic bidding test.
