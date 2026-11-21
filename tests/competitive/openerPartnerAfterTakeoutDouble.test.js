@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { evaluateOpenerPartnerAfterTakeoutDouble } from "../../src/competitive/openerPartnerAfterTakeoutDouble.js";
 const hand=(C,D,H,S)=>({C,D,H,S});
 test("only exact 1D-X-1H context is accepted",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4","5"]);
  assert.equal(evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♥","X","1♠"],hand:h}).status,"unsupported_sequence");
 });
 test("pass is always available in this exact source sequence",()=>{
@@ -17,7 +17,7 @@ test("1S requires four cards and 6-10 HP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="1♠"));
 });
 test("1NT requires balanced 6-10 and diamond stopper",()=>{
- const h=hand(["A","K","3","4"],["Q","3","4"],["2","3","4"],["5","6"]);
+ const h=hand(["A","K","3","4"],["Q","3","4","5"],["2","3","4"],["5","6"]);
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:true}});
  assert.ok(r.candidates.some(c=>c.action==="1NT"));
  const no=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:false}});
