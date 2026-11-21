@@ -79,3 +79,8 @@ This repository is being built from the source material and the user's settled s
 
 | Legal call windows after 3-/4-level preempts | `docs/mothand/27-defense-vs-3-and-4-level-preempts-legal-windows.md` | Auction legality inventory only; meanings/ranges unassigned |
 | 3-/4-level preempt legal-window fixture | `tests/fixtures/mothand/defense_vs_3_4_level_preempts_legal_windows.json` | Structural legality fixture, manual only |
+
+| Partner response after 1NT–2♣ | `docs/mothand/28-partner-response-after-1nt-2c.md` | Exact source example; manual-review only; no activation |
+| 1NT–2♣ partner response fixture | `tests/fixtures/mothand/partner_response_after_1nt_2c.json` | Source example fixture, HP/STP distinctions retained |
+| Repeated takeout double trigger boundary | `docs/mothand/29-repeated-takeout-double-trigger-boundary.md` | Source trigger incomplete; manual only; separate from responsive double and doubler rebid |
+| Repeated takeout double fixture | `tests/fixtures/mothand/repeated_takeout_double_trigger_boundary.json` | Source boundary fixture; no evaluator |
