@@ -43,5 +43,9 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Source-only MOTHAND rule data](rules/mothand/source/)
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
 
+## Automated verification
+- `tests/competitive/randomizedStress.test.js` runs 250 deterministic random 13-card hands through 13 competitive evaluators (3,250 evaluations), checking runtime safety and candidate shape.
+- Added strict boundary tests for balancing and defenses after opponent 2♣/2♥ over 1NT; source ambiguities remain `manual_review`.
+
 ## Status
 The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, advancer sequence `1♦–X–Pass–?`, doubler rebid sequence `1♦–X–Pass–1♥–Pass–?`, and cue-bid continuation `1♦–X–Pass–2♦–Pass–?`, balancing `1♥–Pass–Pass–?`, opener's partner sequence `1♦–X–1♥–?`, response sequence `1♠–2♦–Pass–?`, opponent 2♣ over 1NT sequence `1NT–2♣–Pass–?`, opponent 2♥ over 1NT sequence `1NT–2♥–Pass–?`, two-suited cue response `1♥–2♥–Pass–?`, and manual-only unusual 2NT response `1♠–2NT–Pass–?` are recorded; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
