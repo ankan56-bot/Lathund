@@ -81,7 +81,7 @@ test("randomized direct-overcall candidates are legal, unique and stable-status"
   for(const c of result.candidates){
    assert.ok(["candidate","manual_review"].includes(c.status));
    if(c.action==="Pass"||c.action==="X")continue;
-   const m=c.action.match(/^(\\d+)([♣♦♥♠]|NT)$/);
+   const m=c.action.match(/^(\d+)([♣♦♥♠]|NT)$/);
    assert.ok(m,"invalid contract action "+c.action);
    const level=Number(m[1]), suit=m[2]==="NT"?"NT":Object.keys(symbols).find(s=>symbols[s]===m[2]);
    assert.ok(level*5+rank[suit]>5+rank[opening],"illegal "+c.action+" over 1"+symbols[opening]);
