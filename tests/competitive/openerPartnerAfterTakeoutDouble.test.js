@@ -39,3 +39,20 @@ test("missing STP stays manual for suit responses",()=>{
  const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.status==="manual_review"));
 });
+
+test("club continuation STP bands are tested at weak and jump levels",()=>{
+ const clubs=hand(["A","K","Q","3","4"],["2","3"],["2","3","4"],["5","6","7"]);
+ const weak=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:clubs,stp:6});
+ assert.ok(weak.candidates.some(c=>c.action==="2♣"));
+ const below=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:clubs,stp:5});
+ assert.ok(!below.candidates.some(c=>c.action==="2♣"));
+ const jump=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:clubs,stp:11});
+ assert.ok(jump.candidates.some(c=>c.action==="3♣"));
+});
+test("spade jump response uses 11-12 STP and five-card suit",()=>{
+ const spades=hand(["2","3","4"],["K","3"],["2","3","4"],["A","K","Q","J","10"]);
+ const jump=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:spades,stp:11});
+ assert.ok(jump.candidates.some(c=>c.action==="3♠"));
+ const below=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:spades,stp:10});
+ assert.ok(!below.candidates.some(c=>c.action==="3♠"));
+});
