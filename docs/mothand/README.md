@@ -36,6 +36,7 @@ This repository is being built from the source material and the user's settled s
 | Source ambiguities register | `docs/mothand/09-source-ambiguities-register.md` | 12 ambiguity/conflict items; explicit handling |
 | Direct takeout-double fixtures | `tests/fixtures/mothand/direct_takeout_doubles.json` | 4 hand fixtures validated |
 | Defense vs exact weak 2♥ opening | `docs/mothand/10-defense-vs-weak-two-heart-opening.md` | Source candidates cataloged; manual-review only, no activation |
+| Responsive double exact 1♦–X–2♦–? | `docs/mothand/11-responsive-double-after-opponents-raise.md` | Source table cataloged; manual-review only; no activation |
 
 ## Next work
 1. Compare each extracted item with the current Masterregelbok and existing repository rules.
