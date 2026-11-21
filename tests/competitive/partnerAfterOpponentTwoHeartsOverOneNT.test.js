@@ -11,7 +11,9 @@ test("2S and new minors show 5+ and 10+ HP",()=>{
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
  assert.ok(r.candidates.some(c=>c.action==="3♣"));
- const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q","3"]);\n const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});\n assert.ok(r2.candidates.some(c=>c.action==="3♦"));
+ const h2=hand(["A","3","4","5","6"],["K","3","4","5","6"],["2","3"],["Q","3"]);
+ const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:h2});
+ assert.ok(r2.candidates.some(c=>c.action==="3♦"));
 });
 test("2NT no-support definition remains manual",()=>{
  const h=hand(["A","K","3","4"],["Q","3","4"],["2","3"],["J","Q","3","4"]);
