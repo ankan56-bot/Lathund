@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { evaluateOpenerPartnerAfterTakeoutDouble } from "../../src/competitive/openerPartnerAfterTakeoutDouble.js";
+const hand=(C,D,H,S)=>({C,D,H,S});
+test("only exact 1D-X-1H context is accepted",()=>{
+ const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ assert.equal(evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♥","X","1♠"],hand:h}).status,"unsupported_sequence");
+});
+test("pass is always available in this exact source sequence",()=>{
+ const h=hand(["2","3","4"],["5","6","7"],["8","9","10"],["J","Q","K","A"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
+ assert.ok(r.candidates.some(c=>c.action==="Pass"));
+});
+test("1S requires four cards and 6-10 HP",()=>{
+ const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
+ assert.ok(r.candidates.some(c=>c.action==="1♠"));
+});
+test("1NT requires balanced 6-10 and diamond stopper",()=>{
+ const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","3","4"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:true}});
+ assert.ok(r.candidates.some(c=>c.action==="1NT"));
+ const no=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stoppers:{D:false}});
+ assert.ok(!no.candidates.some(c=>c.action==="1NT"));
+});
+test("club suit responses use supplied STP bands",()=>{
+ const h=hand(["A","K","Q","3","4"],["2","3"],["4","5","6"],["7","8","9"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stp:11});
+ assert.ok(r.candidates.some(c=>c.action==="3♣"));
+ assert.ok(!r.candidates.some(c=>c.action==="2♣"));
+});
+test("spade jump response requires 5+ and 11-12 STP",()=>{
+ const h=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9","8"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h,stp:11});
+ assert.ok(r.candidates.some(c=>c.action==="3♠"));
+});
+test("missing STP stays manual for suit responses",()=>{
+ const h=hand(["A","3","4","5"],["K","3","4"],["2","3","4"],["Q","J"]);
+ const r=evaluateOpenerPartnerAfterTakeoutDouble({auction:["1♦","X","1♥"],hand:h});
+ assert.ok(r.candidates.some(c=>c.action==="2♣"&&c.status==="manual_review"));
+});
