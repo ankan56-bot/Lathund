@@ -86,3 +86,6 @@ Partner response after direct overcall exact contexts have been cross-checked ag
 
 
 Takeout-double responses and doubler rebids were cross-checked against Masterregelbook v13 table 187 in `docs/mothand/21-takeout-double-response-v13-crosscheck.md`; unresolved strong Pass and HP/STP metric boundaries remain manual.
+
+
+Balancing after exact 1♥–Pass–Pass is cross-checked against v13 table 186 in `docs/mothand/22-balancing-v13-crosscheck.md`. Position and NT ranges match; relative 2–3 HP adjustment and double/two-suited branches remain manual.
