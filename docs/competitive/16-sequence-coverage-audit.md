@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds four new tests; latest CI verification is pending.
+- 146 Node tests passed in the previous verified green run (2026-11-21). This pass adds six new tests; latest CI verification is pending.
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -107,3 +107,8 @@ A structural legality test was added for the new source catalogs: it checks cand
 
 
 Legal candidate-call windows after exact 3-/4-level preempts are cataloged in `docs/mothand/27-defense-vs-3-and-4-level-preempts-legal-windows.md` and added to the structural legality fixture. This checks auction order only; all meanings, thresholds, doubles/cue interpretations and continuations remain manual. Natural NT is not inferred and 4NT remains the settled ask.
+
+
+Exact partner responses after opponents' 2♣ overcall of our 1NT are cataloged in doc 28 and fixture-tested. The source table is preserved verbatim by context; all candidates remain manual. Pass, double, NT, cue and minor actions are not inferred.
+
+Repeated takeout double source wording is expanded in doc 29 into a trigger checklist and boundary fixture. The second-double 17+ HP statement is retained, but the exact auction trigger, partner continuation threshold and shape are unresolved. Responsive double and doubler rebid after weak response remain separate contexts. No activation.
