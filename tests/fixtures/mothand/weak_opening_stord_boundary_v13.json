@@ -1,0 +1,44 @@
+{
+  "module": "stord.defense_vs_weak_preempt_v13",
+  "source": "Masterregelbok v13, chapter 6 sequence-closure note and chapter 8/9 boundaries",
+  "status": "project_boundary_only_inactive",
+  "opening_scope": "weak/preemptive opening; exact auction-specific source examples must be separately extracted",
+  "rules": [
+    {
+      "call": "X",
+      "meaning": "penalty double",
+      "status": "manual_only",
+      "detail": "do not reinterpret as takeout double"
+    },
+    {
+      "call": "new_suit",
+      "meaning": "5+ cards and 15+ HP, forcing one round per source; automatic engine six-card gate",
+      "status": "manual_only",
+      "detail": "five-card source version only HUMAN_OVERRIDE if exact sequence allows"
+    },
+    {
+      "call": "2NT",
+      "meaning": "source convention 17+ STP",
+      "status": "manual_review",
+      "detail": "not Stenberg; convention inactive V1"
+    },
+    {
+      "call": "3NT",
+      "meaning": "signoff",
+      "status": "source_only"
+    },
+    {
+      "call": "splinter",
+      "meaning": "19+ STP future data",
+      "status": "disabled"
+    }
+  ],
+  "guardrails": [
+    "No evaluator activation",
+    "Double is penalty in this project boundary",
+    "MOTHAND chapter-9 weak 2H example must not be merged into STÖRD",
+    "No suit rotation",
+    "2NT not Stenberg",
+    "OSTÖRD unchanged"
+  ]
+}
