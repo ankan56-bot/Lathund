@@ -54,3 +54,12 @@ test("heart support 3H and 4H are separated by supplied STP",()=>{
  const game=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:support,stp:22});
  assert.ok(game.candidates.some(c=>c.action==="4♥"));
 });
+
+test("2C strong rebid requires 5+ clubs and 17+ HP",()=>{
+ const strong=hand(["A","K","Q","J","3"],["2","3","4"],["K","3","4"],["A","3"]);
+ const r=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:strong});
+ assert.ok(r.candidates.some(c=>c.action==="2♣"));
+ const below=hand(["A","K","Q","J","3"],["2","3","4"],["K","3","4"],["K","3"]);
+ const r2=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:below});
+ assert.ok(!r2.candidates.some(c=>c.action==="2♣"));
+});
