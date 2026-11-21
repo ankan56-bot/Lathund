@@ -7,7 +7,7 @@ test("only exact 1H-2H cue-bid context",()=>{
  assert.equal(evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♠","2♥","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("2NT is lower-suit ask",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4","5"],["K","3","4"],["Q","3","4"],["J","3","4"]);
  const r=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:h});
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
@@ -22,7 +22,7 @@ test("3S requires 3+ support and 8-10 STP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="3♠"&&c.status==="candidate"));
 });
 test("4S requires 3+ support and 11+ STP",()=>{
- const h=hand(["A","3","4"],["K","3","4"],["Q","3","4"],["J","Q","3"]);
+ const h=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","Q","3"]);
  const r=evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:["1♥","2♥","Pass"],hand:h,stp:11});
  assert.ok(r.candidates.some(c=>c.action==="4♠"&&c.status==="candidate"));
 });
