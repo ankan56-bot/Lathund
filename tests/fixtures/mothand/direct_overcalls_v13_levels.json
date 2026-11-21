@@ -13,7 +13,7 @@
         "C": "AK3456",
         "D": "Q34",
         "H": "J3",
-        "S": "2"
+        "S": "23"
       },
       "expected": {
         "ruleId": "COMP_OVERCALL_2LEVEL_NONJUMP",
@@ -22,7 +22,8 @@
         "jump": false,
         "hp": 10,
         "length": 6
-      }
+      },
+      "notes": "Corrected to a complete 13-card hand."
     },
     {
       "id": "simple_2d_over_1h",
