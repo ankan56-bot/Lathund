@@ -28,7 +28,7 @@ function randomHand(rng){
  for(const c of cards)h[c.s].push(c.r);
  return h;
 }
-test("randomized stress: 250 valid hands across all exact-sequence evaluators",()=>{
+test("randomized stress: 1000 valid hands across all exact-sequence evaluators",()=>{
  const rng=makeRandom(0x4e535631), stpValues=[null,0,5,8,10,12,15,18,21,24,30,36];
  const evaluators=[
   h=>evaluateDirectOvercalls({openingSuit:suits[Math.floor(rng()*4)],hand:h,stoppers:{C:rng()<.5,D:rng()<.5,H:rng()<.5,S:rng()<.5}}),
@@ -46,7 +46,7 @@ test("randomized stress: 250 valid hands across all exact-sequence evaluators",(
   h=>evaluateOpenerRebidAfterNewSuit({hand:h,stp:stpValues[Math.floor(rng()*stpValues.length)],stoppers:{D:rng()<.5}})
  ];
  let evaluations=0;
- for(let i=0;i<250;i++){
+ for(let i=0;i<1000;i++{
   const h=randomHand(rng);
   assert.equal(suits.reduce((n,s)=>n+h[s].length,0),13);
   for(const evaluate of evaluators){
@@ -62,5 +62,5 @@ test("randomized stress: 250 valid hands across all exact-sequence evaluators",(
    evaluations++;
   }
  }
- assert.equal(evaluations,3250);
+ assert.equal(evaluations,13000);
 });
