@@ -11,7 +11,7 @@ test("exact sequence rejects unsupported opening or response",()=>{
 });
 
 test("strong 1S rebid requires 5+ spades and 17+ HP",()=>{
- const h=hand(["A","K","3"],["Q","3","4"],["K","3"],["Q","J","10","9","8"]);
+ const h=hand(["3","4"],["A","3","4"],["K","Q","3"],["A","K","Q","J","10"]);
  const r=evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand:h});
  assert.ok(r.candidates.some(c=>c.action==="1♠"&&c.status==="candidate"));
 });
