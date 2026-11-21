@@ -61,3 +61,5 @@ This repository is being built from the source material and the user's settled s
 | MOTHAND weak-preempt context inventory | `docs/mothand/19-mothand-weak-preempt-contexts.md` | Opponent 2♦/2♥/2♠ and higher preempts listed separately; no rules inferred |
 
 | Partner responses after overcalls v13 cross-check | `docs/mothand/20-partner-responses-after-overcalls-v13-crosscheck.md` | Exact sequence comparison; M-18 9-point pass remains manual |
+
+| Takeout-double responses v13 cross-check | `docs/mothand/21-takeout-double-response-v13-crosscheck.md` | Exact advancer/doubler contexts; unresolved strength metrics remain manual |
