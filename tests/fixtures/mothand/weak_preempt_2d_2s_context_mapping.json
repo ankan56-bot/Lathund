@@ -109,8 +109,16 @@
         },
         {
           "bid": "2NT",
-          "category": "illegal_after_2S",
-          "status": "excluded"
+          "category": "notrump_overcall",
+          "status": "manual_review",
+          "stopper_required": "spades",
+          "generic_strength": {
+            "min": 15,
+            "max": 17,
+            "upper_variant": 18,
+            "unit": "HP"
+          },
+          "meaning": "natural, balanced"
         }
       ]
     }
@@ -121,6 +129,7 @@
     "No exact ranges inferred",
     "2H example remains separate",
     "OSTÖRD untouched",
-    "4NT is ace/key-card ask, never natural"
+    "4NT is ace/key-card ask, never natural",
+    "2NT after 2S is legal and remains manual under the generic NT source category"
   ]
 }
