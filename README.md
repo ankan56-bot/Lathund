@@ -11,6 +11,8 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - Version 1 modules marked MANUAL or DISABLED remain non-automatic.
 
 ## Current work
+- [Competitive bidding engine V1 foundation](docs/competitive/01-engine-v1.md) — branch `work/competitive-v1`; direct-overcall candidate evaluator and tests.
+- [Competitive rule status register](docs/competitive/02-rule-status.md)
 - [MOTHAND source extraction index](docs/mothand/README.md)
 - [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
 - [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
@@ -29,4 +31,4 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
 
 ## Status
-The repository currently contains source extraction, comparison, and fixture data. The automatic bidding engine has not yet been activated. The next stage is exact sequence expansion and comparison against existing master rules, followed by executable tests and only then engine implementation.
+The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only and does not yet select bids or run complete auctions. OSTÖRD remains untouched.
