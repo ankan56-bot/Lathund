@@ -14,7 +14,7 @@ This register separates source wording from project decisions. Nothing here chan
 | M-08 | Responses after overcall | Source examples are context-specific and not a complete universal suit/level matrix. | Do not rotate suits mechanically. Expand each exact auction separately. |
 | M-09 | 1NT interference | The source differentiates 2♣ overcall (asking for longest major) from other suit overcalls, but full response tables may not cover every case. | Separate sequence families; no extrapolation without source evidence. |
 | M-10 | Two-suited overcalls | Source examples use specific cue-bid and 2NT meanings, with different suit combinations and levels. | Preserve exact examples. Validate legality and meanings individually. |
-| M-11 | Direct takeout double | Source's shape restrictions and 17+ strong alternative are not fully consistent/clear in extracted text. | Keep unresolved in source module and matrix; do not activate automatic double. |
+| M-11 | Direct takeout double | Scope of the 5-card-major/6-card-minor warning relative to the 17+ strong alternative remains unclear. | Standard distributional candidate is limited to 12–16 HP with 3+ in unbid suits and 0–2 opener suit. Strong 17+ is separate; balanced 17 remains manual and balanced 18+ can be candidate. Do not infer further exceptions. |
 | M-12 | Competitive/balancing 2NT | Multiple contexts show 2NT with different meanings, including unusual NT and balanced invitational. | Context-specific module. Do not assign meaning based on bid token alone. |
 
 ## Required resolution workflow
