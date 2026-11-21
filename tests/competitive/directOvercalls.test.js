@@ -100,3 +100,24 @@ test("distributional takeout double requires 3+ in every unbid suit and 0-2 open
  const r3=evaluateDirectOvercalls({openingSuit:"C",hand:shortUnbid});
  assert.ok(!r3.candidates.some(c=>c.ruleId==="COMP_TAKEOUT_DOUBLE_STANDARD"));
 });
+
+test("one-level overcall legality follows exact opening suit order",()=>{
+ const hearts=hand(["2","3"],["K","3","4"],["A","Q","J","3","4"],["5","6","7"]);
+ const afterClub=evaluateDirectOvercalls({openingSuit:"C",hand:hearts});
+ assert.ok(afterClub.candidates.some(c=>c.action==="1♥"));
+ const afterDiamond=evaluateDirectOvercalls({openingSuit:"D",hand:hearts});
+ assert.ok(afterDiamond.candidates.some(c=>c.action==="1♥"));
+ const spades=hand(["2","3"],["K","3","4"],["5","6","7"],["A","Q","J","3","4"]);
+ const afterHeart=evaluateDirectOvercalls({openingSuit:"H",hand:spades});
+ assert.ok(afterHeart.candidates.some(c=>c.action==="1♠"));
+ const afterSpade=evaluateDirectOvercalls({openingSuit:"S",hand:spades});
+ assert.ok(!afterSpade.candidates.some(c=>c.action.startsWith("1")&&c.action!=="1NT"));
+});
+test("jump overcall strength boundaries are 6-10 HP",()=>{
+ const ten=hand(["2","3"],["A","3","4","5","6","7"],["K","3","4"],["Q","J"]);
+ const r=evaluateDirectOvercalls({openingSuit:"C",hand:ten});
+ assert.ok(r.candidates.some(c=>c.action==="2♦"&&c.ruleId==="COMP_JUMP_OVERCALL"));
+ const eleven=hand(["2","3"],["A","K","3","4","5","6"],["Q","J","3","4"],["2"]);
+ const r2=evaluateDirectOvercalls({openingSuit:"C",hand:eleven});
+ assert.ok(!r2.candidates.some(c=>c.action==="2♦"&&c.ruleId==="COMP_JUMP_OVERCALL"));
+});
