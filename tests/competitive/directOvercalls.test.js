@@ -33,14 +33,14 @@ test("strong balanced 17-point takeout double is kept manual due source ambiguit
 });
 
 test("2 clubs over 1 diamond is classified non-jump, not jump", () => {
-  const sixClubs = hand(["A","K","Q","J","9","8"], ["2"], ["3","4"], ["5"]);
+  const sixClubs = hand(["A","K","Q","J","9","8"], ["2","3"], ["4","5"], ["6","7","8"]);
   const result = evaluateDirectOvercalls({ openingSuit: "D", hand: sixClubs });
   assert.ok(result.candidates.some(c => c.action === "2♣" && c.ruleId === "COMP_OVERCALL_2LEVEL_NONJUMP"));
   assert.ok(!result.candidates.some(c => c.action === "3♣" && c.ruleId === "COMP_JUMP_OVERCALL"));
 });
 
 test("pass is always included and no final action is selected", () => {
-  const result = evaluateDirectOvercalls({ openingSuit: "S", hand: hand(["2","3","4"], ["5","6","7"], ["8","9","10"], ["J"]) });
+  const result = evaluateDirectOvercalls({ openingSuit: "S", hand: hand(["2","3","4"], ["5","6","7"], ["8","9","10"], ["J","Q","K","A"]) });
   assert.ok(result.candidates.some(c => c.action === "Pass"));
   assert.equal(result.selectedAction, undefined);
 });
