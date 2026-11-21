@@ -1,0 +1,28 @@
+{
+  "module": "mothand.direct_overcall_strength_quality_conflict",
+  "status": "source_review_only",
+  "sources": [
+    {
+      "layer": "prior_settled_nordisk_standard",
+      "rule": "General simple overcall 12–17 HP; special 1H/1S 10+ HP with good 5+ suit; two-level otherwise 12–17 HP",
+      "priority": "earlier_user_rule"
+    },
+    {
+      "layer": "masterregelbook_v13_table_186",
+      "rule": "1-level 10–16 HP, 5+ cards; 2-level normally 6+ cards, 10–16 HP; jump 6–10 HP with length by level 6/7/8",
+      "priority": "latest_rulebook_source"
+    },
+    {
+      "layer": "good_suit_definition",
+      "rule": "At least 2 honors A/K/Q/J, OR at least 1 honor plus at least 2 of 10/9/8",
+      "priority": "settled_user_definition"
+    }
+  ],
+  "guardrails": [
+    "Conflict unresolved",
+    "Candidate evaluator is not activation",
+    "No automatic precedence assumption",
+    "Exact sequence context required",
+    "Good-suit definition must be applied where rule requires it"
+  ]
+}
