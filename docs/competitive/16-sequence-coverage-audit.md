@@ -89,3 +89,6 @@ Takeout-double responses and doubler rebids were cross-checked against Masterreg
 
 
 Balancing after exact 1♥–Pass–Pass is cross-checked against v13 table 186 in `docs/mothand/22-balancing-v13-crosscheck.md`. Position and NT ranges match; relative 2–3 HP adjustment and double/two-suited branches remain manual.
+
+
+Source availability is documented in `docs/mothand/23-source-availability-audit.md`: current cross-checks use Masterregelbook v13 where stated; inherited Lathund page references were not independently re-opened against the original PDF during this pass.
