@@ -16,6 +16,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [First exact response sequence after direct overcall](docs/competitive/03-response-after-direct-overcall.md)
 - [Opener rebid after responder's new suit](docs/competitive/04-opener-rebid-after-new-suit.md)
 - [Advancer after takeout double](docs/competitive/05-advancer-after-takeout-double.md)
+- [Doubler rebid after weak response](docs/competitive/06-doubler-rebid-after-weak-response.md)
 - [MOTHAND source extraction index](docs/mothand/README.md)
 - [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
 - [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
@@ -34,4 +35,4 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
 
 ## Status
-The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, and advancer sequence `1♦–X–Pass–?` are implemented; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
+The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, advancer sequence `1♦–X–Pass–?`, and doubler rebid sequence `1♦–X–Pass–1♥–Pass–?` are implemented; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
