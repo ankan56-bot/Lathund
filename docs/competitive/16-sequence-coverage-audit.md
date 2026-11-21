@@ -19,6 +19,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 | 1NT–2♥–Pass–? | Partner after opponent 2♥ overcall | Candidate + manual; 2NT definition remains manual |
 | 1♥–2♥–Pass–? | Partner after two-suited cue | Candidate + manual; preference metric unresolved |
 | 1♠–2NT–Pass–? | Partner after unusual 2NT | Manual-review only; unusual 2NT is not activated |
+| Opponents open 2♥ – ? | Defense vs weak 2♥ | Source catalog only; all actions manual-review, no weak-opening definition or approximate ranges activated |
 
 ## Locked exclusions / unresolved source items
 
@@ -36,3 +37,8 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
+
+
+## Newly cataloged source context
+
+Defense against an exact weak 2♥ opening is recorded in `docs/mothand/10-defense-vs-weak-two-heart-opening.md` and `tests/fixtures/mothand/defense_vs_weak_2h.json`. It is deliberately source-review only: the opening definition and approximate bands remain unresolved. Automated fixture tests verify the catalog and its guardrails, not bidding quality.
