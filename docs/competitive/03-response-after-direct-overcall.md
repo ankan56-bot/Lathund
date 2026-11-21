@@ -3,7 +3,7 @@
 Implemented only the exact source example: **1♦ – 1♥ – Pass – ?**.
 
 ## Executable candidates
-- Pass: 0–8 HP.
+- Pass: source range 0–8 HP/STP. When STP is not supplied, pass is MANUAL_REVIEW rather than assumed from HP alone.
 - 1♠: 5+ spades, 9+ HP.
 - 1NT: 9–12 HP and diamond stopper. Stopper is explicit input; missing is manual.
 - 2♣: 5+ clubs, 10+ HP.
