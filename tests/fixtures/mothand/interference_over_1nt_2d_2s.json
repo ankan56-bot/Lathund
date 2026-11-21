@@ -1,0 +1,161 @@
+{
+  "module": "mothand.interference_over_1nt_2d_2s",
+  "status": "generic_source_category_mapping_manual_only",
+  "source": {
+    "file": "rules/mothand/source/responses_after_overcall.md",
+    "section": "C",
+    "original_pdf_independently_verified": false
+  },
+  "contexts": [
+    {
+      "auction": [
+        "1NT",
+        "2D",
+        "Pass",
+        "?"
+      ],
+      "candidates": [
+        {
+          "bid": "2H",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "2S",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3C",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "2NT",
+          "source_category": "generic_game_invitation_phrase",
+          "meaning_exact_context_unresolved": true,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3D",
+          "source_category": "raise_or_cue_context_unresolved",
+          "status": "manual_review"
+        },
+        {
+          "bid": "X",
+          "source_category": "not_extracted_exactly",
+          "status": "manual_review"
+        },
+        {
+          "bid": "Pass",
+          "source_category": "not_extracted_exactly",
+          "status": "manual_review"
+        }
+      ]
+    },
+    {
+      "auction": [
+        "1NT",
+        "2S",
+        "Pass",
+        "?"
+      ],
+      "candidates": [
+        {
+          "bid": "3C",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3D",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3H",
+          "source_category": "new_suit",
+          "source_generic": {
+            "min_cards": 5,
+            "min_hp": 10
+          },
+          "exact_context_defined": false,
+          "status": "manual_review"
+        },
+        {
+          "bid": "2NT",
+          "source_category": "generic_game_invitation_phrase",
+          "meaning_exact_context_unresolved": true,
+          "status": "manual_review"
+        },
+        {
+          "bid": "3S",
+          "source_category": "raise_or_cue_context_unresolved",
+          "status": "manual_review"
+        },
+        {
+          "bid": "X",
+          "source_category": "not_extracted_exactly",
+          "status": "manual_review"
+        },
+        {
+          "bid": "Pass",
+          "source_category": "not_extracted_exactly",
+          "status": "manual_review"
+        }
+      ]
+    },
+    {
+      "auction": [
+        "1NT",
+        "2NT",
+        "Pass",
+        "?"
+      ],
+      "status": "exact_context_not_extracted",
+      "candidates": []
+    },
+    {
+      "auction": [
+        "1NT",
+        "3-level_overcall",
+        "Pass",
+        "?"
+      ],
+      "status": "exact_context_not_extracted",
+      "candidates": []
+    }
+  ],
+  "guardrails": [
+    "No activation",
+    "No suit rotation",
+    "Generic source is not a complete auction table",
+    "No double meaning inferred",
+    "4NT remains ace/key-card ask, never natural",
+    "Unusual 2NT disabled"
+  ]
+}
