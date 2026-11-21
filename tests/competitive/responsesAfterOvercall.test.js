@@ -25,7 +25,7 @@ test("diamond stopper is required for notrump response; unknown stopper is manua
 });
 
 test("2NT after direct overcall is not generalized as Stenberg",()=>{
-  const h=hand(["A","K","3"],["Q","3","4"],["A","K","3"],["Q","3","4"]);
+  const h=hand(["A","K","3"],["Q","3","4"],["A","K","3"],["Q","3","4","2"]);
   const result=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h,stp:15});
   assert.ok(result.candidates.some(c=>c.action==="2NT"&&c.status==="manual_review"));
 });
