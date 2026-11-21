@@ -13,7 +13,7 @@ test("2 spades shows four cards and denies hearts",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
 });
 test("2NT needs no major, 12-14 HP and stopper",()=>{
- const h=hand(["A","3","4","5"],["K","3","4"],["2","3","4"],["Q","3","4"]);
+ const h=hand(["A","K","Q","3"],["K","3","4"],["2","3","4"],["Q","3","4"]);
  const r=evaluateDoublerAfterAdvancerCueBid({openingSuit:"D",advancerBid:"2♦",hand:h,stoppers:{D:true}});
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
