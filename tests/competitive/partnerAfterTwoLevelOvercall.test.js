@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { evaluatePartnerAfterTwoLevelOvercall } from "../../src/competitive/partnerAfterTwoLevelOvercall.js";
 const hand=(C,D,H,S)=>({C,D,H,S});
 test("rejects all but exact 1S-2D-P context",()=>{
- const h=hand(["A","3","4","5"],["K","3","4"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4","5"],["K","3","4"],["Q","3","4"],["J","3","4","2"]);
  assert.equal(evaluatePartnerAfterTwoLevelOvercall({auction:["1♥","2♦","Pass"],hand:h}).status,"unsupported_sequence");
 });
 test("2H requires 5+ and 10+ HP",()=>{
@@ -17,7 +17,7 @@ test("cue-bid 2S is forcing candidate at 10+ HP",()=>{
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
 });
 test("2NT requires 10-12 and spade stopper",()=>{
- const h=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","3","4"]);
+ const h=hand(["A","3","4"],["K","3","4","5"],["Q","3","4"],["J","3","4","2"]);
  const r=evaluatePartnerAfterTwoLevelOvercall({auction:["1♠","2♦","Pass"],hand:h,stoppers:{S:true}});
  assert.ok(r.candidates.some(c=>c.action==="2NT"));
 });
