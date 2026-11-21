@@ -2,33 +2,26 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { evaluateResponseToDirectOvercall } from "../../src/competitive/responsesAfterOvercall.js";
 
-const hand = { C:["A","K","Q"], D:["J","10","9"], H:["8","7","6"], S:["5","4","3","2"] };
+const hp8 = { C:["A","5","4"], D:["Q","6","3"], H:["J","8","7"], S:["J","10","9","2"] };
+const hp10 = { C:["A","K","Q"], D:["J","6","3"], H:["8","7","6"], S:["5","4","2"] };
 
-function passResult({stp,hpOverride}={}) {
-  const h=hpOverride ? hpOverride : hand;
-  return evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h,stp}).candidates.find(c=>c.action==="Pass");
+function passStatus(hand, stp) {
+  return evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand,stp})
+    .candidates.find(c=>c.action==="Pass")?.status;
 }
 
 test("weak pass is manual when HP qualifies but supplied STP does not",()=>{
-  const h={C:["A","K","Q"],D:["J","10","9"],H:["8","7","6"],S:["5","4","3","2"]}; // 10 HP
-  const result=passResult({stp:8,hpOverride:h});
-  assert.equal(result?.status,"manual_review");
+  assert.equal(passStatus(hp8,9),"manual_review");
 });
 
 test("weak pass is manual when STP qualifies but HP does not",()=>{
-  const h={C:["A","K","Q"],D:["J","10","9"],H:["8","7","6"],S:["5","4","3","2"]}; // 10 HP
-  const result=passResult({stp:8,hpOverride:h});
-  assert.equal(result?.status,"manual_review");
+  assert.equal(passStatus(hp10,8),"manual_review");
 });
 
-test("weak pass is retained as manual review when STP is missing",()=>{
-  const h={C:["A","K","Q"],D:["J","10","9"],H:["8","7","6"],S:["5","4","3","2"]}; // 10 HP
-  const result=passResult({stp:null,hpOverride:h});
-  assert.equal(result?.status,"manual_review");
+test("weak pass remains manual when STP is missing and HP is outside range",()=>{
+  assert.equal(passStatus(hp10,null),"manual_review");
 });
 
-test("weak pass is automatic only when both supplied metrics are in source range",()=>{
-  const h={C:["A","K","Q"],D:["J","10","9"],H:["8","7","6"],S:["5","4","3","2"]}; // 10 HP
-  const result=passResult({stp:8,hpOverride:h});
-  assert.equal(result?.status,"manual_review"); // HP/STP disagreement stays unresolved
+test("weak pass is automatic only when both HP and STP are within 0–8",()=>{
+  assert.equal(passStatus(hp8,8),"candidate");
 });
