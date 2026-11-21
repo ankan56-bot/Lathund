@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 123 Node tests passed in the latest green run (2026-11-21).
+- 130 Node tests passed in the latest green run (2026-11-21).
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -61,3 +61,6 @@ Lightner double source boundary is documented in `docs/mothand/14-lightner-doubl
 
 
 The Masterregelbok v13 MOTHAND boundary matrix is cataloged in `docs/mothand/17-masterregelbook-v13-mothand-boundary-matrix.md`, with a source-review fixture and guardrail test. It records categories and module boundaries without activation.
+
+
+Fixture integrity tests now verify exact-auction catalogs have unique case IDs, auction/call/meaning/source/status fields, and specialized source-review fixtures retain manual guardrails. This is structural validation only, not a rule-quality claim.
