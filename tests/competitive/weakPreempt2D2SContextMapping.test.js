@@ -12,7 +12,7 @@ test("2D and 2S weak-preempt contexts are mapped separately without activating i
  assert.ok(fixture.contexts.every(c=>c.candidates.every(x=>x.status==="manual_review"||x.status==="excluded")));
  assert.ok(fixture.guardrails.includes("No suit rotation"));
  assert.ok(fixture.guardrails.includes("No activation"));
- assert.ok(fixture.contexts[1].candidates.some(x=>x.bid==="2NT"&&x.status==="excluded"));
+ assert.ok(fixture.contexts[1].candidates.some(x=>x.bid==="2NT"&&x.status==="manual_review"&&x.stopper_required==="spades"));
  assert.match(doc,/Exact 2♦ context/);
  assert.match(doc,/Exact 2♠ context/);
  assert.match(doc,/does not copy the 2♥ table/i);
