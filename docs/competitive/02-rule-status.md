@@ -19,3 +19,4 @@
 | COMP_REPEATED_TAKEOUT_DOUBLE | Repeated takeout double | Manual review | Exact auction/context and partner continuation threshold not defined; no action activated |
 | COMP_BAL_1H_P_P | Balancing after 1♥–Pass–Pass | Executable candidates + manual | Exact context; double and 2♥ branches manual; direct-position thresholds not reused |
 | COMP_OPENER_PARTNER_1D_X_1H | Opener's partner after 1♦–X–1♥ | Executable candidates | Exact sequence; STP/stoppers supplied; no variants inferred |
+| COMP_RESP_1S_2D_PASS | Partner after 1♠–2♦–Pass | Executable candidates + manual | Exact sequence; Pass metric ambiguous; STP/stoppers supplied; no variants inferred |
