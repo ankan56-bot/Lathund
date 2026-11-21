@@ -53,6 +53,15 @@ The source ranges currently produce overlapping candidates in these exact module
 
 These are recorded as **candidate conflicts/selection gaps**, not confirmed rule errors. The evaluator currently lists alternatives; the project still needs source-backed precedence or a trainer policy for presenting them.
 
+### G-005 — Direct-overcall level overlap
+
+In `directOvercalls.js`, the source ranges can generate several calls in the same suit:
+- A 5+ card one-level overcall (10–16 HP) and a 6+ card jump to level 2 (6–10 HP) overlap at 10 HP.
+- A simple 2-level overcall (6+ cards, 10–16 HP) and a jump to level 3 (7+ cards, 6–10 HP) overlap at 10 HP.
+- A long suit can satisfy the 3- and 4-level jump requirements simultaneously (7+ and 8+ cards).
+
+This is not marked as a confirmed error because the source may allow a hand-quality choice, but **the evaluator currently emits competing calls without priority**. It needs a source-backed level-selection policy or manual classification before the trainer can select one.
+
 ### G-003 — Stress tests are structural, not semantic
 The randomized stress test verifies runtime, output shape and candidate status. It does not independently prove:
 - that each candidate's meaning matches the source;
