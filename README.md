@@ -11,6 +11,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - Version 1 modules marked MANUAL or DISABLED remain non-automatic.
 
 ## Current work
+- [Initial debugging and gap audit](docs/competitive/17-debugging-and-gap-audit.md) — confirmed validation defect and unresolved candidate-selection overlaps.
 - [Competitive bidding engine V1 foundation](docs/competitive/01-engine-v1.md) — branch `work/competitive-v1`; direct-overcall candidate evaluator and tests.
 - [Competitive rule status register](docs/competitive/02-rule-status.md)
 - [First exact response sequence after direct overcall](docs/competitive/03-response-after-direct-overcall.md)
