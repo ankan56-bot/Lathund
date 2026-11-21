@@ -77,3 +77,6 @@ Direct-overcall strength/quality conflict M-17 is recorded in the ambiguity regi
 
 
 M-18 records the 9-point Pass boundary after `1♠–2♦–Pass`: exact source 0–9 HP/STP vs generic v13 table 187 0–8. The evaluator keeps the entire Pass branch manual; no threshold is auto-resolved.
+
+
+The weak-opening STÖRD boundary file is now explicitly scoped to our weak opening followed by opponent interference. Separate MOTHAND contexts for opponents' 2♦/2♥/2♠ and higher preempts are inventoried in `docs/mothand/19-mothand-weak-preempt-contexts.md`; no suit rotation or rule inference.
