@@ -1,0 +1,38 @@
+# MOTHAND sequence coverage audit
+
+This is a coverage/status audit, not a new rule source. It records exact sequences currently represented by candidate evaluators and the remaining manual boundaries.
+
+## Exact sequence evaluators
+
+| Exact context | Module | Activation |
+|---|---|---|
+| Opponent 1-suit opening – ? | Direct overcalls | Candidate generation; source strength/shape rules and legal levels tested |
+| 1♦–1♥–Pass–? | Responder after direct overcall | Candidate; STP supplied; ambiguous Pass and 2NT remain manual |
+| 1♦–1♥–Pass–1♠–Pass–? | Opener rebid | Candidate; stoppers/STP supplied; Splinter disabled |
+| 1♦–X–Pass–? | Advancer after takeout double | Candidate; strong Pass manual |
+| 1♦–X–Pass–1♥–Pass–? | Doubler rebid | Candidate; Pass measure ambiguous/manual |
+| 1♦–X–Pass–2♦–Pass–? | Doubler after cue-bid | Candidate; exact sequence only |
+| 1♥–Pass–Pass–? | Balancing | Candidate + manual branches; no direct-position ranges reused |
+| 1♦–X–1♥–? | Opener's partner after double | Candidate; STP/stoppers supplied |
+| 1♠–2♦–Pass–? | Partner after two-level overcall | Candidate + manual; exact source context |
+| 1NT–2♣–Pass–? | Partner after opponent 2♣ overcall | Candidate + manual; weak major source caveat |
+| 1NT–2♥–Pass–? | Partner after opponent 2♥ overcall | Candidate + manual; 2NT definition remains manual |
+| 1♥–2♥–Pass–? | Partner after two-suited cue | Candidate + manual; preference metric unresolved |
+| 1♠–2NT–Pass–? | Partner after unusual 2NT | Manual-review only; unusual 2NT is not activated |
+
+## Locked exclusions / unresolved source items
+
+- No mechanical suit rotations; each context must be source-checked.
+- Splinter disabled in V1.
+- 4NT remains ace/key-card ask, never natural.
+- Stenberg 2NT applies only to direct response to an opening 1-suit bid.
+- Repeated takeout double remains manual because the exact trigger and partner continuation threshold are not resolved.
+- Responsive, lead-directing, Lightner and other specialized doubles are not activated without exact source sequence.
+- OSTÖRD is unchanged.
+
+## Verification snapshot
+
+- 105 Node tests passed in the latest green run.
+- Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
+- Stress checks hand validity, runtime safety, result shape and candidate status.
+- Latest tested branch: `work/competitive-v1`.
