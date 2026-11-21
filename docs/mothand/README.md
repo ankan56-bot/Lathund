@@ -65,3 +65,5 @@ This repository is being built from the source material and the user's settled s
 | Takeout-double responses v13 cross-check | `docs/mothand/21-takeout-double-response-v13-crosscheck.md` | Exact advancer/doubler contexts; unresolved strength metrics remain manual |
 
 | Balancing after 1♥–Pass–Pass v13 cross-check | `docs/mothand/22-balancing-v13-crosscheck.md` | Candidate ranges compared; 2–3 HP adjustment remains manual |
+
+| Source availability audit | `docs/mothand/23-source-availability-audit.md` | Original Lathund PDF not currently found; inherited references are not independently verified |
