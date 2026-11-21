@@ -64,7 +64,7 @@
         "status": "candidate",
         "level": 2,
         "jump": true,
-        "hp": 6,
+        "hp": 7,
         "length": 6
       }
     },
@@ -85,7 +85,7 @@
         "status": "candidate",
         "level": 3,
         "jump": true,
-        "hp": 7,
+        "hp": 9,
         "length": 7
       }
     },
