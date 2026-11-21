@@ -21,11 +21,11 @@ The coverage audit in `docs/competitive/16-sequence-coverage-audit.md` lists exa
 - Opponent raises after our opening and partner's takeout double: advancer/doubler continuations.
 - Redouble after a takeout double: exact trigger, strength, shape and continuations.
 - Penalty doubles vs takeout doubles: exact auction-specific distinction.
-- Repeated doubles: keep manual until trigger/partner action is sourced.
+- Repeated takeout double trigger boundary cataloged in doc 29; exact trigger and partner continuation remain manual.
 
 ### C. Interference over our 1NT
 - Opponent natural 2♦ and 2♠: generic source categories cataloged, exact contexts remain manual (doc 25). 2NT and 3-level actions remain uncataloged.
-- Exact continuations after each interference, including pass, double, cue, suit, and NT where source supplies them.
+- Exact partner responses after 1NT–2♣ are now cataloged in doc 28; pass, double, cue, NT, minor actions and inquiry continuations remain open. Exact continuations after 2♦/2♠ interference remain open.
 - Do not interpret 2NT token globally: unusual 2NT is disabled, and 4NT remains ace/key-card ask.
 
 ### D. Interference over our suit opening
@@ -77,3 +77,6 @@ Exact response after 3♦ preempt and 3♥ overcall is cataloged in doc 26. This
 
 
 The legal call windows after all 3-/4-level preempts are listed in doc 27 and checked structurally by the catalog legality test. This is only auction-order validation; no bid meanings are assigned.
+
+
+Doc 28 cataloged the exact source example 1NT–2♣–Pass–? and retained its HP/STP bands. Doc 29 expanded repeated takeout double into a trigger checklist without inventing the missing auction or continuation thresholds. Both remain manual review.
