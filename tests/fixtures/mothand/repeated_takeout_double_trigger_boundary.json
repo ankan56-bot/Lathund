@@ -1,0 +1,85 @@
+{
+  "module": "mothand.repeated_takeout_double",
+  "status": "source_boundary_manual_only",
+  "source": {
+    "file": "rules/mothand/source/responses_after_takeout_double.md",
+    "section": "4",
+    "chapter": 9,
+    "printed_pages": [
+      44,
+      47
+    ],
+    "original_pdf_independently_verified": false
+  },
+  "source_statement": {
+    "second_double_by_original_doubler": true,
+    "partner_has_not_shown_strength": true,
+    "second_double_min_hp": 17,
+    "partner_needs_some_strength_to_continue": true,
+    "partner_may_raise_slightly_less_than_17_stp": true
+  },
+  "unresolved": [
+    "exact auction trigger",
+    "definition of partner shown strength",
+    "shape requirement",
+    "exact partner continuation minimum",
+    "suit/support continuation meanings",
+    "forcing status",
+    "pass/penalty distinction"
+  ],
+  "distinct_contexts": [
+    {
+      "id": "responsive_double",
+      "auction": [
+        "1D",
+        "X",
+        "2D",
+        "?"
+      ],
+      "document": "docs/mothand/11-responsive-double-after-opponents-raise.md"
+    },
+    {
+      "id": "doubler_rebid_after_weak_response",
+      "auction": [
+        "1D",
+        "X",
+        "Pass",
+        "1H",
+        "Pass",
+        "?"
+      ],
+      "document": "docs/mothand/21-takeout-double-response-v13-crosscheck.md"
+    }
+  ],
+  "candidate_patterns": [
+    {
+      "auction": [
+        "1D",
+        "X",
+        "1H",
+        "Pass",
+        "1S",
+        "X"
+      ],
+      "status": "plausible_not_source_verified_manual"
+    },
+    {
+      "auction": [
+        "1D",
+        "X",
+        "1H",
+        "2H",
+        "?"
+      ],
+      "status": "not_established_manual"
+    }
+  ],
+  "guardrails": [
+    "No activation",
+    "Do not generalize trigger",
+    "Do not reuse first-double shape automatically",
+    "No invented partner threshold",
+    "Keep responsive double and weak-response doubler rebid separate",
+    "4NT is ace/key-card ask, never natural"
+  ]
+}
