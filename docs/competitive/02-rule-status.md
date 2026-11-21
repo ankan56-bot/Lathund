@@ -10,3 +10,4 @@
 | COMP_TAKEOUT_DOUBLE_STANDARD | Standard distributional takeout double | Executable candidate | 12+, 3+ all unbid, opener suit 0–2 |
 | COMP_TAKEOUT_DOUBLE_STRONG | Strong takeout double | Conditional candidate | 17+; balanced 17 manual |
 | COMP_CUEBID_5_5 | Two-suited cue action | Manual review | Source exactness unresolved |
+| COMP_RESP_1D_1H_PASS | Exact responder sequence after 1♦–1♥–Pass | Executable candidates | STP supplied; 2NT and 4♥ remain manual; no suit rotations |
