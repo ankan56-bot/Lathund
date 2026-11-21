@@ -58,3 +58,6 @@ The two-suited overcall source examples are documented in `docs/mothand/13-two-s
 
 
 Lightner double source boundary is documented in `docs/mothand/14-lightner-double-source-note.md`; it remains inactive and is distinct from lead-directing doubles.
+
+
+The Masterregelbok v13 MOTHAND boundary matrix is cataloged in `docs/mothand/17-masterregelbook-v13-mothand-boundary-matrix.md`, with a source-review fixture and guardrail test. It records categories and module boundaries without activation.
