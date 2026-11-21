@@ -71,3 +71,6 @@ The weak-opening STÖRD project boundary now also has a machine-readable fixture
 Direct-overcall level classification was cross-checked against Masterregelbok v13: simple 2-level calls are no longer treated as jumps solely by level; lower suits' simple 2-level overcalls are represented, jump overcalls now cover levels 2–4 with 6/7/8-card requirements, and the uncertain 5-card/11+ branch is manual. The level-specific evaluator/fixture tests are green.
 
 The direct-overcall evaluator also passes a deterministic 1,000-hand stress check across all four opening suits, verifying candidate uniqueness and auction legality for generated contract calls.
+
+
+Direct-overcall strength/quality conflict M-17 is recorded in the ambiguity register and its source-review fixture. This preserves the earlier NS decision (including the good-suit definition) against the Masterregelbook v13 table 186 summary; no automatic precedence is assumed.
