@@ -11,13 +11,13 @@ test("exact 1D-1H-Pass responder sequence supports weak raise by STP",()=>{
 });
 
 test("new suit response to overcall uses exact source minimum",()=>{
-  const h=hand(["A","3","4","5","6"],["2","3"],["4","5","6"],["K","Q"]);
+  const h=hand(["A","3","4","5","6"],["2","3"],["4","5","6","J"],["K","Q"]);
   const result=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h});
   assert.ok(result.candidates.some(c=>c.action==="2♣"&&c.ruleId==="COMP_RESP_NEW_SUIT_2LEVEL"));
 });
 
 test("diamond stopper is required for notrump response; unknown stopper is manual",()=>{
-  const h=hand(["A","3","4"],["2","3","4"],["K","3","4"],["Q","3","4"]);
+  const h=hand(["A","3","4"],["2","3","4","5"],["K","3","4"],["Q","3","4"],["2"]);
   const result=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h});
   assert.ok(result.candidates.some(c=>c.action==="1NT"&&c.status==="manual_review"));
   const withStopper=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:h,stoppers:{D:true}});
