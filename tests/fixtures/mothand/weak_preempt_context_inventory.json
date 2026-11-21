@@ -8,7 +8,8 @@
         "2D",
         "?"
       ],
-      "status": "not_source_cataloged"
+      "status": "generic_source_category_mapping_manual_only",
+      "reference": "docs/mothand/24-weak-preempt-2d-2s-context-mapping.md"
     },
     {
       "opening": "2H",
@@ -24,7 +25,8 @@
         "2S",
         "?"
       ],
-      "status": "not_source_cataloged"
+      "status": "generic_source_category_mapping_manual_only",
+      "reference": "docs/mothand/24-weak-preempt-2d-2s-context-mapping.md"
     },
     {
       "opening": "3C/3D/3H/3S",
