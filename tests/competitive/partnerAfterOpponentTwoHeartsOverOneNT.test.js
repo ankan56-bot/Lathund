@@ -37,7 +37,7 @@ test("2S requires both 5+ spades and 10+ HP",()=>{
  const qualify=hand(["A","3","4"],["K","3","4"],["2","3"],["Q","J","10","9","8"]);
  const r=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:qualify});
  assert.ok(r.candidates.some(c=>c.action==="2♠"));
- const low=hand(["3","4","5"],["K","3","4"],["2","3"],["A","K","Q","9","8"]);
+ const low=hand(["3","4","5"],["3","4","5"],["2","3"],["A","K","Q","9","8"]);
  const r2=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:low});
  assert.ok(!r2.candidates.some(c=>c.action==="2♠"));
  const fourSpades=hand(["A","3","4"],["K","3","4"],["2","3","4"],["Q","J","10","9"]);
@@ -46,7 +46,8 @@ test("2S requires both 5+ spades and 10+ HP",()=>{
 });
 test("2NT manual range is 11-13 HP with fewer than 3 hearts",()=>{
  const shape=hand(["A","K","3","4"],["Q","3","4"],["2","3"],["J","Q","3","4"]);
- const lowHp=hand(["A","3","4","5"],["Q","3","4"],["2","3"],["J","Q","3","4"]);\n const below=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:lowHp});
+ const lowHp=hand(["A","3","4","5"],["Q","3","4"],["2","3"],["J","Q","3","4"]);
+ const below=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:lowHp});
  assert.ok(!below.candidates.some(c=>c.action==="2NT"));
  const inRange=evaluatePartnerAfterOpponentTwoHeartsOverOneNT({auction:["1NT","2♥","Pass"],hand:shape});
  // This fixture has 12 HP and is manual because the source's support definition is unclear.
