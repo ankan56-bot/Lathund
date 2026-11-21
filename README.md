@@ -25,6 +25,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Partner after opponent's 2♣ over 1NT](docs/competitive/12-partner-after-opponent-2c-over-1nt.md)
 - [Partner after opponent's 2♥ over 1NT](docs/competitive/13-partner-after-opponent-2h-over-1nt.md)
 - [Partner after two-suited cue over 1♥](docs/competitive/14-partner-after-two-suited-cue-over-1h.md)
+- [Partner after unusual 2NT over 1♠ — manual only](docs/competitive/15-partner-after-unusual-2nt-over-1s-manual.md)
 - [MOTHAND source extraction index](docs/mothand/README.md)
 - [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
 - [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
@@ -43,4 +44,4 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Initial direct-overcall fixture catalog](tests/fixtures/mothand/direct_overcalls.json)
 
 ## Status
-The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, advancer sequence `1♦–X–Pass–?`, doubler rebid sequence `1♦–X–Pass–1♥–Pass–?`, and cue-bid continuation `1♦–X–Pass–2♦–Pass–?`, balancing `1♥–Pass–Pass–?`, opener's partner sequence `1♦–X–1♥–?`, response sequence `1♠–2♦–Pass–?`, opponent 2♣ over 1NT sequence `1NT–2♣–Pass–?`, opponent 2♥ over 1NT sequence `1NT–2♥–Pass–?`, and two-suited cue response `1♥–2♥–Pass–?` are implemented; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
+The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, advancer sequence `1♦–X–Pass–?`, doubler rebid sequence `1♦–X–Pass–1♥–Pass–?`, and cue-bid continuation `1♦–X–Pass–2♦–Pass–?`, balancing `1♥–Pass–Pass–?`, opener's partner sequence `1♦–X–1♥–?`, response sequence `1♠–2♦–Pass–?`, opponent 2♣ over 1NT sequence `1NT–2♣–Pass–?`, opponent 2♥ over 1NT sequence `1NT–2♥–Pass–?`, two-suited cue response `1♥–2♥–Pass–?`, and manual-only unusual 2NT response `1♠–2NT–Pass–?` are recorded; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
