@@ -37,7 +37,7 @@ This is a coverage/status audit, not a new rule source. It records exact sequenc
 
 ## Verification snapshot
 
-- 138 Node tests passed in the latest green run (2026-11-21).
+- 139 Node tests passed in the latest green run (2026-11-21).
 - Deterministic randomized stress: 1,000 complete random hands through 13 evaluators = 13,000 evaluator calls.
 - Stress checks hand validity, runtime safety, result shape and candidate status.
 - Latest tested branch: `work/competitive-v1`.
@@ -69,3 +69,5 @@ The weak-opening STÖRD project boundary now also has a machine-readable fixture
 
 
 Direct-overcall level classification was cross-checked against Masterregelbok v13: simple 2-level calls are no longer treated as jumps solely by level; lower suits' simple 2-level overcalls are represented, jump overcalls now cover levels 2–4 with 6/7/8-card requirements, and the uncertain 5-card/11+ branch is manual. The level-specific evaluator/fixture tests are green.
+
+The direct-overcall evaluator also passes a deterministic 1,000-hand stress check across all four opening suits, verifying candidate uniqueness and auction legality for generated contract calls.
