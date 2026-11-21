@@ -73,3 +73,6 @@ This repository is being built from the source material and the user's settled s
 
 | Interference over 1NT exact 2♦/2♠ catalog | `docs/mothand/25-1nt-interference-2d-2s-exact-context-gap-catalog.md` | Generic source category only; manual; 2NT/3-level interference not extracted |
 | 1NT interference 2♦/2♠ fixture | `tests/fixtures/mothand/interference_over_1nt_2d_2s.json` | Structural catalog; no evaluator/activation |
+
+| Exact response after 3♦ preempt and 3♥ overcall | `docs/mothand/26-response-after-preempt-overcall-3d-3h.md` | Exact source example; manual-review only; HP/STP and 4NT guardrails |
+| Exact 3♦–3♥ response fixture | `tests/fixtures/mothand/response_after_preempt_overcall_3d_3h.json` | Source example structural fixture; no activation |
