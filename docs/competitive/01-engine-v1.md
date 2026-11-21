@@ -15,7 +15,7 @@ Status: first executable foundation, not a complete competitive system.
 4. Natural 1NT overcall: 15–17 HP, balanced, and an explicit stopper flag in opponent's opening suit. If stopper is not supplied, candidate is marked MANUAL_REVIEW.
 5. Standard distributional takeout double: 12+ HP, at least 3 cards in each unbid suit, and normally 0–2 in opener's suit.
 6. Strong takeout-double alternative: 17+ HP regardless of shape; balanced 17 is MANUAL_REVIEW because source says 18+ if balanced.
-7. Source-defined two-suited cue action detected only as MANUAL_REVIEW; not executable until exact meaning and shape are approved.
+7. Source-defined two-suited cue action and 2NT action detected only as MANUAL_REVIEW; not executable until exact meaning, strength and shape are approved.
 
 ## Important non-activation
 - No candidate selection or competitive auction continuation.
