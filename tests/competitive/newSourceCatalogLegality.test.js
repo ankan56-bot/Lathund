@@ -20,7 +20,7 @@ const highest=auction=>auction.filter(x=>rank(x)!==null).map(rank).reduce((a,b)=
 
 test("new source catalogs contain unique candidate calls and no below-contract candidates",()=>{
  for(const catalog of catalogs){
-  for(const context of catalog.contexts){
+  for(const context of (catalog.contexts||[catalog])){
    const auction=context.auction||context.sequence||(context.opening?[context.opening]:catalog.auction);
    if(!auction)continue;
    const current=highest(auction);
