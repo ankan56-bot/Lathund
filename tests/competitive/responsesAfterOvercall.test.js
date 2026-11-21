@@ -43,7 +43,7 @@ test("weak pass remains manual when source HP/STP metric is not supplied",()=>{
 });
 
 test("weak and invitational heart raises have strict STP boundaries",()=>{
- const support=hand(["A","3","4"],["K","3","4"],["Q","J","3"],["2","3","4"]);
+ const support=hand(["A","3","4"],["K","3","4"],["Q","J","3"],["2","3","4","5"]);
  const weak=evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand:support,stp:10});
  assert.ok(weak.candidates.some(c=>c.action==="2♥"));
  assert.ok(!weak.candidates.some(c=>c.action==="3♥"));
