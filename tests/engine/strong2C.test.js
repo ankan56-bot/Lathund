@@ -1,0 +1,10 @@
+import test from"node:test";import assert from"node:assert/strict";import{chooseBid}from"../../src/engine/engine.js";
+const h=(C,D,H,S)=>({C,D,H,S});
+test("strong 2C response is positive with 5+ HP",()=>{const hand=h(["A","K","3"],["K","4","2"],["Q","8","7"],["J","8","7","6"]);const r=chooseBid({hand,auction:["2♣","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"2♦");});
+test("strong 2C response is negative with 0-4 HP and no ace",()=>{const hand=h(["K","3","2"],["J","4","2"],["3","4","5"],["6","7","8","9"]);const r=chooseBid({hand,auction:["2♣","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"2♥");});
+test("strong 2C opener rebids 2NT with balanced 22-24 HP",()=>{const hand=h(["A","K","Q","J"],["A","K","3"],["K","4","2"],["Q","4","3"]);const r=chooseBid({hand,auction:["2♣","Pass","2♦","Pass"],dealer:"N",seat:"N"});assert.equal(r.call,"2NT");});
+test("strong 2C opener rebids 3NT with balanced 25-27 HP",()=>{const hand=h(["A","K","Q","J"],["A","K","Q"],["A","K"],["2","3","4","5"]);const r=chooseBid({hand,auction:["2♣","Pass","2♦","Pass"],dealer:"N",seat:"N"});assert.equal(r.call,"3NT");});
+test("strong 2C opener shows a five-card suit when unbalanced",()=>{const hand=h(["A","K","Q","3","2","4"],["A","K","Q","3"],["K","4"],["2"]);const r=chooseBid({hand,auction:["2♣","Pass","2♦","Pass"],dealer:"N",seat:"N"});assert.equal(r.call,"3♣");});
+test("responder transfers a five-card heart suit after strong 2C 3NT",()=>{const hand=h(["2","3","4"],["J","2","3"],["K","8","7","6","5"],["4","5"]);const r=chooseBid({hand,auction:["2♣","Pass","2♦","Pass","3NT","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"4♦");});
+test("responder uses 4NT ace ask after strong 2C 3NT with no four-card major",()=>{const hand=h(["A","2","3","4"],["2","3","4","5"],["6","7","8"],["9","T"]);const r=chooseBid({hand,auction:["2♣","Pass","2♦","Pass","3NT","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"4NT");});
+test("negative 2C-2H-2NT may be passed with 0-2 HP",()=>{const hand=h(["2","3","4"],["5","6","7"],["8","9","T"],["J","2","3"]);const r=chooseBid({hand,auction:["2♣","Pass","2♥","Pass","2NT","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"Pass");});
