@@ -5,3 +5,6 @@ test("opponent action after our opening permanently activates STORD",()=>assert.
 test("opponents opening is MOTHAND, never STORD",()=>assert.equal(activeModule(auctionState(["1♣"],"N"),"E"),"MOTHAND"));
 test("exact 1H-(1S): natural qualifying 2C outranks negative double",()=>{const x=h(["A","K","8","4","3"],["K","Q","7","5"],["4","2"],["6"]);assert.equal(chooseBid({hand:x,auction:["1♥","1♠"],dealer:"N",seat:"S"}).call,"2♣");});
 test("10 and T aliases trigger duplicate-card validation",()=>assert.throws(()=>handMetrics(h(["10","T","3"],["K","4","2"],["Q","8","7","6"],["Q","4","3"])),/Duplicate/));}
+test("three passes activate fourth-hand 11-point opening threshold",()=>{const x=h(["A","K","3"],["Q","4","2"],["J","8","7","6"],["4","3"]);const r=chooseBid({hand:x,auction:["Pass","Pass","Pass"],dealer:"N",seat:"E"});assert.equal(r.call,"1♦");});
+test("four-four-four-one tie-break opens the lowest suit",()=>{const x=h(["A","K","3","2"],["Q","4","2","3"],["J","8","7","6"],["4"]);const r=chooseBid({hand:x});assert.equal(r.call,"1♣");});
+test("six-card weak two requires no unbid four-card major",()=>{const x=h(["2","3"],["4","6","7","8"],["K","Q","9","5","3","2"],["J","T","9"]);const r=chooseBid({hand:x});assert.notEqual(r.ruleId,"O14_PREEMPT_WEAK_TWO");});
