@@ -1,8 +1,8 @@
-import{handMetrics}from"../core/hand.js";import{callText}from"../core/bids.js";import{auctionState,activeModule}from"../core/auction.js";import{chooseOpening}from"../modules/ostord/opening.js";import{selectStordFamily,evaluateStordFamily}from"../modules/stord/dispatcher.js";
+import{handMetrics}from"../core/hand.js";import{callText}from"../core/bids.js";import{auctionState,activeModule}from"../core/auction.js";import{chooseOpening}from"../modules/ostord/opening.js";import{selectStordFamily,evaluateStordFamily}from"../modules/stord/dispatcher.js";import{evaluateMothand}from"../modules/mothand/dispatcher.js";
 export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=null,stp=null,stoppers={},previousForceStatus="PASSBAR",interference={},competitionState="FREE_BID",opponentRanges=[],totalMin=null,totalMax=null,fitConfirmed=false,trumpStrain=null,invitationTarget=25,doubleType=null,redoubleType=null,sequenceAllowsDouble=false,sequenceAllowsRedouble=false,ourSideReachedGame=false,slamToolAvailable=false,controlInInterference=false,handTypeEstablished=false}){
  const state=auctionState(auction,dealer),actor=seat||state.nextSeat;if(actor!==state.nextSeat)throw Error("It is "+state.nextSeat+"'s turn");
  const metrics=handMetrics(hand),module=activeModule(state,actor);
- if(module==="MOTHAND")return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; separate MOTHAND module required."};
+ if(module==="MOTHAND"){const mothand=evaluateMothand({state,hand,stoppers});return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",mothand,handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; MOTHAND returns source-tagged candidates or an explicit pending sequence."};}
  let chosen,family=null;
  if(module==="STORD"){
   family=selectStordFamily({state,previousForceStatus,interference,competitionState,handTypeEstablished,fitConfirmed});
