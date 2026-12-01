@@ -1,4 +1,2 @@
-import{pass}from"./shared.js";
-export function familyL({totalMin,totalMax,target=25,fitConfirmed=false,trumpStrain=null,stoppers={}}){if(totalMin!=null&&totalMin>=target){if(target===25&&Object.values(stoppers).some(v=>v!==true))return pass("S_L_NO_NT_WITHOUT_ALL_HOLDS");return{type:"BID",level:target===25?3:4,strain:target===25?"NT":trumpStrain,ruleId:"S_L_ACCEPT_INVIT_TOTAL_MIN"};}
-if(totalMax!=null&&totalMax<target)return pass("S_L_DECLINE_INVIT_TOTAL_MAX");
-return pass("S_L_NO_REINVIT_RULE");}
+import{pass}from"./shared.js";import{lowestLegalBid}from"../../../core/bids.js";
+export function familyL({state,totalMin,totalMax,target=25,fitConfirmed=false,trumpStrain=null,stoppers={}}){if(totalMin!=null&&totalMin>=target){if(target===25&&Object.values(stoppers).some(v=>v!==true))return pass("S_L_NO_NT_WITHOUT_ALL_HOLDS");const strain=target===25?"NT":trumpStrain;if(!strain)return pass("S_L_MISSING_TRUMP_FOR_GAME");const b=lowestLegalBid(strain,state);return b?{...b,ruleId:"S_L_ACCEPT_INVIT_TOTAL_MIN"}:pass("S_L_NO_LEGAL_GAME_BID");}if(totalMax!=null&&totalMax<target)return pass("S_L_DECLINE_INVIT_TOTAL_MAX");return pass("S_L_NO_REINVIT_RULE");}
