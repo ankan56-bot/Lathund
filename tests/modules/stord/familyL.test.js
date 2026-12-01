@@ -1,0 +1,3 @@
+import test from"node:test";import assert from"node:assert/strict";import{familyL}from"../../../src/modules/stord/families/familyL.js";
+test("family L never treats 4NT as natural game acceptance",()=>{const r=familyL({state:{lastContract:{level:4,strain:"H"}},totalMin:26,totalMax:30,target:25,stoppers:{C:true,D:true,H:true,S:true}});assert.equal(r.type,"PASS");assert.equal(r.ruleId,"S_L_4NT_RESERVED_FOR_ACE_ASK");});
+test("family L may accept at 3NT when that is the legal game bid",()=>{const r=familyL({state:{lastContract:{level:3,strain:"S"}},totalMin:26,totalMax:30,target:25,stoppers:{C:true,D:true,H:true,S:true}});assert.equal(r.type,"BID");assert.equal(r.level,3);assert.equal(r.strain,"NT");});
