@@ -1,0 +1,2 @@
+import{evaluateMothandDirectOvercalls}from"./directOvercalls.js";
+export function evaluateMothand({state,hand,stoppers={}}){const opening=state.firstContract;if(!opening)return{status:"NO_OPENER",candidates:[]};if(["C","D","H","S"].includes(opening.strain)&&state.calls.length===1)return{status:"CANDIDATES_ONLY",...evaluateMothandDirectOvercalls({openingSuit:opening.strain,hand,stoppers})};return{status:"SEQUENCE_PENDING",sequence:state.calls.map(c=>c.type==="BID"?c.level+c.strain:c.type).join("-"),candidates:[]};}
