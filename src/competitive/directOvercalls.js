@@ -55,7 +55,8 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
       const requiredLength = level === 2 ? 6 : level === 3 ? 7 : 8;
       if (m.lengths[suit] >= requiredLength && m.hp >= 6 && m.hp <= 10) {
         const overlapsNatural = baseLevel === 1 && level === 2 && m.hp === 10 && m.lengths[suit] >= 5;
-        const overlapsLowerJump = level >= 3;
+        const firstJumpLevel = baseLevel + 1;
+        const overlapsLowerJump = level > firstJumpLevel;
         const status = overlapsNatural || overlapsLowerJump ? "manual_review" : "candidate";
         const reason = overlapsNatural
           ? "Jump overcall overlaps the natural one-level overcall at exactly 10 HP; source priority is unresolved."
