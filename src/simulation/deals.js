@@ -1,0 +1,5 @@
+import { handMetrics, chooseBid } from "../engine/engine.js";
+const SUITS=["C","D","H","S"],RANKS=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+export function createDeck(){return SUITS.flatMap(s=>RANKS.map(r=>({suit:s,rank:r})));}
+export function deal(seed=1){let x=seed>>>0;const rnd=()=>{x=(1664525*x+1013904223)>>>0;return x/4294967296;};const d=createDeck();for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]];}const h=Object.fromEntries(["N","E","S","W"].map(s=>[s,{C:[],D:[],H:[],S:[]}]));["N","E","S","W"].forEach((s,i)=>d.slice(i*13,(i+1)*13).forEach(c=>h[s][c.suit].push(c.rank)));return h;}
+export function simulateOpeningBatch({count=1000,seed=20261201}={}){const rows=[];for(let i=0;i<count;i++){const h=deal(seed+i),m=handMetrics(h.N),r=chooseBid({hand:h.N,auction:[],dealer:"N",seat:"N"});rows.push({deal:i+1,call:r.call,ruleId:r.ruleId,hp:m.hp,shape:m.shape});}return{count,seed,rows,summary:{meanNorthHp:rows.reduce((s,r)=>s+r.hp,0)/count,openingCalls:Object.fromEntries([...new Set(rows.map(r=>r.call))].map(c=>[c,rows.filter(r=>r.call===c).length]))}};}
