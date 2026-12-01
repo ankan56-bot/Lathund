@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {handMetrics,chooseBid,auctionState} from "../../src/engine/engine.js";
+import {deal,simulateOpeningBatch} from "../../src/simulation/deals.js";
+const h=(C,D,H,S)=>({C,D,H,S});
+test("15-17 balanced 1NT overrides five-card major",()=>{const x=h(["A","K","3"],["K","4","2"],["A","Q","8","7","6"],["4","2"]);assert.equal(handMetrics(x).hp,16);assert.equal(chooseBid({hand:x}).call,"1NT");});
+test("balanced 14 is not a 1NT opening",()=>{const x=h(["A","K","3"],["K","4","2"],["Q","8","7","6"],["Q","4","3"]);assert.equal(handMetrics(x).hp,14);assert.notEqual(chooseBid({hand:x}).call,"1NT");});
+test("opponent intervention after our opening switches to STORD",()=>{const x=h(["A","K","3"],["K","4","2"],["A","Q","8","7","6"],["4","2"]);assert.equal(chooseBid({hand:x,auction:["1♣","1♥"],dealer:"N",seat:"S"}).module,"STORD");});
+test("opponents opening is not mistaken for STORD",()=>{const x=h(["A","K","3"],["K","4","2"],["A","Q","8","7","6"],["4","2"]);assert.throws(()=>chooseBid({hand:x,auction:["1♣"],dealer:"N",seat:"E"}),/MOTHAND/);});
+test("illegal rebid is rejected",()=>assert.throws(()=>auctionState(["1♠","2♦","2♣"],"N"),/Illegal bid/));
+test("deal generator and simulation are deterministic",()=>{const d=deal(42);for(const s of ["N","E","S","W"])assert.equal(handMetrics(d[s]).lengths.C+handMetrics(d[s]).lengths.D+handMetrics(d[s]).lengths.H+handMetrics(d[s]).lengths.S,13);assert.deepEqual(simulateOpeningBatch({count:20,seed:42}),simulateOpeningBatch({count:20,seed:42}));});
