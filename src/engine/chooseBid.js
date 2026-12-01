@@ -5,7 +5,7 @@ export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=nul
  if(module==="MOTHAND")return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; separate MOTHAND module required."};
  let chosen,family=null;
  if(module==="STORD"){
-  family=selectStordFamily({state,previousForceStatus,interference,competitionState});
+  family=selectStordFamily({state,previousForceStatus,interference,competitionState,handTypeEstablished,fitConfirmed});
   chosen=evaluateStordFamily(family,{state,metrics,m:metrics,hand,stp,stoppers,previousForceStatus,interference,competitionState,opponentRanges,totalMin,totalMax,fitConfirmed,trumpStrain,target:invitationTarget,doubleType,redoubleType,sequenceAllowsDouble,sequenceAllowsRedouble,ourSideReachedGame,slamToolAvailable,controlInInterference});
  }else if(!state.firstContract)chosen=chooseOpening(metrics,{fourthHand:state.fourthHandOpening});
  else chosen={type:"PASS",ruleId:"O14_SEQUENCE_PENDING"};
