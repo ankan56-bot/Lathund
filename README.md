@@ -53,7 +53,7 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 ## Automated verification
 - `tests/competitive/randomizedStress.test.js` runs 1,000 deterministic random 13-card hands through 13 competitive evaluators (13,000 evaluations), checking runtime safety and candidate shape.
 - Added strict boundary tests for balancing and defenses after opponent 2♣/2♥ over 1NT; source ambiguities remain `manual_review`.
-- Latest verified Node 20 CI: 264 tests passed, 0 failed (commit `9ad04580a216387a83f430bc7561db5670af3b03`).
+- Latest verified Node 20 CI: 265 tests passed, 0 failed (commit `a2c0a7eba1c90bc8ffab75fa61779577511ab075`).
 - The suite includes the 13,000-evaluation randomized candidate stress test and 200 seeded-deal structural test. These are structural/regression checks, not proof of semantic completeness.
 
 ## Status
