@@ -1,5 +1,7 @@
-import { handMetrics, chooseBid } from "../engine/engine.js";
-const SUITS=["C","D","H","S"],RANKS=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
-export function createDeck(){return SUITS.flatMap(s=>RANKS.map(r=>({suit:s,rank:r})));}
-export function deal(seed=1){let x=seed>>>0;const rnd=()=>{x=(1664525*x+1013904223)>>>0;return x/4294967296;};const d=createDeck();for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]];}const h=Object.fromEntries(["N","E","S","W"].map(s=>[s,{C:[],D:[],H:[],S:[]}]));["N","E","S","W"].forEach((s,i)=>d.slice(i*13,(i+1)*13).forEach(c=>h[s][c.suit].push(c.rank)));return h;}
-export function simulateOpeningBatch({count=1000,seed=20261201}={}){const rows=[];for(let i=0;i<count;i++){const h=deal(seed+i),m=handMetrics(h.N),r=chooseBid({hand:h.N,auction:[],dealer:"N",seat:"N"});rows.push({deal:i+1,call:r.call,ruleId:r.ruleId,hp:m.hp,shape:m.shape});}return{count,seed,rows,summary:{meanNorthHp:rows.reduce((s,r)=>s+r.hp,0)/count,openingCalls:Object.fromEntries([...new Set(rows.map(r=>r.call))].map(c=>[c,rows.filter(r=>r.call===c).length]))}};}
+import{SUITS}from"../core/hand.js";import{handMetrics}from"../core/hand.js";import{chooseOpening}from"../modules/ostord/opening.js";
+const RANKS=["2","3","4","5","6","7","8","9","T","J","Q","K","A"];
+function rng(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+export function generateDeal(seed=1){const random=rng(seed),deck=SUITS.flatMap(s=>RANKS.map(r=>({suit:s,rank:r})));for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}const hands={N:{C:[],D:[],H:[],S:[]},E:{C:[],D:[],H:[],S:[]},S:{C:[],D:[],H:[],S:[]},W:{C:[],D:[],H:[],S:[]}};["N","E","S","W"].forEach((seat,i)=>deck.slice(i*13,(i+1)*13).forEach(card=>hands[seat][card.suit].push(card.rank)));return hands;}
+export function generateDeals(count=100,seed=1){if(!Number.isInteger(count)||count<1)throw Error("count must be a positive integer");return Array.from({length:count},(_,i)=>generateDeal(seed+i));}
+export const deal=generateDeal;
+export function simulateOpeningBatch({count=100,seed=1}={}){return generateDeals(count,seed).map((hands,index)=>({seed:seed+index,hands,metrics:Object.fromEntries(["N","E","S","W"].map(seat=>[seat,handMetrics(hands[seat])])),northOpening:chooseOpening(handMetrics(hands.N))}));}
