@@ -1,6 +1,6 @@
 import{callText}from"../../core/bids.js";
 import{evaluateMothandDirectOvercalls}from"./directOvercalls.js";
-import{evaluateResponseToDirectOvercall}from"../../competitive/responsesAfterOvercall.js";
+import{evaluateResponseToDirectOvercall}from"../../competitive/responsesAfterOvercall.js";import{evaluateResponseAfterTwoLevelOvercall}from"../../competitive/responsesAfterTwoLevelOvercall.js";
 import{evaluateOpenerRebidAfterNewSuit}from"../../competitive/openerRebidAfterOvercall.js";
 import{evaluateAdvancerAfterTakeoutDouble}from"../../competitive/advancerAfterTakeoutDouble.js";
 import{evaluateOpenerPartnerAfterTakeoutDouble}from"../../competitive/openerPartnerAfterTakeoutDouble.js";
@@ -12,6 +12,7 @@ const textCalls=state=>state.calls.map(callText);
 const sequence=(state)=>textCalls(state).join("–");
 export function evaluateMothand({state,hand,stoppers={},stp=null}){const opening=state.firstContract;if(!opening)return{status:"NO_OPENER",candidates:[]};const openingIndex=state.calls.findIndex(c=>c.type==="BID"),afterOpening=state.calls.slice(openingIndex+1),a=textCalls(state);
 if(["C","D","H","S"].includes(opening.strain)&&afterOpening.length===1)return{status:"CANDIDATES_ONLY",...evaluateMothandDirectOvercalls({openingSuit:opening.strain,hand,stoppers})};
+if(a.join("|")==="1♠|2♦|Pass")return{status:"CANDIDATES_ONLY",...evaluateResponseAfterTwoLevelOvercall({openingSuit:"S",overcallSuit:"D",hand,stp,stoppers})};
 if(a.join("|")==="1♦|1♥|Pass")return{status:"CANDIDATES_ONLY",...evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand,stp,stoppers})};
 if(a.join("|")==="1♦|1♥|Pass|1♠|Pass")return{status:"CANDIDATES_ONLY",...evaluateOpenerRebidAfterNewSuit({hand,stp,stoppers})};
 if(a.join("|")==="1♦|X|Pass")return{status:"CANDIDATES_ONLY",...evaluateAdvancerAfterTakeoutDouble({openingSuit:"D",hand,stp,stoppers})};
