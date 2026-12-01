@@ -1,2 +1,2 @@
 import{pass}from"./shared.js";
-export function familyK({state,m,opponentRanges=[]}){const total=opponentRanges.reduce((n,x)=>n+(x.hpMin??0),0);if(total>40)return pass("S_K_OPPONENT_RANGE_CONFLICT");return pass("S_K_UPDATE_OPPONENTS_ONLY");}
+export function familyK({opponentRanges=[],previousForceStatus="PASSBAR"}){const impossible=opponentRanges.some(x=>(x.hpMin??0)>(x.hpMax??40)||(x.hpMax??40)<0||(x.hpMin??0)>40);if(impossible)return pass("S_K_OPPONENT_RANGE_CONFLICT");if(["RONDKRAV","UTGANGSKRAV","SLAMUNDERSOKNING"].includes(previousForceStatus))return{type:"PASS",passType:"FORCING",ruleId:"S_K_PRESERVE_FORCE_STATUS"};return pass("S_K_UPDATE_OPPONENTS_ONLY");}
