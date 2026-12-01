@@ -1,0 +1,3 @@
+import{pass,naturalSuit}from"./shared.js";
+export function familyI({state,m,previousForceStatus="PASSBAR",partnerRange=null}){if(["RONDKRAV","UTGANGSKRAV"].includes(previousForceStatus)){const c=naturalSuit(state,m,{minLength:5,minHp:0,ruleId:"S_I_PRESERVE_FORCE_NATURAL"});return c||{type:"PASS",passType:"FORCING",ruleId:"S_I_FORCING_PASS"};}
+return naturalSuit(state,m,{minLength:6,minHp:6,ruleId:"S_I_NATURAL_CONTINUATION"})||pass("S_I_PASS");}
