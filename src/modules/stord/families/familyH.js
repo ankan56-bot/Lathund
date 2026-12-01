@@ -2,7 +2,7 @@ import{SUITS}from"../../../core/hand.js";import{lowestLegalBid}from"../../../cor
 export function familyH({state,m,stoppers={}}){
  const opp=state.calls.find(c=>c.type==="BID"&&c.strain!=="NT");
  if(state.calls.some(c=>c.type==="DOUBLE")&&!opp){
-  if(m.hp>=8)return{type:"REDOUBLE",ruleId:"S_H_RED0UBLE_8_PLUS"};
+  if(m.hp>=8)return{type:"REDOUBLE",ruleId:"S_H_REDOUBLE_8_PLUS"};
   const suit=SUITS.find(s=>m.lengths[s]>=5),b=suit?lowestLegalBid(suit,state):null;
   if(b&&b.level===2&&m.hp<=7)return{...b,ruleId:"S_H_1NT_X_NATURAL_FIVE_CARD"};
   return pass("S_H_1NT_X_PASS_0_7");
