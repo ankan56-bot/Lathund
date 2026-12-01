@@ -61,7 +61,7 @@ test("balancing 2S shows exactly 6 spades at 12-14 HP; 3S requires 7",()=>{
  assert.ok(!r.candidates.some(c=>c.action==="3♠"));
  const seven=hand(["A","K","3"],["K","3"],["Q"],["J","10","9","8","7","6","5"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:seven});
- assert.ok(r2.candidates.some(c=>c.action==="3♠"));
+ assert.ok(r2.candidates.some(c=>c.action==="3♠"&&c.status==="manual_review"));
 });
 test("balancing minor 2-level requires 6 cards; 3-level requires 7 and 12-14 HP",()=>{
  const sixClubs=hand(["A","K","3","4","5","6"],["Q","3"],["2"],["J","3","4","5"]);
@@ -70,7 +70,7 @@ test("balancing minor 2-level requires 6 cards; 3-level requires 7 and 12-14 HP"
  assert.ok(!r.candidates.some(c=>c.action==="3♣"));
  const sevenClubs=hand(["A","K","3","4","5","6","7"],["K","3"],["2"],["Q","3","4"]);
  const r2=evaluateBalancingAfterOneHeart({auction:["1♥","Pass","Pass"],hand:sevenClubs});
- assert.ok(r2.candidates.some(c=>c.action==="3♣"));
+ assert.ok(r2.candidates.some(c=>c.action==="3♣"&&c.status==="manual_review"));
 });
 test("balancing 2NT strength boundaries and stopper handling",()=>{
  const low=hand(["A","K","3","4"],["A","3","4"],["2","3"],["Q","3","4","5"]);
