@@ -13,7 +13,7 @@ export function responderStaymanContinuation({state,m,openerResponse,stp=null,pa
   return{type:"PASS",ruleId:"O14_STAYMAN_NO_DEFINED_2D_CONTINUATION"};
  }
  const major=openerResponse==="H"?"H":"S";
- if(m.hp>=8&&m.hp<=9&&partnerMinLength!==null&&m.lengths[major]+partnerMinLength<8){const b=at(state,2,"NT");if(b)return{...b,ruleId:"O14_STAYMAN_2NT_NO_FIT"};}
+ if(m.hp>=8&&m.hp<=9&&(m.lengths[major]<4||(partnerMinLength!==null&&m.lengths[major]+partnerMinLength<8))){const b=at(state,2,"NT");if(b)return{...b,ruleId:"O14_STAYMAN_2NT_NO_FIT"};}
  if(m.hp>=8&&m.hp<=9&&stp!=null&&stp>=8&&m.lengths[major]>=4){const b=at(state,3,major);if(b)return{...b,ruleId:"O14_STAYMAN_3_MAJOR_INVITE"};}
  const newSuit=SUITS.find(s=>s!==major&&m.lengths[s]>=5);if(m.hp>=10&&newSuit){const b=at(state,3,newSuit);if(b)return{...b,ruleId:"O14_STAYMAN_NEW_SUIT_FORCE"};}
  if(m.hp>=10&&m.hp<=15&&m.lengths[major]<4){const b=at(state,3,"NT");if(b)return{...b,ruleId:"O14_STAYMAN_3NT_NO_FIT"};}
