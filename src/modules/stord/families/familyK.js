@@ -1,0 +1,2 @@
+import{pass}from"./shared.js";
+export function familyK({state,m,opponentRanges=[]}){const total=opponentRanges.reduce((n,x)=>n+(x.hpMin??0),0);if(total>40)return pass("S_K_OPPONENT_RANGE_CONFLICT");return pass("S_K_UPDATE_OPPONENTS_ONLY");}
