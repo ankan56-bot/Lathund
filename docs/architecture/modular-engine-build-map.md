@@ -6,36 +6,49 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 ## Layers
 - `src/core/hand.js`: card validation, HP, shape and balanced classification.
 - `src/core/bids.js`: bid parsing, bid order and legal next-bid helper.
-- `src/core/auction.js`: auction state, turn order, pass count and permanent module routing.
-- `src/core/fit.js`, `stoppers.js`, `goalSelection.js`: fit, stopper and partner min/max target calculations.
-- `src/modules/ostord/`: OSTÖRD v14 opening and future sequence nodes; one file per node family.
-- `src/modules/stord/familyA.js`: natural suit overcall response.
-- `src/modules/stord/families/familyB.js` through `familyN.js`: separate sequence-family evaluators.
+- `src/core/auction.js`: auction state, turn order and permanent module routing.
+- `src/core/fit.js`, `points.js`, `stoppers.js`, `goalSelection.js`, `opponents.js`: fit, STP, stopper, partner min/max and opponent range logic.
+- `src/modules/ostord/opening.js`: opening priorities, weak preempts and suit tie-breaks.
+- `src/modules/ostord/oneNT/`: 1NT first response, Stayman, transfers, superaccepts and mapped continuations.
+- `src/modules/ostord/twoNT/`: 2NT first response, Stayman and transfer sequence nodes.
+- `src/modules/ostord/suitResponses.js`: first responses to one-level suit openings, raises, weak jumps and one-/two-over-one.
+- `src/modules/ostord/stenberg.js`: direct Stenberg 2NT after a one-level suit opening only.
+- `src/modules/ostord/strong2C/`: positive/negative response, opener rebid and selected 3NT continuations.
+- `src/modules/stord/familyA.js`, `families/familyB.js` through `familyN.js`: separate STÖRD sequence evaluators.
 - `src/modules/stord/dispatcher.js`: sequence family selection only.
 - `src/modules/mothand/`: independent MOTHAND routing and candidate evaluators.
 - `src/competitive/`: source-derived MOTHAND candidate logic retained as separate modules.
-- `src/simulation/deals.js`: deterministic full-deck hand generator.
+- `src/simulation/deals.js`: deterministic full-deck deal generator and opening-batch simulator.
 - `rules/active/`: normalized active rules with source/version references.
-- `tests/`: isolated core, family, MOTHAND and simulation tests.
+- `tests/`: isolated core, OSTÖRD, STÖRD, MOTHAND and simulation tests.
 
 ## Implemented code slices
-- CORE: 13-card validation, rank-ten alias normalization, HP and exact balanced-shape classification; auction state and legal-bid helpers; fit confirmation; stopper patterns; partner min/max goal calculation.
-- OSTÖRD: 1NT 15–17 balanced has priority over a five-card major; 2NT 20–21 balanced; strong 2♣; one-level suit opening; weak preempts; 4-4-4-1 tie-break; fourth hand opens from 11 HP after three passes.
+- CORE: 13-card validation, rank-ten alias normalization, HP and exact balanced-shape classification; auction state and legal-bid helpers; fit confirmation; side-suit EP and partnership trump-length STP; stopper patterns; partner min/max target calculation; four-hand opponent-range validation.
+- OSTÖRD opening: 1NT 15–17 balanced has priority over a five-card major; 2NT 20–21 balanced; strong 2♣; one-level suit opening; weak preempts; 4-4-4-1 tie-break; fourth hand opens from 11 HP after three passes.
+- OSTÖRD one-suit responses: 4+ support raises, direct Stenberg at 13+ STP only after a one-level suit opening, weak jumps, one-over-one, two-over-one and 1NT response.
+- OSTÖRD 1NT: first response, Stayman, transfers, mandatory transfer acceptance, superaccepts, selected invites and continuation branches. 4NT follows the settled ace/key-card meaning, with only the exact 1NT–4NT 16-HP quantitative exception.
+- OSTÖRD 2NT: first response, Stayman and transfer branches.
+- OSTÖRD strong 2♣: positive/negative response, balanced opener rebids at 22–24 and 25–27 HP, unbalanced five-card rebid and selected responder branches after 3NT.
 - STÖRD: permanent activation and separate A–N evaluator modules. The documented thresholds and special branches are encoded where the source gives exact criteria. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
-- MOTHAND: opponent opening routes to a separate module. The exact direct-overcall candidate evaluator is connected; other sequence contexts are explicitly marked pending.
-- Simulation: deterministic seeded 52-card deal generation and 200-deal structural test.
+- MOTHAND: opponent opening routes to a separate module. The exact direct-overcall candidate evaluator is connected; other source contexts remain catalogued but not activated.
+- Simulation: deterministic seeded 52-card deal generation, 200-deal structural test and existing randomized candidate-evaluator stress tests.
+
+## Known explicit coverage gaps
+- STÖRD family A per-sequence NT ranges, support-raise levels and later negative-double continuations are incomplete.
+- STÖRD family B weak response matrix after takeout double is incomplete.
+- STÖRD family C non-penalty responses after 1NT overcall are incomplete.
+- STÖRD families I/K preserve state conservatively; they do not invent unconfirmed natural continuations.
+- STÖRD family J requires explicit `artificialMeaning` and `shownSuits`.
+- MOTHAND direct-overcall candidate generation is connected; responses after partner overcall, takeout-double continuations, balancing and preempt defense remain source catalogues/manual until exact executable rules are approved.
+- Strong 2♣ positive response followed by 2NT rebid has a continuation gap; the 2H negative response 2NT 0–2 HP pass is implemented.
+- 2NT and 1NT continuation branches not explicitly represented in the source remain pending.
+- Zone/Law, generalized defensive trick counting and unspecified artificial 1NT defenses remain inactive.
 
 ## STÖRD selection order
 The dispatcher respects the source order: exact sequence rule; previous force status; defined convention/double/redouble; approved natural candidates; MÅLVAL; sequence-specific tie-break; conservative natural fallback. Family-local rules never override this order.
 
 ## Source and activation discipline
-STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No mechanical suit rotation. A rule is activated only where the source and settled project decisions provide enough exact information. Gaps remain explicit. In particular:
-- Family A's per-sequence NT ranges and support-raise levels are incomplete.
-- Family B's weak response matrix after takeout double is incomplete.
-- Family C's non-penalty responses after 1NT overcall are incomplete.
-- Family J requires explicit `artificialMeaning` and `shownSuits`.
-- MOTHAND direct overcall selection and full continuation engine remain separate follow-up work.
-- Zone/Law, generalized defensive trick counting and unspecified artificial 1NT defenses remain inactive.
+STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No mechanical suit rotation. A rule is activated only where the source and settled project decisions provide enough exact information. Gaps remain explicit.
 
 ## Verification
-A Node 20 GitHub Actions workflow runs `npm test` on branch pushes and pull requests. Latest verified CI run: 197 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
+Latest Node 20 GitHub Actions run: 225 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
