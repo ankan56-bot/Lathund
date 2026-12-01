@@ -1,38 +1,41 @@
 # Modular engine build map
 
-## Hard architecture rule
-No bidding logic belongs in a single engine file. `src/engine/engine.js` is a public facade only. Each sequence family is a separate module with its own tests and rule IDs.
+## Absolute architecture constraint
+No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is a public facade only. `src/engine/chooseBid.js` orchestrates small modules and contains no system rule tables. Each sequence family has its own evaluator, tests and stable rule IDs.
 
 ## Layers
-- `src/core/hand.js`: validated cards, HP, shape and balanced classification.
-- `src/core/bids.js`: bid parsing, bid ordering and lowest legal bid.
-- `src/core/auction.js`: auction state, turn order and permanent module routing.
-- `src/modules/ostord/`: OSTÖRD v14 sequence nodes, one file per node family.
-- `src/modules/stord/`: STÖRD v1.4 families A–N, one file per family/sequence family.
-- `src/modules/mothand/`: separate future module; never conflated with STÖRD.
-- `src/engine/chooseBid.js`: orchestration only; no rule tables.
-- `src/simulation/`: seeded deals and simulation runners.
-- `rules/active/`: normalized rule data with source references and status.
-- `tests/`: core, module, sequence, boundary and simulation tests.
+- `src/core/hand.js`: card validation, HP, shape and balanced classification.
+- `src/core/bids.js`: bid parsing, bid order and legal next-bid helper.
+- `src/core/auction.js`: auction state, turn order, pass count and permanent module routing.
+- `src/core/fit.js`, `stoppers.js`, `goalSelection.js`: fit, stopper and partner min/max target calculations.
+- `src/modules/ostord/`: OSTÖRD v14 opening and future sequence nodes; one file per node family.
+- `src/modules/stord/familyA.js`: natural suit overcall response.
+- `src/modules/stord/families/familyB.js` through `familyN.js`: separate sequence-family evaluators.
+- `src/modules/stord/dispatcher.js`: sequence family selection only.
+- `src/modules/mothand/`: independent MOTHAND routing and candidate evaluators.
+- `src/competitive/`: source-derived MOTHAND candidate logic retained as separate modules.
+- `src/simulation/deals.js`: deterministic full-deck hand generator.
+- `rules/active/`: normalized active rules with source/version references.
+- `tests/`: isolated core, family, MOTHAND and simulation tests.
 
-## Implemented vertical slice
-- CORE hand validation and auction/bid primitives.
-- OSTÖRD opening node: 1NT 15–17 balanced has absolute priority over a five-card major; 2NT 20–21 balanced; strong 2♣; natural one-level opening.
-- Permanent routing to STÖRD after an opponent action following our opening.
-- STÖRD family A first executable slice, with exact 1♥–(1♠) natural 2♣/2♦ priority over negative double and conservative fallback elsewhere.
-- MOTHAND is detected but deliberately not implemented.
+## Implemented code slices
+- CORE: 13-card validation, rank-ten alias normalization, HP and exact balanced-shape classification; auction state and legal-bid helpers; fit confirmation; stopper patterns; partner min/max goal calculation.
+- OSTÖRD: 1NT 15–17 balanced has priority over a five-card major; 2NT 20–21 balanced; strong 2♣; one-level suit opening; weak preempts; 4-4-4-1 tie-break; fourth hand opens from 11 HP after three passes.
+- STÖRD: permanent activation and separate A–N evaluator modules. The documented thresholds and special branches are encoded where the source gives exact criteria. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
+- MOTHAND: opponent opening routes to a separate module. The exact direct-overcall candidate evaluator is connected; other sequence contexts are explicitly marked pending.
+- Simulation: deterministic seeded 52-card deal generation and 200-deal structural test.
 
-## Source discipline
-STÖRD v1.4 sections 7.1, 8 and 14 govern its selection order and family A. In particular:
-1. exact sequence rule;
-2. previous force status;
-3. defined convention/double/redouble;
-4. approved natural candidates;
-5. MÅLVAL;
-6. sequence-specific tie-break;
-7. natural fallback.
+## STÖRD selection order
+The dispatcher respects the source order: exact sequence rule; previous force status; defined convention/double/redouble; approved natural candidates; MÅLVAL; sequence-specific tie-break; conservative natural fallback. Family-local rules never override this order.
 
-No universal priority between negative double, support and natural suit is invented. Family A NT ranges and support raises are not emitted until the exact sequence values are encoded. A missing sequence is logged/marked pending rather than silently treated as a completed system rule.
+## Source and activation discipline
+STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No mechanical suit rotation. A rule is activated only where the source and settled project decisions provide enough exact information. Gaps remain explicit. In particular:
+- Family A's per-sequence NT ranges and support-raise levels are incomplete.
+- Family B's weak response matrix after takeout double is incomplete.
+- Family C's non-penalty responses after 1NT overcall are incomplete.
+- Family J requires explicit `artificialMeaning` and `shownSuits`.
+- MOTHAND direct overcall selection and full continuation engine remain separate follow-up work.
+- Zone/Law, generalized defensive trick counting and unspecified artificial 1NT defenses remain inactive.
 
-## Verification status
-GitHub Actions has not reported a run for this branch's new commits. The new tests are committed but must not be described as passing until a Node 20+ `npm test` run is observed. Existing candidate-only competitive evaluators remain separate and unchanged.
+## Verification
+A Node 22 GitHub Actions workflow runs `npm test` on branch pushes and pull requests. The tests are committed; do not treat them as passing until the workflow reports success.
