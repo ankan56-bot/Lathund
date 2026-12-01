@@ -1,2 +1,2 @@
-import{naturalSuit,pass}from"./shared.js";
-export function familyN({state,m}){const c=naturalSuit(state,m,{minLength:6,minHp:15,ruleId:"S_N_PREEMPT_COMPETITIVE_NEW_SUIT"});if(c)return c;return pass("S_N_HIGH_COMPETITION_SLAM_DISABLED_BY_DEFAULT");}
+import{SUITS}from"../../../core/hand.js";import{naturalSuit,pass}from"./shared.js";
+export function familyN({state,m}){const alreadyBid=new Set(state.calls.filter(c=>c.type==="BID").map(c=>c.strain));const c=naturalSuit(state,m,{minLength:6,minHp:15,suits:SUITS.filter(s=>!alreadyBid.has(s)),ruleId:"S_N_PREEMPT_COMPETITIVE_NEW_SUIT"});if(c)return c;return pass("S_N_HIGH_COMPETITION_SLAM_DISABLED_BY_DEFAULT");}
