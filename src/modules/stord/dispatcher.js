@@ -3,7 +3,7 @@ const firstOppAction=s=>{const i=s.calls.findIndex((c,j)=>j>0&&side(s.callSeats[
 export function selectStordFamily({state,previousForceStatus="PASSBAR",interference={},competitionState="FREE_BID",handTypeEstablished=false,fitConfirmed=false}){
  const opening=state.firstContract,first=firstOppAction(state);if(!first)return"F";
  if(interference.artificialMeaning||interference.sourceStatus==="UNKNOWN")return"J";
- if(previousForceStatus==="UTGANGSKRAV"||state.lastContract?.level>=4&&competitionState==="GAME_OR_SLAM_AUCTION")return"G";
+ const ownGame=state.calls.some((c,i)=>c.type==="BID"&&side(state.callSeats[i])===side(state.firstContractSeat)&&c.level>=4);\n if(previousForceStatus==="UTGANGSKRAV"||ownGame)return"G";
  if(previousForceStatus==="INVIT")return"L";
  if(state.calls.some((c,i)=>(i>first.index)&&(c.type==="DOUBLE"||c.type==="REDOUBLE")))return"M";
  const ourResponseIndex=state.calls.findIndex((c,i)=>i>first.index&&side(state.callSeats[i])===side(state.firstContractSeat)&&c.type!=="PASS");
