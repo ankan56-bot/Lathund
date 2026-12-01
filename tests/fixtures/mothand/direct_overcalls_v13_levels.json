@@ -103,7 +103,7 @@
       },
       "expected": {
         "ruleId": "COMP_JUMP_OVERCALL",
-        "status": "candidate",
+        "status": "manual_review",
         "level": 4,
         "jump": true,
         "hp": 6,
