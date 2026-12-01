@@ -29,8 +29,8 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 - OSTÖRD 1NT: first response, Stayman, transfers, mandatory transfer acceptance, superaccepts, selected invites and continuation branches. 4NT follows the settled ace/key-card meaning, with only the exact 1NT–4NT 16-HP quantitative exception.
 - OSTÖRD 2NT: first response, Stayman and transfer branches.
 - OSTÖRD strong 2♣: positive/negative response, balanced opener rebids at 22–24 and 25–27 HP, unbalanced five-card rebid and selected responder branches after 3NT.
-- STÖRD: permanent activation and separate A–N evaluator modules. Opponent-action detection uses partnership sides, not seat inequality, so partner's own earlier response cannot be mistaken for an opponent overcall. The documented thresholds and special branches are encoded where the source gives exact criteria. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
-- MOTHAND: opponent opening routes to a separate module. The exact direct-overcall candidate evaluator is connected; other source contexts remain catalogued but not activated.
+- STÖRD: permanent activation and separate A–N evaluator modules. Opponent-action detection uses partnership sides, not seat inequality, so partner's own earlier response cannot be mistaken for an opponent overcall. Family D uses the same partnership-aware helper. Family L explicitly refuses to use 4NT as a natural game bid. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
+- MOTHAND: opponent opening routes to a separate module. Exact direct-overcall, partner-response, takeout-double, balancing, two-suited cue, weak-2♥ defense and selected 1NT-interference candidate catalogs are routed by literal auction context. These remain candidate/manual-review results, not automatic bid selection.
 - Simulation: deterministic seeded 52-card deal generation, 200-deal structural test and existing randomized candidate-evaluator stress tests.
 
 ## Known explicit coverage gaps
@@ -38,7 +38,7 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 - STÖRD family B weak response matrix after takeout double is incomplete.
 - STÖRD family C non-penalty responses after 1NT overcall are incomplete.
 - STÖRD families I/K preserve state conservatively; they do not invent unconfirmed natural continuations.
-- STÖRD family J requires explicit `artificialMeaning` and `shownSuits`.
+- STÖRD family J requires explicit `artificialMeaning` and `shownSuits`; if either is missing, it passes for manual review and does not invent a natural fallback.
 - MOTHAND exact-sequence candidate evaluators are now routed for partner responses after 1♦–1♥, partner responses after 1♠–2♦, the overcaller rebid after 1♦–1♥–Pass–1♠–Pass, advancer after 1♦–X–Pass, doubler's partner after 1♦–X–1♥, doubler rebid after 1♦–X–Pass–1♥–Pass, cue-bid continuation after 1♦–X–Pass–2♦–Pass, balancing after 1♥–Pass–Pass, the 1♥–2♥ two-suited cue example, and manual-only partner-response catalogs after 1NT–2♣, 1NT–2♥ and the 1♠–2NT two-suited overcall, plus the exact weak 2♥ defense table. Direct one-level overcall candidates are now explicitly restricted to one-level openings, preventing them from leaking into weak-two auctions. These return candidate/manual-review lists, not automatic selected calls. Every candidate is filtered through auction legality; illegal source-table candidates are returned separately as rejected. Other source catalogues remain inactive.
 - Strong 2♣ positive response followed by 2NT rebid has a continuation gap; the 2H negative response 2NT 0–2 HP pass is implemented.
 - 2NT after a disturbed weak two is a separate sequence-specific 2NT action, never labelled Stenberg. 2NT and 1NT continuation branches not explicitly represented in the source remain pending.
@@ -51,4 +51,4 @@ The dispatcher respects the source order: exact sequence rule; previous force st
 STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No mechanical suit rotation. A rule is activated only where the source and settled project decisions provide enough exact information. Gaps remain explicit.
 
 ## Verification
-Latest Node 20 GitHub Actions run: 228 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
+Latest verified Node 20 GitHub Actions run before the newest family-J guard and tests: 259 tests passed, 0 failed. The suite includes the existing 13,000-evaluation randomized candidate stress test and the 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
