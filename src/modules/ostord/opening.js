@@ -23,8 +23,8 @@ function preempt(m){
  const candidates=SUITS.filter(s=>m.lengths[s]>=6).sort((a,b)=>m.lengths[b]-m.lengths[a]||ORDER[b]-ORDER[a]);
  for(const s of candidates){const n=m.lengths[s],honors=honorCount(m.suits[s]);
   if(n===6&&s!=="C"&&honors>=2&&!["H","S"].some(major=>major!==s&&m.lengths[major]>=4))return{type:"BID",level:2,strain:s,ruleId:"O14_PREEMPT_WEAK_TWO"};
-  if(n===7&&honors>=2)return{type:"BID",level:3,strain:s,ruleId:"O14_PREEMPT_SEVEN_CARD"};
   if(n>=8||(n===7&&SUITS.some(t=>t!==s&&m.lengths[t]>=4)))return{type:"BID",level:4,strain:s,ruleId:"O14_PREEMPT_EIGHT_OR_7_4"};
+  if(n===7&&honors>=2)return{type:"BID",level:3,strain:s,ruleId:"O14_PREEMPT_SEVEN_CARD"};
  }
  return null;
 }
