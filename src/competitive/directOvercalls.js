@@ -54,9 +54,16 @@ export function evaluateDirectOvercalls({ openingSuit, hand, stoppers = {} }) {
       if (level <= baseLevel) continue;
       const requiredLength = level === 2 ? 6 : level === 3 ? 7 : 8;
       if (m.lengths[suit] >= requiredLength && m.hp >= 6 && m.hp <= 10) {
-        actions.push(candidate(bid(level,suit), "candidate", "COMP_JUMP_OVERCALL",
-          `Jump overcall source range: 6–10 HP and ${requiredLength}+ cards at level ${level}.`,
-          { hp: m.hp, suitLength: m.lengths[suit], level, jump: true }));
+        const overlapsNatural = baseLevel === 1 && level === 2 && m.hp === 10 && m.lengths[suit] >= 5;
+        const overlapsLowerJump = level >= 3;
+        const status = overlapsNatural || overlapsLowerJump ? "manual_review" : "candidate";
+        const reason = overlapsNatural
+          ? "Jump overcall overlaps the natural one-level overcall at exactly 10 HP; source priority is unresolved."
+          : overlapsLowerJump
+            ? "This jump level overlaps a lower legal jump level for the same hand; source level-selection priority is unresolved."
+            : `Jump overcall source range: 6–10 HP and ${requiredLength}+ cards at level ${level}.`;
+        actions.push(candidate(bid(level,suit), status, "COMP_JUMP_OVERCALL", reason,
+          { hp: m.hp, suitLength: m.lengths[suit], level, jump: true, overlap: overlapsNatural ? "NATURAL_1LEVEL" : overlapsLowerJump ? "LOWER_JUMP_LEVEL" : null }));
       }
     }
   }
