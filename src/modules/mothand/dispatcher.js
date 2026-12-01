@@ -1,2 +1,23 @@
+import{callText}from"../../core/bids.js";
 import{evaluateMothandDirectOvercalls}from"./directOvercalls.js";
-export function evaluateMothand({state,hand,stoppers={}}){const opening=state.firstContract;if(!opening)return{status:"NO_OPENER",candidates:[]};const openingIndex=state.calls.findIndex(c=>c.type==="BID");if(["C","D","H","S"].includes(opening.strain)&&state.calls.slice(openingIndex+1).length===0)return{status:"CANDIDATES_ONLY",...evaluateMothandDirectOvercalls({openingSuit:opening.strain,hand,stoppers})};return{status:"SEQUENCE_PENDING",sequence:state.calls.map(c=>c.type==="BID"?c.level+c.strain:c.type).join("-"),candidates:[]};}
+import{evaluateResponseToDirectOvercall}from"../../competitive/responsesAfterOvercall.js";
+import{evaluateOpenerRebidAfterNewSuit}from"../../competitive/openerRebidAfterOvercall.js";
+import{evaluateAdvancerAfterTakeoutDouble}from"../../competitive/advancerAfterTakeoutDouble.js";
+import{evaluateOpenerPartnerAfterTakeoutDouble}from"../../competitive/openerPartnerAfterTakeoutDouble.js";
+import{evaluateDoublerRebidAfterWeakResponse}from"../../competitive/doublerRebidAfterWeakResponse.js";
+import{evaluateDoublerAfterAdvancerCueBid}from"../../competitive/doublerAfterAdvancerCueBid.js";
+import{evaluateBalancingAfterOneHeart}from"../../competitive/balancingAfterOneHeart.js";
+import{evaluatePartnerAfterTwoSuitCueOverOneHeart}from"../../competitive/partnerAfterTwoSuitCueOverOneHeart.js";
+const textCalls=state=>state.calls.map(callText);
+const sequence=(state)=>textCalls(state).join("–");
+export function evaluateMothand({state,hand,stoppers={},stp=null}){const opening=state.firstContract;if(!opening)return{status:"NO_OPENER",candidates:[]};const openingIndex=state.calls.findIndex(c=>c.type==="BID"),calls=state.calls.slice(openingIndex),a=textCalls(state);
+if(["C","D","H","S"].includes(opening.strain)&&calls.length===1)return{status:"CANDIDATES_ONLY",...evaluateMothandDirectOvercalls({openingSuit:opening.strain,hand,stoppers})};
+if(a.join("|")==="1♦|1♥|Pass")return{status:"CANDIDATES_ONLY",...evaluateResponseToDirectOvercall({openingSuit:"D",overcallSuit:"H",hand,stp,stoppers})};
+if(a.join("|")==="1♦|1♥|Pass|1♠|Pass")return{status:"CANDIDATES_ONLY",...evaluateOpenerRebidAfterNewSuit({hand,stp,stoppers})};
+if(a.join("|")==="1♦|X|Pass")return{status:"CANDIDATES_ONLY",...evaluateAdvancerAfterTakeoutDouble({openingSuit:"D",hand,stp,stoppers})};
+if(a.join("|")==="1♦|X|1♥")return{status:"CANDIDATES_ONLY",...evaluateOpenerPartnerAfterTakeoutDouble({auction:a,hand,stp,stoppers})};
+if(a.join("|")==="1♦|X|Pass|1♥|Pass")return{status:"CANDIDATES_ONLY",...evaluateDoublerRebidAfterWeakResponse({openingSuit:"D",responseSuit:"H",hand,stp,stoppers})};
+if(a.join("|")==="1♦|X|Pass|2♦|Pass")return{status:"CANDIDATES_ONLY",...evaluateDoublerAfterAdvancerCueBid({openingSuit:"D",advancerBid:"2♦",hand,stoppers})};
+if(a.join("|")==="1♥|Pass|Pass")return{status:"CANDIDATES_ONLY",...evaluateBalancingAfterOneHeart({auction:a,hand,stoppers})};
+if(a.join("|")==="1♥|2♥|Pass")return{status:"CANDIDATES_ONLY",...evaluatePartnerAfterTwoSuitCueOverOneHeart({auction:a,hand,stp})};
+return{status:"SEQUENCE_PENDING",sequence:sequence(state),candidates:[],message:"Exact sequence not activated; source catalog remains manual."};}
