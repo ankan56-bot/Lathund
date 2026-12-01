@@ -2,7 +2,7 @@ import{handMetrics}from"../core/hand.js";import{callText}from"../core/bids.js";i
 export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=null,stp=null,stoppers={},previousForceStatus="PASSBAR",interference={},competitionState="FREE_BID",opponentRanges=[],totalMin=null,totalMax=null,fitConfirmed=false,trumpStrain=null,invitationTarget=25,doubleType=null,redoubleType=null,sequenceAllowsDouble=false,sequenceAllowsRedouble=false,ourSideReachedGame=false,slamToolAvailable=false,controlInInterference=false,handTypeEstablished=false,partnerMinLength=null}){
  const state=auctionState(auction,dealer),actor=seat||state.nextSeat;if(actor!==state.nextSeat)throw Error("It is "+state.nextSeat+"'s turn");
  const metrics=handMetrics(hand),module=activeModule(state,actor);
- if(module==="MOTHAND"){const mothand=evaluateMothand({state,hand,stoppers});return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",mothand,handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; MOTHAND returns source-tagged candidates or an explicit pending sequence."};}
+ if(module==="MOTHAND"){const mothand=evaluateMothand({state,hand,stoppers,stp});return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",mothand,handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; MOTHAND returns source-tagged candidates or an explicit pending sequence."};}
  let goalRange=null;
  const ownStrength=fitConfirmed?stp:metrics.hp,unit=fitConfirmed?"STP":"HP";
  if(totalMin==null&&totalMax==null&&Number.isFinite(ownStrength)&&partnerRange&&Number.isFinite(partnerRange.min)&&Number.isFinite(partnerRange.max)){
