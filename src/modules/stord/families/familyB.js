@@ -1,2 +1,2 @@
 import{pass}from"./shared.js";
-export function familyB({state,m}){const wasDoubled=state.calls.some(c=>c.type==="DOUBLE");if(wasDoubled&&m.hp>=10)return{type:"REDOUBLE",ruleId:"S_B_RED0UBLE_10_PLUS",doubleType:"PENALTY_INTEREST"};return pass("S_B_WEAK_RESPONSE_MATRIX_NOT_FULLY_DEFINED");}
+export function familyB({state,m}){const wasDoubled=state.calls.some(c=>c.type==="DOUBLE");if(wasDoubled&&m.hp>=10)return{type:"REDOUBLE",ruleId:"S_B_REDOUBLE_10_PLUS",doubleType:"PENALTY_INTEREST"};return pass("S_B_WEAK_RESPONSE_MATRIX_NOT_FULLY_DEFINED");}
