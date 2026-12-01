@@ -8,3 +8,4 @@ test("10 and T aliases trigger duplicate-card validation",()=>assert.throws(()=>
 test("three passes activate fourth-hand 11-point opening threshold",()=>{const x=h(["A","K","Q","3","2"],["J","4","6"],["J","8","9"],["2","3"]);const r=chooseBid({hand:x,auction:["Pass","Pass","Pass"],dealer:"N",seat:"W"});assert.equal(r.call,"1♣");});
 test("four-four-four-one tie-break opens the lowest suit",()=>{const x=h(["A","K","Q","2"],["Q","4","3","2"],["J","8","7","6"],["4"]);const r=chooseBid({hand:x});assert.equal(r.call,"1♣");});
 test("six-card weak two requires no unbid four-card major",()=>{const x=h([],["4","6","7"],["A","K","9","8","7","6"],["2","3","4","5"]);const r=chooseBid({hand:x});assert.notEqual(r.ruleId,"O14_PREEMPT_WEAK_TWO");});
+test("seven-four preempt takes the four level before generic seven-card rule",()=>{const x=h(["6","7"],["2","3","4","5"],["A","K","9","8","7","6","5"],[]);const r=chooseBid({hand:x});assert.equal(r.call,"4♥");});
