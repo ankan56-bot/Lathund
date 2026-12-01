@@ -1,0 +1,3 @@
+import test from"node:test";import assert from"node:assert/strict";import{generateDeals}from"../../src/simulation/deals.js";import{handMetrics}from"../../src/core/hand.js";
+test("seeded deals are reproducible and contain 52 unique cards",()=>{const a=generateDeals(10,42),b=generateDeals(10,42);assert.deepEqual(a,b);for(const d of a){const all=[];for(const seat of["N","E","S","W"]){const m=handMetrics(d[seat]);assert.equal(m.totalCards,13);for(const s of["C","D","H","S"])all.push(...d[seat][s].map(r=>s+r));}assert.equal(new Set(all).size,52);}});
+test("200 seeded deals always produce valid 13-card hands",()=>{for(const d of generateDeals(200,20261201))for(const seat of["N","E","S","W"])assert.equal(handMetrics(d[seat]).totalCards,13);});
