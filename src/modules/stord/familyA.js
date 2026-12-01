@@ -1,7 +1,7 @@
-import{SUITS,ORDER}from"../../core/hand.js";import{lowestLegalBid}from"../../core/bids.js";
+import{SUITS,ORDER}from"../../core/hand.js";import{lowestLegalBid}from"../../core/bids.js";import{side}from"../../core/auction.js";
 /* Family A: natural suit overcall. Only source-defined thresholds are activated. */
 export function familyA({state,m}){const opening=state.firstContract;
- const over=state.calls.map((c,i)=>({c,seat:state.callSeats[i]})).find(x=>x.c.type==="BID"&&x.seat!==state.firstContractSeat&&x.c.strain!=="NT");
+ const over=state.calls.map((c,i)=>({c,seat:state.callSeats[i]})).find(x=>x.c.type==="BID"&&side(x.seat)!==side(state.firstContractSeat)&&x.c.strain!=="NT");
  if(!over)return{type:"PASS",ruleId:"S_A_NO_NATURAL_OVERCall"};
  const opp=over.c,exact=opening.strain==="H"&&opening.level===1&&opp.strain==="S"&&opp.level===1,candidates=[];
  if(exact){for(const s of["C","D"]){const b=lowestLegalBid(s,state),n=m.lengths[s];if(b?.level===2&&((n>=6&&m.hp>=10)||(n>=4&&m.hp>=11)))candidates.push({...b,ruleId:"S_A_1H_1S_NATURAL_MINOR"});}
