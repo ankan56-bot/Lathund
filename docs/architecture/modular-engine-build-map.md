@@ -29,7 +29,7 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 - OSTÖRD 1NT: first response, Stayman, transfers, mandatory transfer acceptance, superaccepts, selected invites and continuation branches. 4NT follows the settled ace/key-card meaning, with only the exact 1NT–4NT 16-HP quantitative exception.
 - OSTÖRD 2NT: first response, Stayman and transfer branches.
 - OSTÖRD strong 2♣: positive/negative response, balanced opener rebids at 22–24 and 25–27 HP, unbalanced five-card rebid and selected responder branches after 3NT.
-- STÖRD: permanent activation and separate A–N evaluator modules. The documented thresholds and special branches are encoded where the source gives exact criteria. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
+- STÖRD: permanent activation and separate A–N evaluator modules. Opponent-action detection uses partnership sides, not seat inequality, so partner's own earlier response cannot be mistaken for an opponent overcall. The documented thresholds and special branches are encoded where the source gives exact criteria. Unknown NT ranges, unsupported cue meanings, undefined double types and unconfirmed support raises are not guessed.
 - MOTHAND: opponent opening routes to a separate module. The exact direct-overcall candidate evaluator is connected; other source contexts remain catalogued but not activated.
 - Simulation: deterministic seeded 52-card deal generation, 200-deal structural test and existing randomized candidate-evaluator stress tests.
 
