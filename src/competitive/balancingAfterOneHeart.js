@@ -12,10 +12,10 @@ export function evaluateBalancingAfterOneHeart({auction,hand,stoppers={}}){
  if(m.balanced&&m.hp>=12&&m.hp<=14) actions.push(candidate("1NT","candidate","COMP_BAL_1NT","Source: balanced, 12–14 HP.",{hp:m.hp,shape:m.lengths}));
  for(const suit of ["C","D"]){
   if(m.lengths[suit]>=6&&m.hp>=8&&m.hp<=14) actions.push(candidate(suit==="C"?"2♣":"2♦","candidate","COMP_BAL_2LEVEL_MINOR","Source: 6+ minor, 8–14 HP.",{hp:m.hp,length:m.lengths[suit]}));
-  if(m.lengths[suit]>=7&&m.hp>=12&&m.hp<=14) actions.push(candidate(suit==="C"?"3♣":"3♦","candidate","COMP_BAL_3LEVEL_MINOR","Source: 7-card minor, 12–14 HP.",{hp:m.hp,length:m.lengths[suit]}));
+  if(m.lengths[suit]>=7&&m.hp>=12&&m.hp<=14) actions.push(candidate(suit==="C"?"3♣":"3♦","manual_review","COMP_BAL_3LEVEL_MINOR","Source: 7-card minor, 12–14 HP overlaps the 6+ minor 2-level band; level priority is not specified.",{hp:m.hp,length:m.lengths[suit]}));
  }
  if(m.lengths.S>=6&&m.hp>=12&&m.hp<=14) actions.push(candidate("2♠","candidate","COMP_BAL_2S","Source: 6 spades, 12–14 HP.",{hp:m.hp,spades:m.lengths.S}));
- if(m.lengths.S>=7&&m.hp>=12&&m.hp<=14) actions.push(candidate("3♠","candidate","COMP_BAL_3S","Source: 7 spades, 12–14 HP.",{hp:m.hp,spades:m.lengths.S}));
+ if(m.lengths.S>=7&&m.hp>=12&&m.hp<=14) actions.push(candidate("3♠","manual_review","COMP_BAL_3S","Source: 7 spades, 12–14 HP overlaps the 6+ spade 2-level band; level priority is not specified.",{hp:m.hp,spades:m.lengths.S}));
  if(m.balanced&&m.hp>=19&&m.hp<=21){
   if(stoppers.H===true) actions.push(candidate("2NT","candidate","COMP_BAL_2NT","Source: balanced, heart stopper, 19–21 HP.",{hp:m.hp,stopper:"H"}));
   else if(stoppers.H!==false) actions.push(candidate("2NT","manual_review","COMP_BAL_2NT","HP/shape fit; heart stopper not supplied.",{hp:m.hp,stopperRequired:"H"}));
