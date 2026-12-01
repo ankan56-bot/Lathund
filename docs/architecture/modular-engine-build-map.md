@@ -25,7 +25,7 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 ## Implemented code slices
 - CORE: 13-card validation, rank-ten alias normalization, HP and exact balanced-shape classification; auction state and legal-bid helpers; fit confirmation; side-suit EP and partnership trump-length STP; stopper patterns; partner min/max target calculation; four-hand opponent-range validation.
 - OSTÖRD opening: 1NT 15–17 balanced has priority over a five-card major; 2NT 20–21 balanced; strong 2♣; one-level suit opening; weak preempts; 4-4-4-1 tie-break; fourth hand opens from 11 HP after three passes.
-- OSTÖRD one-suit responses: 4+ support raises, direct Stenberg at 13+ STP only after a one-level suit opening, weak jumps, one-over-one, two-over-one and 1NT response.
+- OSTÖRD one-suit responses: 4+ support raises, direct Stenberg at 13+ STP only as the immediate response to a one-level suit opening, weak jumps, one-over-one, two-over-one and 1NT response.
 - OSTÖRD 1NT: first response, Stayman, transfers, mandatory transfer acceptance, superaccepts, selected invites and continuation branches. 4NT follows the settled ace/key-card meaning, with only the exact 1NT–4NT 16-HP quantitative exception.
 - OSTÖRD 2NT: first response, Stayman and transfer branches.
 - OSTÖRD strong 2♣: positive/negative response, balanced opener rebids at 22–24 and 25–27 HP, unbalanced five-card rebid and selected responder branches after 3NT.
@@ -41,7 +41,7 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 - STÖRD family J requires explicit `artificialMeaning` and `shownSuits`.
 - MOTHAND direct-overcall candidate generation is connected; responses after partner overcall, takeout-double continuations, balancing and preempt defense remain source catalogues/manual until exact executable rules are approved.
 - Strong 2♣ positive response followed by 2NT rebid has a continuation gap; the 2H negative response 2NT 0–2 HP pass is implemented.
-- 2NT and 1NT continuation branches not explicitly represented in the source remain pending.
+- 2NT after a disturbed weak two is a separate sequence-specific 2NT action, never labelled Stenberg. 2NT and 1NT continuation branches not explicitly represented in the source remain pending.
 - Zone/Law, generalized defensive trick counting and unspecified artificial 1NT defenses remain inactive.
 
 ## STÖRD selection order
@@ -51,4 +51,4 @@ The dispatcher respects the source order: exact sequence rule; previous force st
 STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No mechanical suit rotation. A rule is activated only where the source and settled project decisions provide enough exact information. Gaps remain explicit.
 
 ## Verification
-Latest Node 20 GitHub Actions run: 225 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
+Latest Node 20 GitHub Actions run: 228 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
