@@ -1,0 +1,7 @@
+import test from"node:test";import assert from"node:assert/strict";import{chooseBid}from"../../src/engine/engine.js";
+const h=(C,D,H,S)=>({C,D,H,S});
+test("1NT responder uses Stayman for 7-9 HP with exact 5-4 majors",()=>{const hand=h(["A","3","2"],["4"],["Q","9","8","7","6"],["J","8","7","6"]);const r=chooseBid({hand,auction:["1NT","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"2♣");assert.equal(r.ruleId,"O14_1NT_STAYMAN_5_4_7_9");});
+test("1NT responder transfers with five hearts and weak values",()=>{const hand=h(["2","3","4"],["5","6","7"],["8","9","T","J","2"],["3","4"]);const r=chooseBid({hand,auction:["1NT","Pass"],dealer:"N",seat:"S"});assert.equal(r.call,"2♦");});
+test("1NT opener superaccepts transfer with 16-17 HP and four-card support",()=>{const hand=h(["A","K","3"],["K","4","2"],["Q","J","8","7"],["K","4","3"]);const r=chooseBid({hand,auction:["1NT","Pass","2♦","Pass"],dealer:"N",seat:"N"});assert.equal(r.call,"3♥");});
+test("1NT opener answers Stayman with hearts before spades",()=>{const hand=h(["A","K","3"],["K","4","2"],["Q","J","8","7"],["K","4","3"]);const r=chooseBid({hand,auction:["1NT","Pass","2♣","Pass"],dealer:"N",seat:"N"});assert.equal(r.call,"2♥");});
+test("Stayman continuation with 4-card support and 8-9 STP invites in major",()=>{const hand=h(["A","3","2"],["K","4","2"],["Q","9","8","7"],["J","8","7"]);const r=chooseBid({hand,auction:["1NT","Pass","2♣","Pass","2♥","Pass"],dealer:"N",seat:"S",stp:9});assert.equal(r.call,"3♥");});
