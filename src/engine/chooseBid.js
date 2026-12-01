@@ -1,2 +1,13 @@
-import{handMetrics}from"../core/hand.js";import{callText}from"../core/bids.js";import{auctionState,activeModule}from"../core/auction.js";import{chooseOpening}from"../modules/ostord/opening.js";import{familyA}from"../modules/stord/familyA.js";
-export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=null,stp=null,stoppers={}}){const state=auctionState(auction,dealer),actor=seat||state.nextSeat;if(actor!==state.nextSeat)throw Error("It is "+state.nextSeat+"'s turn");const metrics=handMetrics(hand),module=activeModule(state,actor);if(module==="MOTHAND")throw Error("MOTHAND is separate and not yet implemented");const chosen=module==="STORD"?familyA({state,m:metrics}):!state.firstContract?chooseOpening(metrics):{type:"PASS",ruleId:"O14_SEQUENCE_PENDING"};return{module,seat:actor,call:callText(chosen),ruleId:chosen.ruleId,doubleType:chosen.doubleType||null,handMetrics:metrics,auction:[...auction],partnerRange,stp,explanation:"Modular vertical slice; incomplete sequence families are explicitly marked pending."};}
+import{handMetrics}from"../core/hand.js";import{callText}from"../core/bids.js";import{auctionState,activeModule}from"../core/auction.js";import{chooseOpening}from"../modules/ostord/opening.js";import{selectStordFamily,evaluateStordFamily}from"../modules/stord/dispatcher.js";
+export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=null,stp=null,stoppers={},previousForceStatus="PASSBAR",interference={},competitionState="FREE_BID",opponentRanges=[],totalMin=null,totalMax=null,fitConfirmed=false,trumpStrain=null,invitationTarget=25,doubleType=null,redoubleType=null,sequenceAllowsDouble=false,sequenceAllowsRedouble=false,ourSideReachedGame=false,slamToolAvailable=false,controlInInterference=false}){
+ const state=auctionState(auction,dealer),actor=seat||state.nextSeat;if(actor!==state.nextSeat)throw Error("It is "+state.nextSeat+"'s turn");
+ const metrics=handMetrics(hand),module=activeModule(state,actor);
+ if(module==="MOTHAND")return{module,seat:actor,call:"MOTHAND",ruleId:"ROUTE_MOTHAND",handMetrics:metrics,auction:[...auction],explanation:"Opponent opened; separate MOTHAND module required."};
+ let chosen,family=null;
+ if(module==="STORD"){
+  family=selectStordFamily({state,previousForceStatus,interference,competitionState});
+  chosen=evaluateStordFamily(family,{state,metrics,m:metrics,hand,stp,stoppers,previousForceStatus,interference,competitionState,opponentRanges,totalMin,totalMax,fitConfirmed,trumpStrain,target:invitationTarget,doubleType,redoubleType,sequenceAllowsDouble,sequenceAllowsRedouble,ourSideReachedGame,slamToolAvailable,controlInInterference});
+ }else if(!state.firstContract)chosen=chooseOpening(metrics);
+ else chosen={type:"PASS",ruleId:"O14_SEQUENCE_PENDING"};
+ return{module,family,seat:actor,call:callText(chosen),ruleId:chosen.ruleId,doubleType:chosen.doubleType||null,passType:chosen.passType||"NATURAL",handMetrics:metrics,auction:[...auction],partnerRange,stp,previousForceStatus,explanation:"A-N dispatcher with family-local evaluators; unsupported details use explicit conservative rules, not invented conventions."};
+}
