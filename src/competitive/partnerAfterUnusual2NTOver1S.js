@@ -4,7 +4,7 @@ const candidate=(action,ruleId,reason,details={})=>({action,status:"manual_revie
 export function evaluatePartnerAfterUnusual2NTOver1S({auction,hand,stp=null,stoppers={}}){
  const exact=["1♠","2NT","Pass"];if(!Array.isArray(auction)||auction.length!==3||auction.some((x,i)=>x!==exact[i]))return{status:"unsupported_sequence",candidates:[]};
  const m=handMetrics(hand),actions=[];
- if(m.hp<=10)for(const s of["C","D"])actions.push(candidate(s==="C"?"3♣":"3♦","COMP_1S_2NT_PREFERENCE","Source: preference to one of partner's two suits, 0–10; exact preference selection is not specified.",{suit:s,hp:m.hp,sourceRange:"0–10"}));
+ for(const s of["C","D"])actions.push(candidate(s==="C"?"3♣":"3♦","COMP_1S_2NT_PREFERENCE","Source: preference to one of partner's two suits, 0–10; source does not identify whether the metric is HP or STP or how the two suits are selected.",{suit:s,hp:m.hp,stp,requiredMetric:"0–10; HP/STP unresolved"}));
  if(m.lengths.H>=6&&m.hp>=10)actions.push(candidate("3♥","COMP_1S_2NT_3H","Source: 6+ hearts and 10+ HP.",{hearts:m.lengths.H,hp:m.hp}));
  if(m.lengths.C>=3&&stp!==null&&stp>=9&&stp<=11)actions.push(candidate("4♣","COMP_1S_2NT_4C_SUPPORT","Source: 3+ support and 9–11 STP.",{clubs:m.lengths.C,stp}));
  else if(m.lengths.C>=3&&stp===null)actions.push(candidate("4♣","COMP_1S_2NT_4C_SUPPORT","3+ club support; STP required to verify source band 9–11.",{clubs:m.lengths.C,requiredStp:"9–11"}));
