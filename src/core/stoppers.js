@@ -1,0 +1,2 @@
+export function hasStopper(cards){if(!Array.isArray(cards))return"UNKNOWN";const c=cards.map(x=>String(x).toUpperCase()==="10"?"T":String(x).toUpperCase());if(c.includes("A"))return true;if(c.includes("K")&&c.length>=2)return true;if(c.includes("Q")&&c.length>=3)return true;if(c.includes("J")&&c.length>=5)return true;return false;}
+export function stopperMap(hand,suits=["C","D","H","S"]){return Object.fromEntries(suits.map(s=>[s,hasStopper(hand?.[s])]));}
