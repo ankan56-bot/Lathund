@@ -1,6 +1,6 @@
 import{side}from"../../../core/auction.js";import{firstResponse1NT}from"./response.js";import{openerAcceptTransfer,responderAfterTransfer,responderAfterSuperaccept,openerAfterTransferInvite}from"./transfer.js";import{openerStaymanResponse,responderStaymanContinuation}from"./stayman.js";
 export function evaluateOneNT({state,m,stp=null,stoppers={},partnerMinLength=null,partnerRange=null}){
- const openerSide=side(state.firstContractSeat),actorIsOpener=side(state.nextSeat)===openerSide;
+ const actorIsOpener=state.nextSeat===state.firstContractSeat;
  const openingIndex=state.calls.findIndex(c=>c.type==="BID"),bids=state.calls.slice(openingIndex+1).filter(c=>c.type!=="PASS");
  const [b1,b2,b3]=bids;
  if(bids.length===0&&!actorIsOpener)return firstResponse1NT({m,stp});
