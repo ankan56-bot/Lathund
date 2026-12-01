@@ -7,7 +7,7 @@ export function chooseBid({hand,auction=[],dealer="N",seat=null,partnerRange=nul
  if(module==="STORD"){
   family=selectStordFamily({state,previousForceStatus,interference,competitionState});
   chosen=evaluateStordFamily(family,{state,metrics,m:metrics,hand,stp,stoppers,previousForceStatus,interference,competitionState,opponentRanges,totalMin,totalMax,fitConfirmed,trumpStrain,target:invitationTarget,doubleType,redoubleType,sequenceAllowsDouble,sequenceAllowsRedouble,ourSideReachedGame,slamToolAvailable,controlInInterference});
- }else if(!state.firstContract)chosen=chooseOpening(metrics);
+ }else if(!state.firstContract)chosen=chooseOpening(metrics,{fourthHand:state.fourthHandOpening});
  else chosen={type:"PASS",ruleId:"O14_SEQUENCE_PENDING"};
  return{module,family,seat:actor,call:callText(chosen),ruleId:chosen.ruleId,doubleType:chosen.doubleType||null,passType:chosen.passType||"NATURAL",handMetrics:metrics,auction:[...auction],partnerRange,stp,previousForceStatus,explanation:"A-N dispatcher with family-local evaluators; unsupported details use explicit conservative rules, not invented conventions."};
 }
