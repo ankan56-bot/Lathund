@@ -29,8 +29,8 @@ export function familyH({state,m,stoppers={}}){
    if(b.level===3&&n>=5&&m.hp>=10)return{...b,ruleId:"S_H_FORCING_THREE_LEVEL_SUIT"};
    if(b.level===4&&["H","S"].includes(s)&&n>=6)return{...b,ruleId:"S_H_FOUR_LEVEL_MAJOR"};
   }
-  const lebensohl=lowestLegalBid("NT",state);if(lebensohl?.level===2)return{...lebensohl,ruleId:"S_H_LEBENSOHL_2NT"};
   const gameNt=lowestLegalBid("NT",state);if(gameNt?.level===3&&m.hp>=10&&m.hp<=15&&stoppers[opp.strain]===true)return{...gameNt,ruleId:"S_H_DIRECT_3NT_WITH_HOLD"};
+  const lebensohl=lowestLegalBid("NT",state);if(lebensohl?.level===2)return{...lebensohl,ruleId:"S_H_LEBENSOHL_2NT"};
  }
  return pass("S_H_CONSERVATIVE_PASS");
 }
