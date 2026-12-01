@@ -9,3 +9,8 @@ export function handMetrics(hand){
  const shape=Object.values(lengths).sort((a,b)=>b-a).join("-");
  return{lengths,hp,shape,balanced:rules.core.balanced_shapes.includes(shape),totalCards:13};
 }
+export function hasFiveFiveInLowestUnbid(hand,openedSuit){
+ const m=handMetrics(hand),unbid=SUITS.filter(s=>s!==openedSuit);
+ const lowest=unbid.slice(0,2);
+ return lowest.every(s=>m.lengths[s]>=5)?lowest:null;
+}
