@@ -1,0 +1,5 @@
+import{ORDER,SYMBOL}from"./hand.js";
+export function parseCall(raw){if(["Pass","PASS","P"].includes(raw))return{type:"PASS"};if(["X","D"].includes(raw))return{type:"DOUBLE"};if(["XX","RD"].includes(raw))return{type:"REDOUBLE"};const m=String(raw).match(/^([1-7])(C|D|H|S|NT|♣|♦|♥|♠)$/i);if(!m)throw Error("Invalid call "+raw);return{type:"BID",level:+m[1],strain:({"♣":"C","♦":"D","♥":"H","♠":"S"})[m[2]]||m[2].toUpperCase()};}
+export const bidValue=c=>c.level*5+ORDER[c.strain];
+export const callText=c=>c.type==="PASS"?"Pass":c.type==="DOUBLE"?"X":c.type==="REDOUBLE"?"XX":c.level+(c.strain==="NT"?"NT":SYMBOL[c.strain]);
+export function lowestLegalBid(strain,state){for(let level=1;level<=7;level++){const c={type:"BID",level,strain};if(!state.lastContract||bidValue(c)>bidValue(state.lastContract))return c;}return null;}
