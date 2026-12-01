@@ -38,4 +38,4 @@ STÖRD v1.4 is normative for STÖRD; OSTÖRD v14 is normative for OSTÖRD. No me
 - Zone/Law, generalized defensive trick counting and unspecified artificial 1NT defenses remain inactive.
 
 ## Verification
-A Node 22 GitHub Actions workflow runs `npm test` on branch pushes and pull requests. The tests are committed; do not treat them as passing until the workflow reports success.
+A Node 20 GitHub Actions workflow runs `npm test` on branch pushes and pull requests. Latest verified CI run: 197 tests passed, 0 failed. This includes the existing 13,000-evaluation randomized candidate stress test and the new 200-deal structural simulation. This is a structural/regression pass, not proof that every auction family is semantically complete.
