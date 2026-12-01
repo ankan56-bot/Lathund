@@ -1,0 +1,1 @@
+export function firstResponseStrong2C({m}){const hasAce=["C","D","H","S"].some(s=>m.suits[s].includes("A"));if(m.hp>=5||(m.hp===4&&hasAce))return{type:"BID",level:2,strain:"D",ruleId:"O14_STRONG2C_POSITIVE_2D"};return{type:"BID",level:2,strain:"H",ruleId:"O14_STRONG2C_NEGATIVE_2H"};}
