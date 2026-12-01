@@ -1,0 +1,3 @@
+import{naturalSuit,pass}from"./shared.js";
+export function familyJ({state,m,interference={}}){if(!interference.artificialMeaning||!Array.isArray(interference.shownSuits))return naturalSuit(state,m,{minLength:6,minHp:0,ruleId:"S_J_UNKNOWN_CONVENTION_NATURAL_FALLBACK"})||pass("S_J_UNKNOWN_CONVENTION_PASS");
+const shown=new Set(interference.shownSuits);const c=naturalSuit(state,m,{minLength:6,minHp:0,suits:["C","D","H","S"].filter(s=>!shown.has(s)),ruleId:"S_J_ARTIFICIAL_SHOWN_SUIT_AWARE"});return c||pass("S_J_ARTIFICIAL_CONSERVATIVE_PASS");}
