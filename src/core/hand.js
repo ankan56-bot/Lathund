@@ -1,4 +1,4 @@
-import rules from "../../rules/active/system-v1.json" with { type: "json" };
+import rules from "../../rules/active/system-v1.json" assert { type: "json" };
 export const SUITS=["C","D","H","S"], SYMBOL={C:"♣",D:"♦",H:"♥",S:"♠"}, ORDER={C:1,D:2,H:3,S:4,NT:5};
 export function handMetrics(hand){
  if(!hand||typeof hand!=="object")throw Error("hand must contain C,D,H,S arrays");
