@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nordisk Standard — motorprov</title>
+<style>
+:root{color-scheme:light dark;--felt:#0b382d;--gold:#c7a85a;--panel:Canvas;--ink:CanvasText;--line:color-mix(in srgb,CanvasText 18%,transparent)}
+*{box-sizing:border-box}body{margin:0;background:color-mix(in srgb,Canvas 92%,#527568);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+header{padding:14px 18px;background:var(--felt);color:#f7f1df;border-bottom:3px solid var(--gold)}header h1{font-size:1.2rem;margin:0}header p{margin:4px 0 0;font-size:.9rem;opacity:.85}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}h2{font-size:1rem;margin:0 0 12px}.felt{background:radial-gradient(ellipse at center,#17604b,var(--felt));color:#fff8e6;border:3px solid var(--gold);border-radius:22px;padding:16px;text-align:center}.seats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center}.seat{padding:10px 6px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff30}.north{grid-column:2}.west{grid-column:1;grid-row:2}.east{grid-column:3;grid-row:2}.south{grid-column:2;grid-row:3}.hand{font-family:Georgia,serif;font-size:1.05rem;overflow-wrap:anywhere}
+label{display:block;font-size:.9rem;margin:10px 0 4px}input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:Canvas;color:CanvasText;font:inherit}textarea{min-height:90px;resize:vertical}button{padding:11px 16px;border:0;border-radius:10px;background:var(--felt);color:#fff8e6;font:600 1rem system-ui;cursor:pointer;margin-top:12px}button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.result{margin-top:12px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 15%,transparent);white-space:pre-wrap}.muted{opacity:.75;font-size:.9rem}.badge{display:inline-block;border:1px solid var(--gold);border-radius:20px;padding:3px 9px;font-size:.78rem;margin-bottom:8px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}.felt{padding:10px}.hand{font-size:.95rem}}
+</style></head>
+<body><header><h1>Nordisk Standard · motorprov</h1><p>Parallellt testgränssnitt — gamla tränaren och dess budmotor lämnas orörda.</p></header>
+<main><section class="panel"><h2>Giv och budläge</h2><p class="muted">Ange den hand som ska bjuda. Varje färg ska innehålla exakt 13 kort totalt. Ess = A, kung = K, dam = Q, knekt = J, tia = T.</p>
+<label for="hand">Hand (C/D/H/S, kommaseparerade ranker)</label><textarea id="hand">C:AK4
+D:Q72
+H:KJ83
+S:Q96</textarea>
+<label for="auction">Budhistorik, från given (t.ex. 1C,Pass,1H)</label><input id="auction" value="">
+<label for="dealer">Giv (dealer)</label><select id="dealer"><option>N</option><option>E</option><option selected>S</option><option>W</option></select>
+<label for="seat">Säte som ska bjuda</label><select id="seat"><option>N</option><option>E</option><option selected>S</option><option>W</option></select>
+<button id="ask">Beräkna med nya budmotorn</button><button id="sample" class="secondary">Exempelöppning: 1NT</button>
+<div id="result" class="result" aria-live="polite">Resultat visas här. Ogiltiga eller ej stödda lägen markeras — ingen gammal motor används som reserv.</div></section>
+<section class="panel"><h2>Spelbord</h2><div class="felt"><span class="badge">Nordisk Standard · testmiljö</span><div class="seats"><div class="seat north"><b>Norr</b><div class="hand" id="N">—</div></div><div class="seat west"><b>Väst</b><div class="hand" id="W">—</div></div><div class="seat east"><b>Öst</b><div class="hand" id="E">—</div></div><div class="seat south"><b>Syd</b><div class="hand" id="S">—</div></div></div></div>
+<h2 style="margin-top:18px">Budsekvens</h2><div id="auctionView" class="result">Inga bud</div><p class="muted">Detta första steg är ett motorprov för en angiven hand och auktion. Full givgenerator, motspel och synkning kommer först efter att adapterkontraktet är verifierat.</p></section></main>
+<script type="module" src="./app.js"></script></body></html>
