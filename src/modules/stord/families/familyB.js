@@ -17,7 +17,7 @@ export function familyB({ state, m }) {
     opening.level === 1 &&
     opening.strain !== "NT" &&
     firstOpponentAction?.type === "DOUBLE" &&
-    state.calls.filter((call) => call.type !== "PASS").length === 2;
+    state.calls.length === 2;
 
   if (exactImmediateResponse && m.hp >= 10) {
     return {
