@@ -13,7 +13,8 @@ test("auctionState accepts a legal double and redouble sequence", () => {
 
 test("auctionState rejects double by declaring side and redouble by opponents", () => {
   assert.throws(() => auctionState(["1H", "P", "X"], "N"), /Illegal double/);
-  assert.throws(() => auctionState(["1H", "P", "P", "X", "P", "XX"], "N"), /Illegal redouble/);\n  assert.throws(() => auctionState(["1H", "P", "P", "X", "P", "P", "X"], "N"), /Illegal double/);
+  assert.throws(() => auctionState(["1H", "P", "P", "X", "P", "XX"], "N"), /Illegal redouble/);
+  assert.throws(() => auctionState(["1H", "P", "P", "X", "P", "P", "X"], "N"), /Illegal double/);
   assert.throws(() => auctionState(["1H", "P", "XX"], "N"), /Illegal redouble/);
 });
 
