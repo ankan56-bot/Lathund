@@ -9,7 +9,7 @@ test("parses a complete 13-card hand", () => {
 
 test("rejects incomplete hands and duplicate cards", () => {
   assert.throws(() => parseHand("C:AK4 D:Q72"), /13 cards/);
-  assert.throws(() => parseHand("C:AKQJ10 D:Q72 H:KJ83 S:Q96"), /Duplicate card/);
+  assert.throws(() => parseHand("C:AAKQ D:Q72 H:KJ83 S:Q96"), /Duplicate card/);
 });
 
 test("normalizes pass and suit-symbol auction calls", () => {
