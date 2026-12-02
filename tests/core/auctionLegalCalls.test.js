@@ -12,14 +12,14 @@ test("auctionState accepts a legal double and redouble sequence", () => {
 });
 
 test("auctionState rejects double by declaring side and redouble by opponents", () => {
-  assert.throws(() => auctionState(["1H", "X"], "N"), /Illegal double/);
-  assert.throws(() => auctionState(["1H", "P", "X", "P", "X"], "N"), /Illegal double/);
+  assert.throws(() => auctionState(["1H", "P", "X"], "N"), /Illegal double/);
+  assert.throws(() => auctionState(["1H", "P", "P", "X", "P", "XX"], "N"), /Illegal double/);
   assert.throws(() => auctionState(["1H", "P", "XX"], "N"), /Illegal redouble/);
 });
 
 test("auctionState accepts pass calls around a contract and preserves next seat", () => {
   const state = auctionState(["1S", "P", "2S", "P"], "E");
-  assert.equal(state.nextSeat, "N");
+  assert.equal(state.nextSeat, "E");
   assert.equal(state.lastContract.level, 2);
   assert.equal(state.lastContract.strain, "S");
 });
