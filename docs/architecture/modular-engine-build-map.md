@@ -35,7 +35,7 @@ No bidding logic belongs in a monolithic engine file. `src/engine/engine.js` is 
 
 ## Known explicit coverage gaps
 - STÖRD family A per-sequence NT ranges, support-raise levels and later negative-double continuations are incomplete.
-- STÖRD family B weak response matrix after takeout double is incomplete.
+- STÖRD family B's 10+ HP redouble candidate is restricted to the immediate response after a one-level suit opening is doubled; later/intervening-call auctions do not reuse it. The remaining weak-response matrix is incomplete and stays manual.
 - STÖRD family C non-penalty responses after 1NT overcall are incomplete.
 - STÖRD families I/K preserve state conservatively; they do not invent unconfirmed natural continuations.
 - STÖRD family J requires explicit `artificialMeaning` and `shownSuits`; if either is missing, it passes for manual review and does not invent a natural fallback.
