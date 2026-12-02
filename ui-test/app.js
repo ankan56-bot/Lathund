@@ -1,29 +1,7 @@
-import { chooseBid } from "../src/engine/engine.js";
-import { handMetrics } from "../src/core/hand.js";
-import { parseCall, callText } from "../src/core/bids.js";
+import { parseHand, parseAuction, getBidDecision } from "./engineAdapter.js";
+import { callText } from "../src/core/bids.js";
 
 const $=id=>document.getElementById(id);
-const ranks="23456789TJQKA";
-function parseHand(raw){
- const suits={C:[],D:[],H:[],S:[]};
- for(const line of raw.split(/[\n;]+/).map(x=>x.trim()).filter(Boolean)){
-  const m=line.match(/^([CDHS])\s*:\s*(.*)$/i);
-  if(!m)throw Error('Raden "'+line+'" ska vara exempelvis C:AK4.');
-  const suit=m[1].toUpperCase(),cards=m[2].replace(/[\s,.-]/g,"").toUpperCase();
-  if(!cards||[...cards].some(r=>!ranks.includes(r)))throw Error("Ogiltiga kort i "+suit+". Använd 2–9,T,J,Q,K,A.");
-  suits[suit]=[...cards];
- }
- return suits;
-}
-function parseAuction(raw){
- if(!raw.trim())return [];
- return raw.split(/[\s,;]+/).filter(Boolean).map(token=>{
-  const t=token.toUpperCase();
-  if(["P","PASS","X","XX","D","RD"].includes(t))return parseCall(t);
-  const normalized=t.replace(/♣/g,"C").replace(/♦/g,"D").replace(/♥/g,"H").replace(/♠/g,"S").replace(/NT$/,"NT");
-  return parseCall(normalized);
- });
-}
 function handText(hand){
  return ["S","H","D","C"].map(s=>s+" "+hand[s].join("")).join(" · ");
 }
@@ -42,7 +20,7 @@ function refresh(){
 $("ask").addEventListener("click",()=>{
  try{
   const hand=parseHand($("hand").value),auction=parseAuction($("auction").value);
-  const result=chooseBid({hand,auction,dealer:$("dealer").value,seat:$("seat").value});
+  const result=getBidDecision({hand,auction,dealer:$("dealer").value,seat:$("seat").value});
   const pending=/PENDING|MANUAL_REVIEW|UNSUPPORTED/.test(result.ruleId||"")||result.module==="MOTHAND";
   $("result").textContent="Motor: "+(pending?"Ej bedömt / manuell granskning":"Beslut")+
    "\nBud: "+result.call+"\nModul: "+result.module+(result.family?" · familj "+result.family:"")+
