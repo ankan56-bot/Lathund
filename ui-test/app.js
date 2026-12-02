@@ -1,4 +1,5 @@
 import { parseHand, parseAuction, getBidDecision } from "./engineAdapter.js";
+import { handMetrics } from "../src/core/hand.js";
 import { callText } from "../src/core/bids.js";
 
 const $=id=>document.getElementById(id);
