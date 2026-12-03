@@ -35,7 +35,7 @@ test("jump overcall at level 3 needs 7 cards and 6-10 HP",()=>{
 test("jump overcall at level 4 needs 8 cards and 6-10 HP",()=>{
  const h=hand(["2","3"],["A","Q","3","4","5","6","7","8"],["4","5"],["9"]);
  const r=evaluateDirectOvercalls({openingSuit:"S",hand:h});
- assert.ok(r.candidates.some(x=>x.action==="4♦"&&x.ruleId==="COMP_JUMP_OVERCALL"&&x.details.level===4));
+ assert.ok(r.candidates.some(x=>x.action==="4♦"&&x.ruleId==="COMP_JUMP_OVERCALL"&&x.status==="manual_review"&&x.details.level===4));
 });
 
 test("five-card 11+ simple overcall branch remains manual, never candidate",()=>{

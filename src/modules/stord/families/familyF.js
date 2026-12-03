@@ -1,0 +1,2 @@
+import{pass}from"./shared.js";
+export function familyF({previousForceStatus="PASSBAR"}){if(previousForceStatus==="RONDKRAV"||previousForceStatus==="UTGANGSKRAV"||previousForceStatus==="SLAMUNDERSOKNING")return{type:"PASS",passType:"FORCING",ruleId:"S_F_PRESERVE_FORCE_STATUS"};return pass("S_F_NATURAL_PASS_ALLOWED");}

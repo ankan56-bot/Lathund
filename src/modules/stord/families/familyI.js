@@ -1,0 +1,2 @@
+import{pass}from"./shared.js";
+export function familyI({previousForceStatus="PASSBAR"}){if(["RONDKRAV","UTGANGSKRAV","SLAMUNDERSOKNING"].includes(previousForceStatus))return{type:"PASS",passType:"FORCING",ruleId:"S_I_PRESERVE_FORCE_STATUS"};return pass("S_I_EXACT_CONTINUATION_NOT_ENCODED");}

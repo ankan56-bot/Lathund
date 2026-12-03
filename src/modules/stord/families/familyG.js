@@ -1,0 +1,2 @@
+import{pass}from"./shared.js";
+export function familyG({previousForceStatus,ourSideReachedGame}){if(previousForceStatus==="UTGANGSKRAV"||ourSideReachedGame)return{type:"PASS",passType:"FORCING",ruleId:"S_G_FORCING_PASS_OVER_GAME"};return pass("S_G_NOT_FORCING_PASS");}

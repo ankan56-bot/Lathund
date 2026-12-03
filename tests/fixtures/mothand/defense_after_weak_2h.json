@@ -1,0 +1,27 @@
+{
+  "module": "mothand.defense_after_weak_2h",
+  "status": "manual_review_only",
+  "source": {
+    "file": "rules/mothand/source/defense_vs_preempts.json",
+    "chapter": 9,
+    "printed_pages": [42, 43],
+    "exact_context": "opponents open weak 2H"
+  },
+  "auction": ["2H", "?"],
+  "candidates": [
+    {"bid":"X","meaning":"takeout_double","strength":"approx 12-16 HP or 17+ HP","status":"manual_review"},
+    {"bid":"2S","meaning":"natural suit overcall","suit_length_min":5,"hp":{"min":12,"max":16},"status":"manual_review"},
+    {"bid":"2NT","meaning":"balanced with heart stopper","hp":{"min":15,"max":17,"approx_upper":18},"status":"manual_review"},
+    {"bid":"3C","meaning":"natural suit overcall","suit_length_min":5,"hp":{"min":12,"max":16},"status":"manual_review"},
+    {"bid":"3D","meaning":"natural suit overcall","suit_length_min":5,"hp":{"min":12,"max":16},"status":"manual_review"},
+    {"bid":"3H","meaning":"two-suited","shape":"5-5 spades plus clubs or diamonds","hp":{"min":12},"status":"manual_review"},
+    {"bid":"3S","meaning":"strong jump major","suit_length_min":6,"quality":"good","hp":{"approx_min":15,"approx_max":17},"status":"manual_review"}
+  ],
+  "guardrails": [
+    "No rotation to other weak-two opening suits",
+    "No 3NT inference",
+    "4NT is ace/key-card ask, never natural",
+    "Direct one-level overcall evaluator is not used after 2-level opening",
+    "No automatic selected call"
+  ]
+}

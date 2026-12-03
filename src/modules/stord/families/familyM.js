@@ -1,0 +1,3 @@
+import{pass}from"./shared.js";
+const TYPES=new Set(["NEGATIVE","PENALTY","TAKEOUT","RESPONSIVE","LEAD_DIRECTING"]);
+export function familyM({doubleType=null,redoubleType=null,sequenceAllowsDouble=false,sequenceAllowsRedouble=false}){if(sequenceAllowsDouble&&TYPES.has(doubleType))return{type:"DOUBLE",doubleType,ruleId:"S_M_EXACT_DOUBLE_TYPE"};if(sequenceAllowsRedouble&&TYPES.has(redoubleType))return{type:"REDOUBLE",doubleType:redoubleType,ruleId:"S_M_EXACT_REDOUBLE_TYPE"};return pass("S_M_UNDEFINED_DOUBLE_FILTERED");}

@@ -1,0 +1,2 @@
+import{opponentBid,pass}from"./shared.js";
+export function familyC({state,m}){const opp=opponentBid(state);if(opp?.strain==="NT"&&opp.level===1&&m.hp>=10)return{type:"DOUBLE",doubleType:"PENALTY",ruleId:"S_C_PENALTY_DOUBLE_10_PLUS"};return pass("S_C_OTHER_RESPONSES_REQUIRE_EXACT_SEQUENCE");}

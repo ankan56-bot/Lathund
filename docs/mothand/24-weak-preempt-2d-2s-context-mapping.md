@@ -2,7 +2,7 @@
 
 Status: **source-category mapping only; no bidding rule activated**.
 
-The available extracted chapter-9 source in `rules/mothand/source/defense_vs_preempts.json` contains general categories for defense against weak/preemptive openings, plus a specific 2♥ example. This note maps the general categories to the legal auction windows after exact 2♦ and 2♠ openings. It does **not** copy the 2♥ table, infer suit-specific meanings, or establish priorities.
+The available extracted chapter-9 source in `rules/mothand/source/defense_vs_preempts.json` contains general categories for defense against weak/preemptive openings, plus a specific 2♥ example. This note maps the general categories to the legal auction windows after exact 2♦ and 2♠ openings. It does not copy the 2♥ table, infer suit-specific meanings, or establish priorities.
 
 ## Evidence kept separate
 

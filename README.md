@@ -10,6 +10,9 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - Settled system decisions take precedence. Conflicts are flagged; no silent rule changes.
 - Version 1 modules marked MANUAL or DISABLED remain non-automatic.
 
+## Modular build architecture
+- [Modular engine build map](docs/architecture/modular-engine-build-map.md) — strict file/module boundaries; no monolithic bidding engine.
+
 ## Current work
 - [Initial debugging and gap audit](docs/competitive/17-debugging-and-gap-audit.md) — confirmed validation defect and unresolved candidate-selection overlaps.
 - [Independent AI sequence review packet](docs/competitive/18-independent-ai-sequence-review-packet.md) — exact evaluator sequence inventory, review guardrails and required report format.
@@ -28,6 +31,8 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 - [Partner after opponent's 2♥ over 1NT](docs/competitive/13-partner-after-opponent-2h-over-1nt.md)
 - [Partner after two-suited cue over 1♥](docs/competitive/14-partner-after-two-suited-cue-over-1h.md)
 - [Partner after unusual 2NT over 1♠ — manual only](docs/competitive/15-partner-after-unusual-2nt-over-1s-manual.md)
+- [Exact weak 2♥ defense — manual candidate catalog](docs/mothand/25-weak-2h-defense-exact-evaluator.md)
+- [Weak 2♥ defense fixture](tests/fixtures/mothand/defense_after_weak_2h.json)
 - [MOTHAND source extraction index](docs/mothand/README.md)
 - [Comparison with Masterregelbok v11](docs/mothand/02-master-rulebook-comparison.md)
 - [Sequence expansion worklist](docs/mothand/03-sequence-expansion-worklist.md)
@@ -48,8 +53,10 @@ A new, modular bridge bidding trainer built from Nordisk Standard source materia
 ## Automated verification
 - `tests/competitive/randomizedStress.test.js` runs 1,000 deterministic random 13-card hands through 13 competitive evaluators (13,000 evaluations), checking runtime safety and candidate shape.
 - Added strict boundary tests for balancing and defenses after opponent 2♣/2♥ over 1NT; source ambiguities remain `manual_review`.
+- Latest verified Node 20 CI: 265 tests passed, 0 failed (commit `a2c0a7eba1c90bc8ffab75fa61779577511ab075`).
+- The suite includes the 13,000-evaluation randomized candidate stress test and 200 seeded-deal structural test. These are structural/regression checks, not proof of semantic completeness.
 
 ## Status
-The repository contains source extraction, comparison, and fixture data. A first executable competitive-bidding foundation is now being developed on `work/competitive-v1`; it returns candidate actions only. The exact responder sequence `1♦–1♥–Pass–?` and opener rebid sequence `1♦–1♥–Pass–1♠–Pass–?`, advancer sequence `1♦–X–Pass–?`, doubler rebid sequence `1♦–X–Pass–1♥–Pass–?`, and cue-bid continuation `1♦–X–Pass–2♦–Pass–?`, balancing `1♥–Pass–Pass–?`, opener's partner sequence `1♦–X–1♥–?`, response sequence `1♠–2♦–Pass–?`, opponent 2♣ over 1NT sequence `1NT–2♣–Pass–?`, opponent 2♥ over 1NT sequence `1NT–2♥–Pass–?`, two-suited cue response `1♥–2♥–Pass–?`, and manual-only unusual 2NT response `1♠–2NT–Pass–?` are recorded; complete auctions and candidate selection are not yet active. OSTÖRD remains untouched.
+The repository contains source extraction, comparison, fixtures and the modular bidding-engine implementation on `work/dual-engine-v14-stord-v1`. CORE and OSTÖRD opening/responses (1NT, 2NT, suit responses, direct Stenberg and selected strong 2♣ branches), STÖRD families A–N, and MOTHAND sequence evaluators are separated into small modules. MOTHAND now covers exact direct-overcall candidate contexts, partner responses after 1♦–1♥ and 1♠–2♦, selected takeout-double continuations, balancing, two-suited cue responses, manual-only 1NT interference responses, the 1♠–2NT unusual-suit continuation, and the exact weak 2♥ defense table. MOTHAND remains candidate/manual-review analysis rather than automatic bid selection. STÖRD family J does not invent a natural fallback when an artificial meaning is unknown; family L separates 25 HP for 3NT from 26 STP for major game and 28 STP for minor game and reserves 4NT for ace/key-card asks. Some branches intentionally remain conservative or pending where the exact sequence thresholds are not fully specified. The earlier candidate evaluators on `work/competitive-v1` remain separate. OSTÖRD remains untouched.
 
 - [Competitive sequence gap map](docs/mothand/15-competitive-sequence-gap-map.md) — source retrieval worklist for remaining contexts.
