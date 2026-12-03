@@ -43,10 +43,10 @@ test("auction rejects a fourth pass before any contract", () => {
 });
 
 test("auction validates double/redouble turn and preserves the contract", () => {
-  const state = auctionState(["1♣", "X", "Pass", "XX"], "N");
+  const state = auctionState(["1♣", "X", "XX"], "N");
   assert.equal(state.doubleState, 2);
   assert.equal(state.lastContractSeat, "N");
-  assert.equal(state.nextSeat, "N");
+  assert.equal(state.nextSeat, "W");
 });
 
 test("auction rejects a second double before a redouble", () => {
