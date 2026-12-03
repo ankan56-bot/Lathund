@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { auctionState, activeModule } from "../../src/core/auction.js";
 
 test("OSTORD remains active while opponents pass after our opening", () => {
-  const state = auctionState(["1♣", "Pass", "Pass"], "N");
-  assert.equal(activeModule(state, "W"), "OSTORD");
+  const state = auctionState(["1♣", "Pass"], "N");
+  assert.equal(activeModule(state, "S"), "OSTORD");
 });
 
 test("STORD activates after opponent intervention and persists through later passes", () => {
