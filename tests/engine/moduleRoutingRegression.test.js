@@ -28,3 +28,16 @@ test("double and redouble are retained in the complete auction state", () => {
   assert.equal(state.lastContractSeat, "N");
   assert.equal(state.nextSeat, "W");
 });
+
+test("fourth-hand opening after three passes remains legal", () => {
+  assert.equal(auctionState(["Pass", "Pass", "Pass", "1♣"], "N").firstContract.level, 1);
+});
+
+test("auction accepts exactly three passes after a contract and rejects any later call", () => {
+  assert.equal(auctionState(["1♣", "Pass", "Pass", "Pass"], "N").passes, 3);
+  assert.throws(() => auctionState(["1♣", "Pass", "Pass", "Pass", "Pass"], "N"), /Auction already ended/);
+});
+
+test("auction rejects a fourth pass before any contract", () => {
+  assert.throws(() => auctionState(["Pass", "Pass", "Pass", "Pass", "Pass"], "N"), /Auction already ended/);
+});
