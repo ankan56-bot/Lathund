@@ -1,4 +1,4 @@
-import rules from "../../rules/active/system-v1.json" assert { type: "json" };
+import rules from "../../rules/active/system-v1.js";
 const TARGETS=rules.core.targets;
 export function totalRange({ownMin,ownMax=ownMin,partnerMin,partnerMax,unit="HP"}){for(const n of[ownMin,ownMax,partnerMin,partnerMax])if(!Number.isFinite(n))throw Error("All strength bounds must be finite");if(ownMin>ownMax||partnerMin>partnerMax)throw Error("Invalid min-max interval");if(!["HP","STP"].includes(unit))throw Error("Unknown strength unit");return{unit,totalMin:ownMin+partnerMin,totalMax:ownMax+partnerMax};}
 export function selectGoal({range,fitConfirmed=false,trumpStrain=null,stoppers={},relevantSuits=[]}){const unit=fitConfirmed?"STP":"HP";if(range.unit!==unit)throw Error("Strength unit does not match fit state");const target=fitConfirmed?(["H","S"].includes(trumpStrain)?TARGETS.major_stp:TARGETS.minor_stp):TARGETS.notrump_hp;
