@@ -167,6 +167,18 @@ button:disabled{opacity:.3;cursor:default}
 </head>
 <body>
 <div id="app"><div class="card mu">Laddar budbord…</div></div>
+<script>
+(function(){
+  const showBootError = function(message){
+    const app=document.getElementById("app");
+    if(!app)return;
+    app.innerHTML='<main style="max-width:760px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui;color:#17241e;background:#fbfaf6;border-radius:16px"><h1 style="margin-top:0">Budbordet kunde inte starta</h1><p>En JavaScript-modul kunde inte laddas. Kontrollera internetanslutningen och ladda om sidan. Om felet kvarstår, skicka feltexten nedan.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:12px;border-radius:8px">'+String(message).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</pre><button onclick="location.reload()">Ladda om</button></main>';
+  };
+  window.addEventListener("error",function(e){showBootError(e.message||"Script/module load error: "+(e.filename||"okänd fil"));});
+  window.addEventListener("unhandledrejection",function(e){showBootError(e.reason&&e.reason.stack||e.reason||"Unhandled promise rejection");});
+  window.setTimeout(function(){if(document.getElementById("app")?.textContent.includes("Laddar budbord"))showBootError("Startmodulen har inte renderat något efter 8 sekunder.");},8000);
+})();
+</script>
 <script type="module" src="./src/ui/bud-interface.js"></script>
 </body>
 </html>
