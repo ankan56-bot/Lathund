@@ -23,7 +23,7 @@ test("MOTHAND is not activated by an opponent's intervention over our opening wh
 });
 
 test("double and redouble are retained in the complete auction state", () => {
-  const state = auctionState(["1♣", "Double", "Redouble"], "N");
+  const state = auctionState(["1♣", "X", "XX"], "N");
   assert.equal(state.doubleState, 2);
   assert.equal(state.lastContractSeat, "N");
   assert.equal(state.nextSeat, "W");
