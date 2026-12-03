@@ -6,12 +6,12 @@ const SUITS=["S","H","D","C"], SYMBOL={S:"♠",H:"♥",D:"♦",C:"♣"};
 const RANKS=["A","K","Q","J","T","9","8","7","6","5","4","3","2"];
 const STRAINS=["♣","♦","♥","♠","NT"];
 const app=document.getElementById("app");
-let hands, dealer, auction=[], focusSeat="S", showAll=true, seed=Date.now()>>>0, suggestion=null, message="Ny giv. Välj en sits och bjud.";
+let hands, dealer, auction=[], focusSeat="S", showAll=true, seed=Date.now()>>>0, suggestion=null, selectedCall=null, message="Ny giv. Välj en sits och bjud.";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function state(){return auctionState(auction,dealer)}
 function actor(){return state().nextSeat}
 function ended(){const s=state();return s.firstContract?s.passes>=3:s.passes>=4}
-function newDeal(){seed=(seed+0x9e3779b9)>>>0;hands=generateDeal(seed);dealer=SEATS[Math.floor(Math.random()*4)];auction=[];suggestion=null;message="Ny giv. Först ut: "+LABEL[dealer]+".";render()}
+function newDeal(){seed=(seed+0x9e3779b9)>>>0;hands=generateDeal(seed);dealer=SEATS[Math.floor(Math.random()*4)];auction=[];suggestion=null;selectedCall=null;message="Ny giv. Först ut: "+LABEL[dealer]+".";render()}
 function callOptions(){const opts=["Pass","X","XX"];for(let l=1;l<=7;l++)for(const st of STRAINS)opts.push(l+st);return opts.filter(c=>{try{auctionState([...auction,c],dealer);return true}catch{return false}})}
 function cardRank(r){return r==="T"?"10":r}
 function handMarkup(seat){return SUITS.map(s=>'<div class="'+(["H","D"].includes(s)?"red":"")+'">'+SYMBOL[s]+' '+hands[seat][s].map(cardRank).join(" ")+'</div>').join("")}
@@ -34,13 +34,13 @@ function render(){
  document.getElementById("suggest").onclick=()=>{
    try{const r=chooseBid({hand:hands[focusSeat],auction,dealer,seat:focusSeat});suggestion=r;
      if(r.call==="MOTHAND"){message="Motorn har routat sekvensen till MOTHAND men har ännu inget konkret budförslag för den här situationen."}
-     else {const sel=document.getElementById("call");if([...sel.options].some(o=>o.value===r.call))sel.value=r.call;message="Motorns förslag: "+r.call+" ("+r.module+(r.family?" / "+r.family:"")+")"}
+     else {const sel=document.getElementById("call");if([...sel.options].some(o=>o.value===r.call)){sel.value=r.call;selectedCall=r.call;}message="Motorns förslag: "+r.call+" ("+r.module+(r.family?" / "+r.family:"")+")"}
    }catch(e){suggestion=null;message="Motorn kunde inte ge förslag: "+e.message}
    render();
  };
  document.getElementById("submit").onclick=()=>{
    if(done||turn!==focusSeat)return;
-   const c=document.getElementById("call").value;
+   const c=document.getElementById("call").value;selectedCall=null;
    try{auctionState([...auction,c],dealer);auction.push(c);suggestion=null;message="Bud registrerat: "+c;render()}catch(e){message="Ogiltigt bud: "+e.message;render()}
  };
 }
