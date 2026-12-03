@@ -49,7 +49,7 @@ test("auction validates double/redouble turn and preserves the contract", () => 
   assert.equal(state.nextSeat, "N");
 });
 
-test("auction rejects a double by the declaring side", () => {
+test("auction rejects a second double before a redouble", () => {
   assert.throws(() => auctionState(["1♣", "X", "Pass", "X"], "N"), /Illegal double/);
 });
 
