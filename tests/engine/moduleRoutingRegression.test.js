@@ -60,3 +60,17 @@ test("auction rejects a redouble without a preceding double", () => {
 test("auction rejects a contract bid that does not outrank the current contract", () => {
   assert.throws(() => auctionState(["1♥", "1♠", "1♠"], "N"), /Illegal bid/);
 });
+
+test("auction closes after three passes following a redouble", () => {
+  const state = auctionState(["1♣", "X", "XX", "Pass", "Pass", "Pass"], "N");
+  assert.equal(state.doubleState, 2);
+  assert.equal(state.passes, 3);
+  assert.throws(() => auctionState(["1♣", "X", "XX", "Pass", "Pass", "Pass", "Pass"], "N"), /Auction already ended/);
+});
+
+test("auction allows a new contract to reset the pass count and double state", () => {
+  const state = auctionState(["1♣", "X", "Pass", "1♦", "Pass"], "N");
+  assert.equal(state.lastContract.strain, "D");
+  assert.equal(state.doubleState, 0);
+  assert.equal(state.passes, 1);
+});
